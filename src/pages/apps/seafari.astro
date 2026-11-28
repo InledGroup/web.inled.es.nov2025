@@ -1,418 +1,295 @@
 ---
-// Import general website layout and header
-// Importar la plantilla general y el cabezal de la web
+// Seafari product page — v4, simplified: hero + version banner + feature list + downloads.
+// Página de producto de Seafari — v4, simplificada: hero + banner de versión + lista de features + descargas.
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import { getLangFromLocals } from '../../i18n/utils';
 
-// Detect the current language for SEO metadata purposes
-// Detectar el idioma actual para metadatos SEO
-const lang = getLangFromLocals(Astro.locals);
+const lang = getLangFromLocals(Astro.locals) as 'es' | 'en';
 
-// Define metadata translations (both output English content to satisfy "haz la pagina en inglés")
-// Definir traducciones para metadatos (ambas muestran inglés para cumplir con el requisito)
-const translations = {
-  es: {
-    title: "Seafari - The Safari experience on Linux, now stable",
-    description: "Seafari is a Firefox-based Safari experience for Linux. Now stable with v3: custom user agent switching, live wallpapers, uBlock Origin and daily updates."
-  },
+const REPO = 'https://github.com/InledGroup/seafari';
+const RELEASES = `${REPO}/releases`;
+const LATEST = `${RELEASES}/latest`;
+// Linux downloads live in the Inled APT repository page.
+// Las descargas para Linux viven en la página del repositorio APT de Inled.
+const LINUX = 'https://apt.inled.es';
+
+// All copy lives here, in both languages.
+// Todo el texto vive aquí, en ambos idiomas.
+const copy = {
   en: {
-    title: "Seafari - The Safari experience on Linux, now stable",
-    description: "Seafari is a Firefox-based Safari experience for Linux. Now stable with v3: custom user agent switching, live wallpapers, uBlock Origin and daily updates."
-  }
+    title: 'Seafari - Safari on your desktop, with Firefox inside',
+    description:
+      'Seafari is a Safari-style browser built on Firefox. uBlock Origin included, adaptive colours, Safari or Firefox identity, daily updates and every Firefox extension. Windows support arrives in beta; Linux is still fully supported.',
+    h1: 'Seafari',
+    tagline: 'The Safari experience, with Firefox underneath. Now on Windows and Linux.',
+    bannerKicker: 'v4 · Windows beta',
+    bannerTitle: 'Seafari 4 is out',
+    bannerText:
+      'Seafari 4 introduces Windows support, in beta. Linux keeps full support and is still shipped exactly as before — same browser, packaged for each platform.',
+    bannerPrimary: 'Download for Windows',
+    bannerPrimaryLinux: 'Download from apt.inled.es',
+    bannerSecondary: 'All releases',
+    bannerNote: 'Updates are automatic on Windows, and through the Inled repository on Linux.',
+    demoAlt:
+      'Seafari window showing its Safari-style toolbar, favourites, frequently visited sites and a privacy report with 20,043 trackers prevented.',
+    featuresKicker: 'What you get',
+    featuresTitle: 'Everything, already set up',
+    featuresText: 'No configuration, no add-on hunting, no accounts.',
+    features: [
+      {
+        title: 'uBlock Origin, built in',
+        text: 'The classic ad and tracker blocker comes installed and enabled by default, with none of the Manifest V3 limits Chrome imposes.',
+      },
+      {
+        title: 'Adaptive colours',
+        text: 'The interface tints itself with the colours of the page you are visiting, like Safari does.',
+      },
+      {
+        title: 'Safari or Firefox identity',
+        text: 'Websites see Safari on macOS, or Firefox on your own system. One click switches, and the choice is remembered.',
+      },
+      {
+        title: 'Daily Firefox updates',
+        text: 'Security patches come straight from Mozilla, every day, so you are never waiting on a big release.',
+      },
+      {
+        title: 'Every extension you know',
+        text: 'It is Firefox inside, so the add-ons you already use install and work as usual.',
+      },
+      {
+        title: 'No data sent to us',
+        text: 'No telemetry, no accounts, no usage tracking. Nothing leaves your machine for our servers.',
+      },
+    ],
+    dlKicker: 'Downloads',
+    dlTitle: 'Get Seafari',
+    dlText: 'Pick your platform — every release is on GitHub, free and open source.',
+    dlWindows: 'Windows installer (.exe)',
+    dlWindowsNote: 'Installs or updates in place. Updates itself automatically.',
+    dlLinux: 'Linux packages (deb, rpm, pkg, AppImage)',
+    dlLinuxNote: 'Automatic upgrades available through the Inled repository.',
+    dlGithub: 'View the code',
+    footer: 'Free and open source. Built by Inled Group.',
+  },
+  es: {
+    title: 'Seafari - Safari en tu escritorio, con Firefox por dentro',
+    description:
+      'Seafari es un navegador con la interfaz de Safari construido sobre Firefox. uBlock Origin incluido, colores adaptativos, identidad Safari o Firefox, actualizaciones diarias y todas las extensiones de Firefox. El soporte para Windows llega en beta; Linux sigue con soporte completo.',
+    h1: 'Seafari',
+    tagline: 'La experiencia de Safari, con Firefox por dentro. Ya en Windows y Linux.',
+    bannerKicker: 'v4 · Windows en beta',
+    bannerTitle: 'Seafari 4 ya está aquí',
+    bannerText:
+      'Seafari 4 introduce soporte para Windows, en fase beta. Linux conserva el soporte completo y se sigue distribuyendo igual que siempre: el mismo navegador, empaquetado para cada plataforma.',
+    bannerPrimary: 'Descargar para Windows',
+    bannerPrimaryLinux: 'Descargar desde apt.inled.es',
+    bannerSecondary: 'Todas las versiones',
+    bannerNote: 'Las actualizaciones son automáticas en Windows y mediante el repositorio de Inled en Linux.',
+    demoAlt:
+      'Ventana de Seafari con la barra de herramientas estilo Safari, favoritos, sitios frecuentes y un informe de privacidad con 20.043 rastreadores bloqueados.',
+    featuresKicker: 'Lo que incluye',
+    featuresTitle: 'Todo, ya configurado',
+    featuresText: 'Sin configuración, sin buscar complementos, sin cuentas.',
+    features: [
+      {
+        title: 'uBlock Origin, integrado',
+        text: 'El bloqueador de anuncios y rastreadores de siempre viene instalado y activado por defecto, sin los límites de Manifest V3 que impone Chrome.',
+      },
+      {
+        title: 'Colores adaptativos',
+        text: 'La interfaz se tiñe con los colores de la página que visitas, igual que hace Safari.',
+      },
+      {
+        title: 'Identidad Safari o Firefox',
+        text: 'Las webs te ven como Safari en macOS o como Firefox en tu propio sistema. Se cambia con un clic y la elección se recuerda.',
+      },
+      {
+        title: 'Actualizaciones diarias de Firefox',
+        text: 'Los parches de seguridad llegan directamente de Mozilla, cada día, sin esperar a una gran versión.',
+      },
+      {
+        title: 'Todas las extensiones que conoces',
+        text: 'Por dentro es Firefox, así que las extensiones que ya usas se instalan y funcionan como siempre.',
+      },
+      {
+        title: 'No nos manda datos',
+        text: 'Sin telemetría, sin cuentas y sin seguimiento de uso. Nada sale de tu equipo hacia nuestros servidores.',
+      },
+    ],
+    dlKicker: 'Descargas',
+    dlTitle: 'Consigue Seafari',
+    dlText: 'Elige tu plataforma: todas las versiones están en GitHub, gratis y con código abierto.',
+    dlWindows: 'Instalador para Windows (.exe)',
+    dlWindowsNote: 'Instala o actualiza en el sitio. Se actualiza solo a partir de ahí.',
+    dlLinux: 'Paquetes para Linux (deb, rpm, pkg, AppImage)',
+    dlLinuxNote: 'Actualizaciones automáticas disponibles con el repositorio de Inled.',
+    dlGithub: 'Ver el código',
+    footer: 'Gratis y de código abierto. Hecho por Inled Group.',
+  },
 };
 
-const t = translations[lang] || translations.en;
+const t = copy[lang];
 
-// JSON-LD Structured Data for SEO optimization
-// Datos estructurados JSON-LD para optimización SEO
+// JSON-LD structured data for search engines.
+// Datos estructurados JSON-LD para buscadores.
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Seafari",
-  "operatingSystem": "Linux",
-  "applicationCategory": "WebBrowser",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "description": t.description,
-  "publisher": {
-    "@type": "Organization",
-    "name": "Inled Group",
-    "url": "https://inled.es"
-  }
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Seafari',
+  operatingSystem: 'Windows, Linux',
+  applicationCategory: 'WebBrowser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description: t.description,
+  publisher: { '@type': 'Organization', name: 'Inled Group', url: 'https://inled.es' },
 };
 ---
 
 <Layout title={t.title} description={t.description}>
-  <!-- Inject JSON-LD into the head -->
-  <!-- Inyectar JSON-LD en la cabecera -->
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <div id="seafari-page-container">
-    <!-- General Web Floating Header -->
-    <!-- Cabecera flotante general de la web -->
     <Header />
 
     <main>
-      <!-- Hero Section (Parchment Canvas) -->
-      <!-- Sección Hero (Lienzo Parchment claro) -->
+      <!-- Hero -->
       <section class="tile tile-parchment hero-section">
         <div class="section-container text-center">
-          <div class="logo-wrapper">
-            <img src="https://hosted.inled.es/seafari.png" alt="Seafari Logo" class="seafari-logo" />
-          </div>
+          <img
+            src="https://hosted.inled.es/seafari.png"
+            alt="Seafari"
+            class="seafari-logo"
+            width="96"
+            height="96"
+          />
+          <h1 class="hero-title">{t.h1}</h1>
+          <p class="hero-tagline">{t.tagline}</p>
 
-          <h1 class="hero-title">Seafari</h1>
-          <p class="hero-tagline">The Safari experience on Linux. Stable, fast and powered by Firefox core.</p>
-
-          <!-- Stable release notice (Apple styled alert banner) -->
-          <div class="warning-banner">
-            <div class="warning-content">
-              <strong>Stable release. v3 is out!</strong> Seafari leaves beta behind with a convincing custom user agent, live wallpapers and a long list of improvements. This is the version we ship and use every day.
+          <!-- v4 banner: Windows download + self-updating -->
+          <!-- Banner de v4: descarga para Windows + autoactualización -->
+          <div class="version-banner">
+            <div class="version-banner-copy">
+              <span class="version-kicker">{t.bannerKicker}</span>
+              <h2 class="version-title">{t.bannerTitle}</h2>
+              <p class="version-text">{t.bannerText}</p>
+              <p class="version-note">{t.bannerNote}</p>
+            </div>
+            <div class="version-banner-actions">
+              <a
+                href={LATEST}
+                class="btn btn-primary"
+                data-cta="windows"
+                target="_blank"
+                rel="noopener noreferrer">
+                {t.bannerPrimary}
+              </a>
+              <a
+                href={LINUX}
+                class="btn btn-primary"
+                data-cta="linux"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden>
+                {t.bannerPrimaryLinux}
+              </a>
+              <a href="#downloads" class="btn btn-secondary">
+                {t.bannerSecondary}
+              </a>
             </div>
           </div>
 
-          <!-- Download & Repo actions -->
-          <!-- Acciones de descarga y repositorio -->
-          <div class="cta-actions">
-            <a href="https://github.com/InledGroup/seafari/releases" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              Download Releases
-            </a>
-            <a href="https://github.com/InledGroup/seafari" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-              View on GitHub
-            </a>
-          </div>
+          <!-- Product screenshot, same framed treatment as the old video. -->
+          <!-- Captura del producto, con el mismo marco que tenía el vídeo. -->
+          <figure class="hero-demo">
+            <img
+              src="https://hosted.inled.es/cdn/seafari-v3-demo.png"
+              alt={t.demoAlt}
+              width="1920"
+              height="1080"
+              loading="eager"
+            />
+          </figure>
 
-          <!-- Video Presentation: Resting on surface with dropshadow, no browser frame chrome -->
-          <!-- Presentación de vídeo: apoyado directamente en el lienzo con sombra, sin el cromo del navegador -->
-          <div class="video-container-raw">
-          <iframe width="560" height="315" src="https://www.youtube.com/embed/ogqPpcaFSjY?si=HrvvmDJA4HOBpM90" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
+          <script is:inline>
+            // English: Linux visitors get the APT repo button instead of the Windows .exe.
+            // Español: a quien visita desde Linux se le muestra el botón del repo APT en vez del .exe de Windows.
+            (function () {
+              try {
+                var ua = navigator.userAgent || '';
+                var platform =
+                  (navigator.userAgentData && navigator.userAgentData.platform) ||
+                  navigator.platform ||
+                  '';
+                var isAndroid = /android/i.test(ua);
+                var isLinux =
+                  (!isAndroid && /linux/i.test(ua)) || /linux/i.test(platform);
+                if (!isLinux) return;
+                var win = document.querySelector('[data-cta="windows"]');
+                var linux = document.querySelector('[data-cta="linux"]');
+                if (win) win.hidden = true;
+                if (linux) linux.hidden = false;
+              } catch (e) {}
+            })();
+          </script>
+
         </div>
       </section>
 
-      <!-- Section 1: Bento grid showcasing the 3 core features out-of-the-box (Light Canvas) -->
-      <!-- Sección 1: Cuadrícula bento que muestra las 3 características clave (Lienzo Claro) -->
+      <!-- Feature list -->
       <section class="tile tile-light">
         <div class="section-container">
-          <div class="apple-grid-split">
-            <div class="graphic-card-solid">
-              <div class="solid-card-badge">v3 · Stable</div>
-              <h3 class="solid-card-heading">Looks like Safari. Feels like home.</h3>
-              <p class="solid-card-paragraph">
-                Version 3 is the most complete Seafari yet: a faithful Safari interface, maximum compatibility thanks to the Firefox core, and no beta label.
-              </p>
-              <div class="solid-card-icon-container">
-                <svg xmlns="http://www.w3.org/2000/svg" class="solid-card-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-              </div>
-            </div>
-
-            <!-- Right Column Stack: uBlock Origin Card + Daily Updates Card -->
-            <!-- Columna Derecha: Tarjeta uBlock Origin + Tarjeta Actualizaciones Diarias -->
-            <div class="right-column-stack">
-
-              <!-- Card 2: uBlock Origin pre-enabled (replicated Safari Privacy Report popover bubble) -->
-              <!-- Tarjeta 2: uBlock Origin activado (burbuja de Informe de Privacidad estilo Safari) -->
-              <div class="description-card-visual">
-                <div class="desc-card-header">
-                  <h4 class="desc-card-title">uBlock Origin. Enabled by Default.</h4>
-                  <p class="desc-card-text">
-                    Block ads, scripts, and trackers automatically. While Google Chrome restricts ad blockers through Manifest V3, Seafari comes pre-equipped and fully optimized to shield your web experience.
-                  </p>
-                </div>
-
-                <div class="privacy-report-popover">
-                  <div class="popover-header">
-                    <div class="shield-badge-group">
-                      <span class="popover-shield-number">15</span>
-                      <div class="popover-shield-labels">
-                        <div class="popover-host">google.com</div>
-                        <div class="popover-sub">trackers prevented from profiling you</div>
-                      </div>
-                    </div>
-                    <div class="popover-info-icon">ⓘ</div>
-                  </div>
-                  <div class="popover-tracker-title">uBlock Shield Status</div>
-                  <div class="popover-tracker-list">
-                    <div class="popover-tracker-item">securepubads.g.doubleclick.net</div>
-                    <div class="popover-tracker-item">google-analytics.com</div>
-                    <div class="popover-tracker-item">c.amazon-adsystem.com</div>
-                    <div class="popover-tracker-item">adnxs.com</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 3: Daily Security Updates directly from Mozilla source -->
-              <!-- Tarjeta 3: Actualizaciones de seguridad diarias desde fuentes de Mozilla -->
-              <div class="description-card-visual bg-parchment-card">
-                <div class="desc-card-header">
-                  <h4 class="desc-card-title">Daily Security Updates</h4>
-                  <p class="desc-card-text">
-                    Stay secure without waiting. Seafari downloads updates directly from Mozilla repositories daily, ensuring immediate patches for zero-days and browser performance.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div class="section-header">
+            <span class="tile-badge badge-blue">{t.featuresKicker}</span>
+            <h2 class="tile-title">{t.featuresTitle}</h2>
+            <p class="tile-text-narrow">{t.featuresText}</p>
           </div>
+
+          <ul class="feature-list">
+            {t.features.map((f) => (
+              <li class="feature-row">
+                <h3 class="feature-title">{f.title}</h3>
+                <p class="feature-text">{f.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <!-- Section 1b: v3 headline features (custom user agent, live wallpapers, distro support) -->
-      <section class="tile tile-light new-v3-section">
+      <!-- Downloads (also the target of the banner's "all releases" button) -->
+      <!-- Descargas (también destino del botón "todas las versiones" del banner) -->
+      <section class="tile tile-parchment" id="downloads">
         <div class="section-container">
-          <div class="text-center section-header-wrap">
-            <span class="tile-badge badge-blue">New in v3</span>
-            <h2 class="tile-title">One switch. The whole web believes you.</h2>
-            <p class="tile-text-narrow">
-              Choose how Seafari introduces itself to websites. It is not a fake flag or a broken spoof: sites detect a convincing Safari 18 on macOS X, or Firefox 158 on Linux.
-            </p>
+          <div class="section-header">
+            <span class="tile-badge badge-blue">{t.dlKicker}</span>
+            <h2 class="tile-title">{t.dlTitle}</h2>
+            <p class="tile-text-narrow">{t.dlText}</p>
           </div>
 
-          <div class="ua-demo">
-            <div class="ua-video">
-              <video
-                src="https://hosted.inled.es/cdn/seafari-user-agent-demo.mp4"
-                controls
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="Demo of Seafari switching its user agent between Safari on macOS and Firefox on Linux"
-              ></video>
-              <span class="ua-video-label">Demo · Custom user agent switch</span>
-            </div>
-
-            <div class="ua-copy">
-              <h3 class="ua-title">Safari 18 on macOS X, or Firefox 158 on Linux</h3>
-              <p class="ua-text">
-                Some sites behave differently depending on the browser they think you are using. With one button, Seafari changes its identity between those two profiles, and websites accept it as genuine. Useful, and honestly quite fun.
-              </p>
-              <ul class="ua-list">
-                <li>Switch identities instantly, without restarting the browser.</li>
-                <li>Recognised as a real Safari 18 on macOS X or Firefox 158 on Linux.</li>
-                <li>Keep your extensions, sessions and privacy protections.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="v3-grid">
-            <article class="v3-card">
-              <span class="v3-card-kicker">Personalisation</span>
-              <h3 class="v3-card-title">Live wallpapers, including your own</h3>
-              <p class="v3-card-text">
-                Seafari supports live wallpapers and custom wallpapers, so the browser can feel as personal as the rest of your desktop.
-              </p>
-            </article>
-
-            <article class="v3-card">
-              <span class="v3-card-kicker">Stable</span>
-              <h3 class="v3-card-title">v3 is no longer a beta</h3>
-              <p class="v3-card-text">
-                The v3 update brought the user agent switch and many other improvements. We now consider Seafari stable and ready for daily use.
-              </p>
-            </article>
-
-            <article class="v3-card">
-              <span class="v3-card-kicker">In your distro</span>
-              <h3 class="v3-card-title">Part of Pulsar OS, also used on PearOS</h3>
-              <p class="v3-card-text">
-                Seafari is the browser we ship in Pulsar OS, and it is also used on PearOS. It is built to be the default browser, not an experiment.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 2: Comparison Table comparing Seafari vs Safari and Chrome (Dark Canvas `#272729`) -->
-      <!-- Sección 2: Tabla Comparativa Seafari vs Safari y Chrome (Lienzo Oscuro `#272729`) -->
-      <section class="tile tile-dark">
-        <div class="section-container">
-          <div class="comparison-block">
-            <!-- Centered and white-colored span/badge -->
-            <!-- Span/badge inicial centrado y de color blanco -->
-            <div class="text-center badge-wrap-center">
-              <span class="tile-badge badge-white">Browsing Privacy & Freedom</span>
-            </div>
-
-            <h2 class="tile-title-center">Seafari vs Safari & Chrome</h2>
-
-            <!-- Apple-styled comparison table featuring Seafari, Safari, and Google Chrome -->
-            <!-- Tabla de comparación estilo Apple que incluye Seafari, Safari y Google Chrome -->
-            <div class="comparison-table-wrapper">
-              <table class="comparison-table">
-                <thead>
-                  <tr>
-                    <th class="text-left">Feature Overview</th>
-                    <th class="text-center th-browser">
-                      <div class="table-browser-header">
-                        <img src="https://hosted.inled.es/seafari.png" alt="Seafari" class="table-browser-icon" />
-                        <span>Seafari</span>
-                      </div>
-                    </th>
-                    <th class="text-center th-browser">
-                      <div class="table-browser-header">
-                        <!-- Safari Compass Icon SVG -->
-                        <img src="https://hosted.inled.es/Safari-iOS-Logo-2017-present.png" alt="safari" class="table-browser-icon" />
-                        <span>Safari</span>
-                      </div>
-                    </th>
-                    <th class="text-center th-browser">
-                      <div class="table-browser-header">
-                        <!-- Chrome Logo Vector SVG -->
-                        <img src="https://hosted.inled.es/Google_Chrome_icon_(February_2022).svg" alt="chrome" class="table-browser-icon" />
-                        <span>Chrome</span>
-                      </div>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="feature-cell">Thousands of Firefox Extensions available (mostly free)</td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                  </tr>
-                  <tr>
-                    <td class="feature-cell">uBlock Origin enabled by default (unrestricted by MV3)</td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                  </tr>
-                  <tr>
-                    <td class="feature-cell">Daily security updates directly from Mozilla source</td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                  </tr>
-                  <tr>
-                    <td class="feature-cell">Custom user agent: Safari 18 on macOS X or Firefox 158 on Linux</td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                  </tr>
-                  <tr>
-                    <td class="feature-cell">Live and custom wallpapers</td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                  </tr>
-                  <tr>
-                    <td class="feature-cell">Ships with Pulsar OS and used on PearOS</td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                  </tr>
-                  <tr>
-                    <td class="feature-cell">Out-of-the-box setup (no configuration required)</td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                  </tr>
-                  <tr>
-                    <td class="feature-cell">Open-source, fully auditable</td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                  </tr>
-                  <tr>
-                    <td class="feature-cell">Does not belong to big-tech company</td>
-                    <td class="status-cell"><span class="check-circle">✓</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                    <td class="status-cell"><span class="cross-circle">✗</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 3: Package availability (Parchment Canvas) -->
-      <!-- Sección 3: Disponibilidad de paquetes (Lienzo Parchment claro) -->
-      <section class="tile tile-parchment">
-        <div class="section-container">
-          <div class="text-center section-header-wrap">
-            <span class="tile-badge badge-blue">Native Packages</span>
-            <h2 class="tile-title">Built for the Linux Ecosystem</h2>
-            <p class="tile-text-narrow">Get native packages for your favorite distribution, ready to run without manual compiling or complex sandbox setup.</p>
-          </div>
-
-          <!-- Minimal package layout with brand SVGs and clean typography -->
-          <!-- Maquetación limpia de paquetes con SVGs de marca y tipografía simple -->
-          <div class="packages-list-minimal">
-            <div class="pkg-item">
-              <div class="pkg-header">
-                <!-- Debian Spiral Graphic SVG -->
-                <img src="https://hosted.inled.es/debian.svg" alt="debian" class="pkg-logo" />
-                <div class="pkg-details">
-                  <h3 class="pkg-title-text">Debian / Ubuntu / Mint</h3>
-                  <span class="pkg-extension">.deb package</span>
-                </div>
+          <div class="download-list">
+            <a href={LATEST} class="download-row" target="_blank" rel="noopener noreferrer">
+              <div>
+                <h3 class="download-title">{t.dlWindows}</h3>
+                <p class="download-note">{t.dlWindowsNote}</p>
               </div>
-            </div>
+              <span class="download-arrow" aria-hidden="true">↓</span>
+            </a>
 
-            <div class="pkg-item">
-              <div class="pkg-header">
-                <!-- Fedora 'f' Infinity Graphic SVG -->
-               <img src="https://hosted.inled.es/Fedora_logo.svg" alt="fedora" class="pkg-logo" />
-                <div class="pkg-details">
-                  <h3 class="pkg-title-text">Fedora / RHEL / CentOS</h3>
-                  <span class="pkg-extension">.rpm package</span>
-                </div>
+            <a href={LINUX} class="download-row" target="_blank" rel="noopener noreferrer">
+              <div>
+                <h3 class="download-title">{t.dlLinux}</h3>
+                <p class="download-note">{t.dlLinuxNote}</p>
               </div>
-            </div>
-
-            <div class="pkg-item">
-              <div class="pkg-header">
-                <!-- Arch Linux Mountain Graphic SVG -->
-                <img src="https://hosted.inled.es/archlinux-logo.png" alt="arch linux" class="pkg-logo" />
-                <div class="pkg-details">
-                  <h3 class="pkg-title-text">Arch Linux / Manjaro</h3>
-                  <span class="pkg-extension">.pkg.tar.zst package</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Repository Update Section (Light Canvas - alternating light section) -->
-      <!-- Sección del Repositorio de Actualizaciones (Lienzo Claro - sección clara alternante) -->
-      <section class="tile tile-light repo-update-section">
-        <div class="section-container text-center">
-          <span class="tile-badge badge-blue">Repo</span>
-          <h2 class="tile-title">Make sure you are updated, configure the Inled repo</h2>
-          <p class="tile-text-narrow">
-            Receive seamless automatic browser upgrades alongside your normal system updates. Follow the setup instructions to add Inled's package repository to your Linux distribution.
-          </p>
-          <div class="cta-actions justify-center">
-            <a href="https://apt.inled.es" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              Repository Instructions
+              <span class="download-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
-        </div>
-      </section>
 
-      <!-- Section 4: Final Call to Action (Dark Canvas `#252527`) -->
-      <!-- Sección 4: Llamada final a la acción (Lienzo Oscuro `#252527`) -->
-      <section class="tile tile-dark-final">
-        <div class="section-container text-center cta-container">
-          <h2 class="hero-title">Browse with elegance, as always</h2>
-          <!-- White colored tagline/subtitle -->
-          <!-- Subtítulo / tagline de color blanco -->
-          <p class="hero-tagline tagline-white">Start a new browsing experience with Seafari.</p>
-
-          <div class="cta-actions justify-center">
-            <a href="https://github.com/InledGroup/seafari/releases" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              Download Releases
-            </a>
-            <a href="https://github.com/InledGroup/seafari" class="btn btn-secondary-on-dark" target="_blank" rel="noopener noreferrer">
-                View the code
+          <div class="cta-actions">
+            <a href={REPO} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              {t.dlGithub}
             </a>
           </div>
+
+          <p class="page-footer">{t.footer}</p>
         </div>
       </section>
     </main>
@@ -420,39 +297,34 @@ const jsonLd = {
 </Layout>
 
 <style is:global>
-  /* Import Google Font Inter to substitute SF Pro Display on non-Apple systems */
-  /* Importar Google Font Inter para sustituir SF Pro Display en sistemas que no sean Apple */
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-
-  /* Global Body settings to match Apple's web typography and background */
-  /* Ajustes globales del Body para coincidir con la tipografía y el fondo de Apple */
+  /* Reset the site chrome to the light, Apple-like canvas used across this page. */
+  /* Ajustar el marco del sitio al lienzo claro estilo Apple de esta página. */
   body {
-    background-color: #f5f5f7 !important; /* Parchment base */
-    color: #1d1d1f !important; /* Ink text */
+    background-color: #f5f5f7 !important;
+    color: #1d1d1f !important;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
   }
 
-  /* Override the default website background and layout wrap */
-  /* Sobrescribir el fondo por defecto del layout de la web */
   #seafari-page-container {
     background-color: #f5f5f7;
     color: #1d1d1f;
     min-height: 100vh;
   }
 
-  /* Adjust the default website floating header for the parchment background */
-  /* Ajustar la cabecera flotante de la web para el fondo claro */
-  #seafari-page-container :global(.taskbar) {
+  #seafari-page-container :global(.taskbar),
+  #seafari-page-container :global(.social-header) {
     background: rgba(245, 245, 247, 0.75) !important;
     border-color: rgba(0, 0, 0, 0.08) !important;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06) !important;
   }
 
-  #seafari-page-container :global(.taskbar-item) {
+  #seafari-page-container :global(.taskbar-item),
+  #seafari-page-container :global(.social-header .social-links a) {
     color: #1d1d1f !important;
   }
 
-  #seafari-page-container :global(.taskbar-item:hover) {
+  #seafari-page-container :global(.taskbar-item:hover),
+  #seafari-page-container :global(.social-header .social-links a:hover) {
     background: rgba(0, 0, 0, 0.05) !important;
   }
 
@@ -460,62 +332,8 @@ const jsonLd = {
     background: rgba(0, 0, 0, 0.1) !important;
   }
 
-  #seafari-page-container :global(.social-header) {
-    background: rgba(245, 245, 247, 0.75) !important;
-    border-color: rgba(0, 0, 0, 0.08) !important;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06) !important;
-  }
-
-  #seafari-page-container :global(.social-header :global(.social-links a)) {
-    color: #1d1d1f !important;
-  }
-
-  #seafari-page-container :global(.social-header :global(.social-links a:hover)) {
-    background: rgba(0, 0, 0, 0.05) !important;
-  }
-
-  #seafari-page-container :global(.apps-grid-overlay) {
-    background: rgba(245, 245, 247, 0.98) !important;
-    border-color: rgba(0, 0, 0, 0.08) !important;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1) !important;
-  }
-
-  #seafari-page-container :global(.grid-section h3) {
-    color: rgba(0, 0, 0, 0.4) !important;
-  }
-
-  #seafari-page-container :global(.grid-item-name) {
-    color: #1d1d1f !important;
-  }
-
-  #seafari-page-container :global(.grid-item:hover) {
-    background: rgba(0, 0, 0, 0.05) !important;
-  }
-
-  #seafari-page-container :global(.grid-divider) {
-    background: rgba(0, 0, 0, 0.08) !important;
-  }
-
-  #seafari-page-container :global(.lang-menu) {
-    background: rgba(245, 245, 247, 0.95) !important;
-    border-color: rgba(0, 0, 0, 0.08) !important;
-  }
-
-  #seafari-page-container :global(.lang-btn) {
-    color: rgba(0, 0, 0, 0.7) !important;
-  }
-
-  #seafari-page-container :global(.lang-btn:hover) {
-    background: rgba(0, 0, 0, 0.05) !important;
-  }
-
-  #seafari-page-container :global(.lang-btn.active) {
-    background: rgba(0, 0, 0, 0.08) !important;
-    color: #1d1d1f !important;
-  }
-
-  /* Style the global footer component to match Apple's parchment design style */
-  /* Ajustar el footer global para el estilo claro de Apple */
+  /* Global footer in the same light palette. */
+  /* Footer global en la misma paleta clara. */
   #seafari-page-container + :global(footer) {
     background-color: #f5f5f7 !important;
     color: #1d1d1f !important;
@@ -529,27 +347,16 @@ const jsonLd = {
   }
 
   #seafari-page-container + :global(footer .footer-logo img) {
-    filter: invert(0.9) !important; /* Make logo visible on light canvas */
+    filter: invert(0.9) !important;
   }
 
-  #seafari-page-container + :global(footer .footer-tagline) {
+  #seafari-page-container + :global(footer .footer-tagline),
+  #seafari-page-container + :global(footer .footer-column nav a) {
     color: #333333 !important;
   }
 
   #seafari-page-container + :global(footer .footer-column h4) {
     color: #7a7a7a !important;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  #seafari-page-container + :global(footer .footer-column nav a) {
-    color: #333333 !important;
-    font-size: 17px; /* 17px matching dense links leading in DESIGN.md */
-    line-height: 2.41 !important;
-  }
-
-  #seafari-page-container + :global(footer .footer-column nav a:hover) {
-    color: #0066cc !important;
   }
 
   #seafari-page-container + :global(footer .footer-bottom) {
@@ -562,634 +369,145 @@ const jsonLd = {
 </style>
 
 <style>
-  /* Base typography and metrics variables from DESIGN.md */
-  /* Variables base de tipografía y métricas de DESIGN.md */
   :root {
     --color-primary: #0066cc;
     --color-primary-focus: #0071e3;
-    --color-primary-on-dark: #2997ff;
     --color-ink: #1d1d1f;
-    --color-body-muted: #cccccc;
-    --color-ink-muted-80: #333333;
-    --color-ink-muted-48: #7a7a7a;
-    --color-divider-soft: #f0f0f0;
+    --color-ink-muted: #6e6e73;
+    --color-ink-faint: #8e8e93;
     --color-hairline: #e0e0e0;
     --color-canvas: #ffffff;
-    --color-canvas-parchment: #f5f5f7;
-    --color-surface-tile-1: #272729;
-    --color-surface-tile-2: #2a2a2c;
-    --color-surface-tile-3: #252527;
+    --color-parchment: #f5f5f7;
   }
 
-  /* Structural tile section - rectangular, edge-to-edge, no rounding */
-  /* Secciones estructurales "tile" - rectangulares, de borde a borde, sin redondeo */
   .tile {
     width: 100%;
     padding: 80px 0;
     display: flex;
     justify-content: center;
-    align-items: center;
     box-sizing: border-box;
   }
 
-  .hero-section {
-    padding-top: 150px; /* Offset the floating web header */
-  }
+  .tile-parchment { background-color: var(--color-parchment); }
+  .tile-light { background-color: var(--color-canvas); }
 
-  /* Alternating theme styles */
-  /* Estilos de temas alternos */
-  .tile-parchment {
-    background-color: var(--color-canvas-parchment);
-    color: var(--color-ink);
-  }
+  .hero-section { padding-top: 150px; }
 
-  .tile-light {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
-  }
-
-  .tile-dark {
-    background-color: var(--color-surface-tile-1);
-    color: #ffffff;
-  }
-
-  .tile-dark-final {
-    background-color: var(--color-surface-tile-3);
-    color: #ffffff;
-  }
-
-  /* Grid layouts & containers */
-  /* Contenedores y layouts de cuadrículas */
   .section-container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 980px;
     margin: 0 auto;
     padding: 0 32px;
-  }
-
-  .text-center {
-    text-align: center;
-  }
-
-  .grid-two-columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
-    align-items: center;
-  }
-
-  /* Apple split layout (bento grid layout) */
-  /* Diseño bento/dividido estilo Apple */
-  .apple-grid-split {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 32px;
-    align-items: stretch;
-  }
-
-  .right-column-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-  }
-
-  /* Left Side: Bold Solid Color Graphic Card (Extensions layout) */
-  /* Lado Izquierdo: Tarjeta de color sólido (Diseño de extensiones) */
-  .graphic-card-solid {
-    background-color: #4c53c4; /* Solid Royal Blue-purple from Safari page reference */
-    border-radius: 24px;
-    padding: 48px;
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
     box-sizing: border-box;
   }
 
-  .solid-card-badge {
-    font-size: 14px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.9;
-  }
-
-  .solid-card-heading {
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin: 40px 0 12px 0;
-  }
-
-  .solid-card-paragraph {
-    font-size: 16px;
-    line-height: 1.5;
-    opacity: 0.9;
-    margin: 0 0 40px 0;
-  }
-
-  .solid-card-icon-container {
-    opacity: 0.95;
-  }
-
-  .solid-card-svg {
-    width: 64px;
-    height: 64px;
-  }
-
-  .plus-action-indicator {
-    position: absolute;
-    bottom: 32px;
-    right: 32px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    cursor: pointer;
-  }
-
-  /* Right Side: Clean Safari-like Description Card and visuals */
-  /* Lado Derecho: Tarjeta descriptiva y visualizaciones */
-  .description-card-visual {
-    background-color: #ffffff;
-    border: 1px solid var(--color-hairline);
-    border-radius: 24px;
-    padding: 48px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-sizing: border-box;
-    gap: 32px;
-  }
-
-  .bg-parchment-card {
-    background-color: var(--color-canvas-parchment);
-  }
-
-  .desc-card-header {
-    margin-bottom: 8px;
-  }
-
-  .desc-card-title {
-    font-size: 24px;
-    font-weight: 600;
-    margin: 0 0 12px 0;
-    color: var(--color-ink);
-  }
-
-  .desc-card-text {
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--color-ink-muted-80);
-    margin: 0;
-  }
-
-  /* Replicated Safari Privacy Report popover bubble (anti-ai-slop, realistic UI element) */
-  /* Burbuja de Informe de Privacidad estilo Safari replicada en CSS puro */
-  .privacy-report-popover {
-    background-color: #ffffff;
-    border: 1px solid #d2d2d7;
-    border-radius: 16px;
-    padding: 20px;
-    width: 100%;
-    max-width: 380px;
-    margin: 0 auto;
-    position: relative;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-    box-sizing: border-box;
-  }
-
-  /* Little pointer arrow on top */
-  .privacy-report-popover::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 40px;
-    width: 14px;
-    height: 14px;
-    background-color: #ffffff;
-    border-left: 1px solid #d2d2d7;
-    border-top: 1px solid #d2d2d7;
-    transform: rotate(45deg);
-  }
-
-  .popover-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    border-bottom: 1px solid #f2f2f7;
-    padding-bottom: 12px;
-    margin-bottom: 12px;
-  }
-
-  .shield-badge-group {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .popover-shield-number {
-    font-size: 28px;
-    font-weight: 700;
-    color: #ffffff;
-    background-color: #34c759; /* Apple Green */
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .popover-shield-labels {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .popover-host {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-ink);
-  }
-
-  .popover-sub {
-    font-size: 11px;
-    color: var(--color-ink-muted-48);
-  }
-
-  .popover-info-icon {
-    font-size: 16px;
-    color: #8e8e93;
-    cursor: default;
-  }
-
-  .popover-tracker-title {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #8e8e93;
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-  }
-
-  .popover-tracker-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .popover-tracker-item {
-    font-family: monospace;
-    font-size: 12px;
-    color: #3a3a3c;
-    word-break: break-all;
-  }
-
-  /* Replicated Firefox Update cycle graphic */
-  /* Gráfico de ciclo de actualizaciones de Firefox en CSS */
-  .update-cycle-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    width: 100%;
-    max-width: 360px;
-    margin: 0 auto;
-  }
-
-  .update-node {
-    padding: 10px 20px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 14px;
-  }
-
-  .update-node.source {
-    background-color: #ff9500;
-    color: #ffffff;
-  }
-
-  .update-node.app {
-    background-color: var(--color-primary);
-    color: #ffffff;
-  }
-
-  .update-arrow {
-    font-size: 20px;
-    font-weight: bold;
-    color: var(--color-ink-muted-48);
-    animation: slide-right 1.5s infinite;
-  }
-
-  @keyframes slide-right {
-    0% { transform: translateX(-5px); opacity: 0.3; }
-    50% { transform: translateX(5px); opacity: 1; }
-    100% { transform: translateX(-5px); opacity: 0.3; }
-  }
-
-  .update-badge {
-    background-color: #34c759;
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 6px;
-    text-transform: uppercase;
-  }
-
-  /* Comparison block & table styles */
-  /* Bloque de comparación y estilos de tabla */
-  .comparison-block {
-    width: 100%;
-  }
-
-  .badge-wrap-center {
-    margin-bottom: 12px;
-  }
-
-  .badge-white {
-    color: #ffffff !important;
-  }
-
-  .tile-title-center {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 40px;
-    font-weight: 600;
-    line-height: 1.10;
-    letter-spacing: -0.01em;
-    margin: 0 0 48px 0;
-    text-align: center;
-  }
-
-  .comparison-table-wrapper {
-    background-color: #0c0c0e;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 24px;
-    padding: 32px;
-    max-width: 960px;
-    margin: 0 auto;
-    overflow-x: auto;
-  }
-
-  .comparison-table {
-    width: 100%;
-    border-collapse: collapse;
-    color: #ffffff;
-  }
-
-  .comparison-table th {
-    padding: 16px 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-weight: 600;
-  }
-
-  .th-browser {
-    width: 140px;
-  }
-
-  .table-browser-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-  }
-
-  .table-browser-icon {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    border-radius: 6px;
-  }
-
-  .table-browser-icon-svg {
-    width: 32px;
-    height: 32px;
-  }
-
-  .table-browser-icon-svg.compass-blue {
-    color: var(--color-primary-on-dark);
-  }
-
-  .table-browser-icon-svg.chrome-colors {
-    color: #ffcc00;
-  }
-
-  .comparison-table td {
-    padding: 20px 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    font-size: 16px;
-  }
-
-  .comparison-table tr:last-child td {
-    border-bottom: none;
-  }
-
-  .feature-cell {
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.9);
-  }
-
-  .status-cell {
-    text-align: center;
-  }
-
-  .check-circle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background-color: #34c759;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: bold;
-  }
-
-  .cross-circle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background-color: #ff3b30;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: bold;
-  }
-
-  /* Typography styles matching DESIGN.md */
-  /* Estilos de tipografía mapeados a DESIGN.md */
-  .hero-title {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 56px;
-    font-weight: 600;
-    line-height: 1.07;
-    letter-spacing: -0.28px; /* SF Pro Display tight tracking */
-    margin: 0 0 12px 0;
-  }
-
-  .hero-tagline {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 1.14;
-    letter-spacing: 0.196px;
-    color: var(--color-ink-muted-80);
-    margin: 0 0 24px 0;
-    opacity: 0.9;
-  }
-
-  .tile-dark .hero-tagline {
-    color: var(--color-body-muted);
-  }
-
-  /* final HeroCTA subtitle is white */
-  /* El subtítulo del HeroCTA final es blanco */
-  .tagline-white {
-    color: #ffffff !important;
-    opacity: 1 !important;
-  }
-
-  .tile-title {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 40px;
-    font-weight: 600;
-    line-height: 1.10;
-    letter-spacing: -0.01em; /* Negative tracking for display */
-    margin: 0 0 20px 0;
-  }
-
-  .tile-text {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 17px; /* 17px body standard */
-    font-weight: 400;
-    line-height: 1.47;
-    letter-spacing: -0.374px;
-    margin: 0 0 16px 0;
-    opacity: 0.95;
-  }
-
-  .tile-text-muted {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.47;
-    letter-spacing: -0.374px;
-    color: var(--color-ink-muted-48);
-    margin: 0;
-  }
-
-  .tile-dark .tile-text-muted {
-    color: var(--color-body-muted);
-    opacity: 0.7;
-  }
-
-  .tile-badge {
-    display: inline-block;
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 12px;
-  }
-
-  .badge-blue {
-    color: var(--color-primary-on-dark);
-  }
-
-  .tile-light .badge-blue,
-  .tile-parchment .badge-blue {
-    color: var(--color-primary);
-  }
-
-  /* Logo wrapper */
-  .logo-wrapper {
-    margin-bottom: 24px;
-  }
+  .text-center { text-align: center; }
 
   .seafari-logo {
     width: 96px;
     height: 96px;
     object-fit: contain;
     border-radius: 20px;
+    margin-bottom: 24px;
   }
 
-  /* Warning banner warning styles */
-  /* Estilos para el banner de advertencia */
-  .warning-banner {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    background-color: rgba(11, 190, 245, 0.07);
-    border: 1px solid rgba(0, 157, 255, 0.25);
-    border-radius: 12px; /* rounded.md style */
-    padding: 16px 24px;
-    text-align: left;
-    max-width: 800px;
-    width: 100%;
-    margin: 0 auto 32px;
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 14px;
-    line-height: 1.43;
-    color: var(--color-ink);
-    box-sizing: border-box;
+  .hero-title {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.28px;
+    margin: 0 0 12px;
   }
 
-  .warning-icon {
-    color: #0b97f5;
+  .hero-tagline {
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--color-ink-muted);
+    margin: 0 auto 40px;
+    max-width: 620px;
+  }
+
+  /* ---- v4 banner ---- */
+
+  .version-banner {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 32px;
+    text-align: left;
+    background-color: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: 22px;
+    padding: 28px 32px;
+    margin: 0 auto;
+    max-width: 860px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 30px rgba(0, 0, 0, 0.05);
+  }
+
+  .version-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+  }
+
+  .version-title {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+  }
+
+  .version-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+    margin: 0;
+    max-width: 520px;
+  }
+
+  .version-note {
+    font-size: 13px;
+    color: var(--color-ink-faint);
+    margin: 10px 0 0;
+  }
+
+  .version-banner-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     flex-shrink: 0;
   }
 
-  .warning-content {
-    flex-grow: 1;
-  }
+  /* Smooth scroll when the banner jumps to the downloads section, and enough
+     offset that the floating header does not cover the heading. */
+  /* Desplazamiento suave al saltar del banner a las descargas, con margen
+     suficiente para que la cabecera flotante no tape el título. */
+  html { scroll-behavior: smooth; }
 
-  .warning-highlight {
-    color: #0967b4;
-    font-weight: 600;
-  }
+  #downloads { scroll-margin-top: 100px; }
 
-  /* Apple Button grammars: pills, scale-down on active, outline variants */
-  /* Botones estilo Apple: píldoras, escala reducida al pulsar, variantes outline */
-  .cta-actions {
-    display: flex;
-    gap: 16px;
-    margin-top: 24px;
-    margin-bottom: 48px;
-    justify-content: center;
-  }
+  /* ---- buttons ---- */
+
+  [hidden] { display: none !important; }
 
   .btn {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 17px;
-    font-weight: 400;
+    font-size: 16px;
     padding: 11px 22px;
-    border-radius: 9999px; /* rounded.pill */
+    border-radius: 999px;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
     cursor: pointer;
     transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s, border-color 0.2s;
   }
 
-  .btn:active {
-    transform: scale(0.95); /* Active micro-interaction from DESIGN.md */
-  }
+  .btn:active { transform: scale(0.96); }
 
   .btn-primary {
     background-color: var(--color-primary);
@@ -1208,358 +526,190 @@ const jsonLd = {
     border: 1px solid var(--color-primary);
   }
 
-  .btn-secondary:hover {
-    background-color: rgba(0, 102, 204, 0.05);
-  }
+  .btn-secondary:hover { background-color: rgba(0, 102, 204, 0.06); }
 
-  .btn-secondary-on-dark {
-    background-color: transparent;
-    color: var(--color-primary-on-dark);
-    border: 1px solid var(--color-primary-on-dark);
-  }
+  /* ---- hero demo screenshot ---- */
+  /* ---- captura de demostración del hero ---- */
 
-  .btn-secondary-on-dark:hover {
-    background-color: rgba(41, 151, 255, 0.08);
-  }
-
-  /* Video container without mock browser frame */
-  /* Contenedor del video sin el cromo del navegador */
-  .video-container-raw {
-    width: 100%;
-    max-width: 960px;
-    border-radius: 18px; /* rounded.lg */
-    overflow: hidden;
-    background-color: #000000;
-    box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0px; /* Only shadow in layout, product-shadow */
-    border: 1px solid var(--color-hairline);
+  .hero-demo {
+    max-width: 860px;
     margin: 40px auto 0;
-    aspect-ratio: 16/10;
-    display: flex;
   }
 
-  .video-container-raw iframe {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* v3 feature section */
-  .new-v3-section .section-header-wrap {
-    max-width: 820px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .ua-demo {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 48px;
-    align-items: center;
-    margin-bottom: 64px;
-  }
-
-  .ua-video {
-    position: relative;
-    border-radius: 22px;
-    overflow: hidden;
-    background: #000;
-    border: 1px solid var(--color-hairline);
-    box-shadow: rgba(0, 0, 0, 0.16) 3px 5px 30px 0px;
-    aspect-ratio: 16 / 10;
-  }
-
-  .ua-video video {
+  .hero-demo img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .ua-video-label {
-    position: absolute;
-    left: 16px;
-    top: 16px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.62);
-    color: #fff;
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    pointer-events: none;
-  }
-
-  .ua-copy {
-    text-align: left;
-  }
-
-  .ua-title {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: clamp(24px, 3vw, 32px);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--color-ink);
-    margin: 0 0 16px;
-  }
-
-  .ua-text {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
-    color: var(--color-ink-muted-80);
-    margin: 0 0 20px;
-  }
-
-  .ua-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .ua-list li {
-    position: relative;
-    padding-left: 22px;
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--color-ink-muted-80);
-  }
-
-  .ua-list li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: #34c759;
-    font-weight: 700;
-  }
-
-  .v3-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .v3-card {
-    padding: 32px;
-    border-radius: 22px;
+    height: auto;
+    border-radius: 18px;
     border: 1px solid var(--color-hairline);
-    background: var(--color-canvas-parchment);
+    box-shadow: rgba(0, 0, 0, 0.18) 3px 5px 30px 0px;
   }
 
-  .v3-card-kicker {
-    display: block;
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 12px;
+  /* ---- section headers ---- */
+
+  .section-header {
+    max-width: 640px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  .tile-badge {
+    display: inline-block;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.08em;
     text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--color-primary);
     margin-bottom: 12px;
   }
 
-  .v3-card-title {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 21px;
+  .tile-title {
+    font-size: 40px;
     font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: var(--color-ink);
-    margin: 0 0 10px;
-  }
-
-  .v3-card-text {
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--color-ink-muted-80);
-    margin: 0;
-  }
-
-  /* Specifications layout (Parchment Tile 3) */
-  /* Layout de especificaciones técnicas (Lienzo Parchment Tile 3) */
-  .section-header-wrap {
-    margin-bottom: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
   }
 
   .tile-text-narrow {
-    max-width: 600px;
-    margin: 0 auto;
     font-size: 17px;
-    color: var(--color-ink-muted-80);
+    line-height: 1.47;
+    color: var(--color-ink-muted);
+    margin: 0;
   }
 
-  /* Minimal package list grid - anti-ai-slop, clean layout */
-  /* Rejilla de lista de paquetes minimalista - anti-ai-slop, diseño limpio */
-  .packages-list-minimal {
+  /* ---- feature list ---- */
+
+  .feature-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 56px;
   }
 
-  .pkg-item {
+  .feature-row { padding: 0; }
+
+  .feature-row::before {
+    /* Small check mark, in Apple green. */
+    /* Pequeña marca de verificación, en verde Apple. */
+    content: '✓';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: rgba(52, 199, 89, 0.12);
+    color: #248a3d;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .feature-title {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    margin: 0 0 8px;
+  }
+
+  .feature-text {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  /* ---- downloads ---- */
+
+  .download-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .download-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
     background-color: var(--color-canvas);
     border: 1px solid var(--color-hairline);
-    border-radius: 20px;
-    padding: 32px;
+    border-radius: 18px;
+    padding: 22px 26px;
+    text-decoration: none;
+    color: inherit;
     transition: border-color 0.2s;
   }
 
-  .pkg-item:hover {
-    border-color: #bbbbbb;
+  .download-row:hover { border-color: #b9b9be; }
+
+  .download-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+    color: var(--color-ink);
   }
 
-  .pkg-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+  .download-note {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-ink-muted);
+    margin: 0;
   }
 
-  .pkg-logo {
-    width: 44px;
-    height: 44px;
+  .download-arrow {
+    font-size: 18px;
+    color: var(--color-primary);
     flex-shrink: 0;
   }
 
-  .debian-color { color: #d70a53; }
-  .fedora-color { color: #3c6eb4; }
-  .arch-color { color: #1793d1; }
-
-  .pkg-details {
+  .cta-actions {
     display: flex;
-    flex-direction: column;
-  }
-
-  .pkg-title-text {
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--color-ink);
-    margin: 0 0 4px 0;
-  }
-
-  .pkg-extension {
-    font-family: monospace;
-    font-size: 13px;
-    color: var(--color-ink-muted-48);
-  }
-
-  /* Final CTA layout details */
-  /* Detalles finales de la llamada a la acción */
-  .cta-container {
-    padding: 40px 0;
-  }
-
-  .justify-center {
     justify-content: center;
+    margin-top: 32px;
   }
 
-  /* Responsive styling definitions */
-  /* Definiciones de diseño responsive */
-  @media (max-width: 1024px) {
-    .packages-list-minimal {
-      grid-template-columns: repeat(2, 1fr);
-    }
+  .page-footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-ink-faint);
+    margin: 40px 0 0;
   }
 
-  @media (max-width: 968px) {
-    .apple-grid-split {
+  /* ---- responsive ---- */
+
+  @media (max-width: 860px) {
+    .version-banner {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+      padding: 26px;
+    }
+
+    .version-text { max-width: none; }
+    .version-banner-actions { align-items: stretch; }
+  }
+
+  @media (max-width: 760px) {
+    .feature-list {
       grid-template-columns: 1fr;
       gap: 32px;
-    }
-
-    .ua-demo {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      margin-bottom: 48px;
-    }
-
-    .v3-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .graphic-card-solid {
-      min-height: 320px;
-      padding: 32px;
-    }
-
-    .description-card-visual {
-      min-height: auto;
-      padding: 32px;
-    }
-
-    .solid-card-heading {
-      font-size: 32px;
-      margin: 24px 0;
-    }
-
-    .tile-title-center {
-      font-size: 34px;
     }
   }
 
   @media (max-width: 640px) {
-    .tile {
-      padding: 48px 0;
-    }
-
-    .hero-section {
-      padding-top: 120px;
-    }
-
-    .hero-title {
-      font-size: 40px;
-    }
-
-    .hero-tagline {
-      font-size: 21px;
-    }
-
-    .warning-banner {
-      flex-direction: column;
-      text-align: center;
-      gap: 12px;
-      padding: 16px;
-    }
-
-    .v3-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .v3-card {
-      padding: 24px;
-    }
-
-    .cta-actions {
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      width: 100%;
-    }
-
-    .btn {
-      width: 100%;
-      max-width: 280px;
-    }
-
-    .packages-list-minimal {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .comparison-table th, .comparison-table td {
-      padding: 12px;
-      font-size: 14px;
-    }
-
-    .th-browser span {
-      display: none; /* Hide labels on mobile header, keep only icon */
-    }
+    .tile { padding: 48px 0; }
+    .hero-section { padding-top: 120px; }
+    .hero-title { font-size: 40px; }
+    .hero-tagline { font-size: 19px; }
+    .tile-title { font-size: 30px; }
+    .section-container { padding: 0 20px; }
+    .download-row { padding: 18px 20px; }
   }
 </style>
