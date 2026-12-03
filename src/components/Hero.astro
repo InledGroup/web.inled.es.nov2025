@@ -60,8 +60,8 @@ const copy = {
     <p class="hero-subtitle">{copy.subtitle}</p>
 
     <div class="hero-actions">
-      <a href="https://link.inled.es/discord" class="btn btn--primary"><i class="fa-brands fa-discord" aria-hidden="true"></i>{copy.primary}</a>
-      <a href="https://link.inled.es/telegram" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">
+      <a href="https://link.inled.es/discord" class="btn btn--primary" data-ev="discord_join"><i class="fa-brands fa-discord" aria-hidden="true"></i>{copy.primary}</a>
+      <a href="https://link.inled.es/telegram" class="btn btn--secondary" target="_blank" rel="noopener noreferrer" data-ev="telegram_join">
         <i class="fa-brands fa-telegram" aria-hidden="true"></i>
         {copy.secondary}
       </a>
@@ -81,6 +81,8 @@ const copy = {
             target={project.href.startsWith('http') ? '_blank' : undefined}
             rel={project.href.startsWith('http') ? 'noopener noreferrer' : undefined}
             title={project.name}
+            data-ev="app_open"
+            data-ev-m={project.name}
           >
             <img src={project.logo} alt={project.name} loading="lazy" />
             <span>{project.name}</span>

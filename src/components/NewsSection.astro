@@ -29,7 +29,7 @@ const updates = landingUpdates.slice(0, 3);
         <p class="news-group-label">{lang === 'es' ? 'Actualizaciones' : 'Updates'}</p>
 
         {updates.map((update) => (
-          <a href={localize(update.link)} class="story" target={update.link.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+          <a href={localize(update.link)} class="story" target={update.link.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" data-ev="blog_open" data-ev-m={update.title[lang]}>
             <span class="story-main">
               <span class="story-kicker">{update.tag[lang]}</span>
               <span class="story-title">{update.title[lang]}</span>
@@ -57,7 +57,7 @@ const updates = landingUpdates.slice(0, 3);
       <p class="news-group-label">{lang === 'es' ? 'Del blog' : 'From the blog'}</p>
 
       {latestPosts.length > 0 ? latestPosts.map((post) => (
-        <a href={localize(`/blog/${post.slug}`)} class="story">
+        <a href={localize(`/blog/${post.slug}`)} class="story" data-ev="blog_open" data-ev-m={post.title}>
           <span class="story-main">
             <span class="story-kicker">
               {post.tags.length > 0 ? post.tags[0] : 'Blog'}
@@ -82,7 +82,7 @@ const updates = landingUpdates.slice(0, 3);
       )}
     </div>
 
-    <a href={localize('/blog')} class="blog-view-all">
+    <a href={localize('/blog')} class="blog-view-all" data-ev="blog_open" data-ev-m="all">
       {lang === 'es' ? 'Ver todo el blog' : 'View all posts'}
       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>

@@ -21,28 +21,30 @@ const year = new Date().getFullYear();
       <div class="footer-grid">
         <div class="footer-col">
           <h4 class="footer-col-title">{lang === 'es' ? 'Proyectos' : 'Projects'}</h4>
-          <a href="https://insuite.inled.es" target="_blank" rel="noopener">InSuite</a>
-          <a href={localize('/apps/seafari')}>Seafari</a>
-          <a href="https://os.inled.es" target="_blank" rel="noopener">Pulsar OS</a>
-          <a href={localize('/apps/codexbar-gnome')}>CodexBar</a>
-          <a href={localize('/#projects')} class="footer-more">{lang === 'es' ? 'Ver todos' : 'View all'}</a>
+          <a href="https://insuite.inled.es" target="_blank" rel="noopener" data-ev="app_open" data-ev-m="InSuite">InSuite</a>
+          <a href={localize('/apps/seafari')} data-ev="app_open" data-ev-m="Seafari">Seafari</a>
+          <a href="https://os.inled.es" target="_blank" rel="noopener" data-ev="app_open" data-ev-m="Pulsar OS">Pulsar OS</a>
+          <a href={localize('/apps/codexbar-gnome')} data-ev="app_open" data-ev-m="CodexBar">CodexBar</a>
+          <a href={localize('/#projects')} class="footer-more" data-ev="page_open" data-ev-m="projects">{lang === 'es' ? 'Ver todos' : 'View all'}</a>
         </div>
         <div class="footer-col">
           <h4 class="footer-col-title">{lang === 'es' ? 'Recursos' : 'Resources'}</h4>
-          <a href={localize('/blog')}>Blog</a>
-          <a href="https://github.com/InledGroup" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://link.inled.es/discord" target="_blank" rel="noopener">Discord</a>
-          <a href="https://matrix.inled.es" target="_blank" rel="noopener">Matrix</a>
-          <a href="https://www.reddit.com/r/InledGroupCommunity/" target="_blank" rel="noopener">Reddit</a>
-          <a href="https://hosted.inled.es/" target="_blank" rel="noopener">Press Kit</a>
+          <a href={localize('/blog')} data-ev="blog_open">Blog</a>
+          <a href="https://github.com/InledGroup" target="_blank" rel="noopener" data-ev="github_open">GitHub</a>
+          <a href="https://link.inled.es/discord" target="_blank" rel="noopener" data-ev="discord_join">Discord</a>
+          <a href="https://link.inled.es/telegram" target="_blank" rel="noopener" data-ev="telegram_join">Telegram</a>
+          <a href="https://matrix.inled.es" target="_blank" rel="noopener" data-ev="matrix_join">Matrix</a>
+          <a href="https://link.inled.es/reddit" target="_blank" rel="noopener" data-ev="reddit_open">Reddit</a>
+          <a href="https://link.inled.es/yt" target="_blank" rel="noopener" data-ev="youtube_open">YouTube</a>
+          <a href="https://hosted.inled.es/" target="_blank" rel="noopener" data-ev="presskit_open">Press Kit</a>
         </div>
         <div class="footer-col">
           <h4 class="footer-col-title">{t('footer.legaltitle')}</h4>
-          <a href={localize('/aviso-legal')}>{t('footer.legal')}</a>
-          <a href={localize('/privacy-policy')}>{t('footer.privacy')}</a>
-          <a href={localize('/cookie-policy')}>{t('footer.cookies')}</a>
-          <a href={localize('/eu-ai-act')}>{t('footer.aiact')}</a>
-          <a href={localize('/contacto')}>{t('nav.contact')}</a>
+          <a href={localize('/aviso-legal')} data-ev="page_open" data-ev-m="legal">{t('footer.legal')}</a>
+          <a href={localize('/privacy-policy')} data-ev="page_open" data-ev-m="privacy">{t('footer.privacy')}</a>
+          <a href={localize('/cookie-policy')} data-ev="page_open" data-ev-m="cookies">{t('footer.cookies')}</a>
+          <a href={localize('/eu-ai-act')} data-ev="page_open" data-ev-m="ai-act">{t('footer.aiact')}</a>
+          <a href={localize('/contacto')} data-ev="contact_open">{t('nav.contact')}</a>
         </div>
       </div>
     </div>

@@ -41,17 +41,17 @@ const t = {
       <p class="community-subtitle">{t.subtitle}</p>
 
       <div class="community-actions">
-        <a href="https://link.inled.es/discord" target="_blank" rel="noopener" class="btn btn--primary">
+        <a href="https://link.inled.es/discord" target="_blank" rel="noopener" class="btn btn--primary" data-ev="discord_join">
           <i class="fa-brands fa-discord" aria-hidden="true"></i>
           {t.discord}
         </a>
-        <a href="https://link.inled.es/telegram" target="_blank" rel="noopener" class="btn btn--secondary">
+        <a href="https://link.inled.es/telegram" target="_blank" rel="noopener" class="btn btn--secondary" data-ev="telegram_join">
           <i class="fa-brands fa-telegram" aria-hidden="true"></i>
           {t.telegram}
         </a>
       </div>
 
-      <a href="https://github.com/InledGroup" target="_blank" rel="noopener" class="github-row">
+      <a href="https://github.com/InledGroup" target="_blank" rel="noopener" class="github-row" data-ev="github_open">
         <i class="fa-brands fa-github github-icon" aria-hidden="true"></i>
         <span class="github-text">
           <span class="github-name">{t.githubTitle}</span>
@@ -66,7 +66,7 @@ const t = {
       <h3 class="collab-title">{t.collabTitle}</h3>
       <p class="collab-desc">{t.collabDesc}</p>
       <p class="collab-note">{t.collabNote}</p>
-      <a class="btn btn--primary collab-cta" href={localize('/contacto')}>{t.collabCta}</a>
+      <a class="btn btn--primary collab-cta" href={localize('/contacto')} data-ev="contact_open" data-ev-m="collab">{t.collabCta}</a>
     </div>
   </div>
 </section>

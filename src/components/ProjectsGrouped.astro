@@ -159,6 +159,8 @@ const products = allProducts
                 href={localize(feature.href)}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
+                data-ev="app_open"
+                data-ev-m={feature.name}
               >
                 {feature.cta}
               </a>
@@ -244,6 +246,8 @@ const products = allProducts
               href={localize(product.link)}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
+              data-ev="app_open"
+              data-ev-m={product.name}
             >
               <img class="product-icon" src={product.icon} alt="" loading="lazy" />
               <span class="product-copy">
@@ -260,7 +264,7 @@ const products = allProducts
       </div>
     </div>
 
-    <a class="archived-link" href={localize('/archivados')}>
+    <a class="archived-link" href={localize('/archivados')} data-ev="page_open" data-ev-m="archived">
       {t('Ver proyectos archivados', 'See archived projects')} →
     </a>
 
@@ -276,7 +280,7 @@ const products = allProducts
           )}
         </p>
       </div>
-      <a class="brand-strategy-link" href={localize('/brand-strategy')}>
+      <a class="brand-strategy-link" href={localize('/brand-strategy')} data-ev="page_open" data-ev-m="brand-strategy">
         {t('Leer más', 'Learn more')}
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
       </a>

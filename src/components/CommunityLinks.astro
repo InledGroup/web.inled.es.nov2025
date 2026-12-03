@@ -8,26 +8,31 @@ const links = [
     title: { es: 'Listado infraestructura', en: 'Infrastructure list' },
     desc: { es: 'Lista completa de servicios de Inled que mantienen vivo todo el proyecto', en: 'Complete list of Inled services that keep the entire project alive' },
     href: 'https://infra.inled.es',
+    ev: 'infra_open',
   },
   {
     title: { es: 'Status', en: 'Status' },
     desc: { es: 'Comprueba el estado de todos los sitios y servidores', en: 'Check the status of all sites and servers' },
     href: 'https://status.inled.es',
+    ev: 'status_open',
   },
   {
     title: { es: 'Documentación', en: 'Documentation' },
     desc: { es: 'Documentación técnica y guías de uso', en: 'Technical documentation and usage guides' },
     href: 'https://help.inled.es',
+    ev: 'docs_open',
   },
   {
     title: { es: 'Press Kit', en: 'Press Kit' },
     desc: { es: 'Kit de prensa y todas las imágenes y recursos de marca de Inled', en: 'Press kit and all Inled brand images and assets' },
     href: 'https://hosted.inled.es/',
+    ev: 'presskit_open',
   },
   {
     title: { es: 'Tablero de tareas', en: 'Task board' },
     desc: { es: 'Tareas de mantenimiento, errores y mejoras a aplicaciones', en: 'Maintenance tasks, bugs and improvements for apps' },
     href: 'https://github.com/orgs/InledGroup/projects/1/views/1',
+    ev: 'github_open',
   }
 ];
 
@@ -47,7 +52,7 @@ const header = {
 
     <div class="links-list">
       {links.map((link, i) => (
-        <a href={link.href} target="_blank" rel="noopener noreferrer" class="link-row" style={`animation-delay: ${i * 30}ms`}>
+        <a href={link.href} target="_blank" rel="noopener noreferrer" class="link-row" style={`animation-delay: ${i * 30}ms`} data-ev={link.ev} data-ev-m={link.title[lang]}>
           <span class="link-index">{String(i + 1).padStart(2, '0')}</span>
           <div class="link-content">
             <span class="link-title">{link.title[lang]}</span>

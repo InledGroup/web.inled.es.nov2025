@@ -35,7 +35,7 @@ const { title, subtitle, products } = Astro.props;
 
     <div class="products-grid">
       {products.map((product, index) => (
-        <a href={product.link} class="product-card" data-index={index}>
+        <a href={product.link} class="product-card" data-index={index} data-ev="app_open" data-ev-m={product.name}>
           <div class="product-icon"><img src={product.icon}></div>
           <div class="product-header">
             <h3 class="product-name">{product.name}</h3>

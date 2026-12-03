@@ -18,15 +18,15 @@ const matrixUrl = "https://matrix.inled.es";
         <p class="contribute-warning">{t('contribute.warning')}</p>
       </div>
       <div class="contribute-actions">
-        <a href={discordInviteUrl} target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+        <a href={discordInviteUrl} target="_blank" rel="noopener noreferrer" class="btn btn-discord" data-ev="discord_join">
           <i class="fa-brands fa-discord"></i>
           {t('contribute.discord')}
         </a>
-        <a href={matrixUrl} target="_blank" rel="noopener noreferrer" class="btn btn-matrix">
+        <a href={matrixUrl} target="_blank" rel="noopener noreferrer" class="btn btn-matrix" data-ev="matrix_join">
 
           {t('contribute.matrix')}
         </a>
-        <a href={githubOrgUrl} target="_blank" rel="noopener noreferrer" class="btn btn-github">
+        <a href={githubOrgUrl} target="_blank" rel="noopener noreferrer" class="btn btn-github" data-ev="github_open">
           <i class="fa-brands fa-github"></i>
           {t('contribute.github')}
         </a>

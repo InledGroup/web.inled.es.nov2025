@@ -6,47 +6,53 @@ const t = useTranslations(lang);
 const localize = useTranslatedPath(lang);
 
 const productLinks = [
-  { label: 'Pulsar OS', href: 'https://os.inled.es' },
-  { label: 'CodexBar', href: '/apps/codexbar-gnome' },
-  { label: 'Seafari', href: '/apps/seafari' },
-  { label: 'InSuite', href: 'https://insuite.inled.es' },
+  { label: 'Pulsar OS', href: 'https://os.inled.es', ev: 'app_open' },
+  { label: 'CodexBar', href: '/apps/codexbar-gnome', ev: 'app_open' },
+  { label: 'Seafari', href: '/apps/seafari', ev: 'app_open' },
+  { label: 'InSuite', href: 'https://insuite.inled.es', ev: 'app_open' },
 ];
 
 const sectionLinks = [
-  { label: lang === 'es' ? 'Proyectos' : 'Projects', href: '/#projects' },
-  { label: 'Blog', href: '/blog' },
-  { label: t('nav.contact'), href: '/contacto' },
+  { label: lang === 'es' ? 'Proyectos' : 'Projects', href: '/#projects', ev: 'page_open' },
+  { label: 'Blog', href: '/blog', ev: 'blog_open' },
+  { label: t('nav.contact'), href: '/contacto', ev: 'contact_open' },
 ];
 
 const socials = [
   {
     label: 'GitHub',
     href: 'https://github.com/InledGroup',
+    ev: 'github_open',
     icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.012c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.091-.646.35-1.088.636-1.339-2.221-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.338 1.909-1.295 2.748-1.025 2.748-1.025.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.847-2.337 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.749 0 .268.18.579.688.481C19.138 20.174 22 16.426 22 12.012 22 6.484 17.523 2 12 2z"/></svg>`,
   },
   {
     label: 'Discord',
     href: 'https://link.inled.es/discord',
+    ev: 'discord_join',
     icon: `<i class="fa-brands fa-discord" style="font-size: 15px;"></i>`,
   },
   {
     label: 'Telegram',
     href: 'https://link.inled.es/telegram',
+    ev: 'telegram_join',
     icon: `<i class="fa-brands fa-telegram" style="font-size: 15px;"></i>`,
   },
   {
     label: 'Matrix',
     href: 'https://matrix.inled.es',
+    ev: 'matrix_join',
     icon: `<svg width="15" height="15" viewBox="0 0 640 640" fill="currentColor"><path d="M125.6 91L92.7 91L92.7 549L125.6 549L125.6 560L80 560L80 80L125.6 80L125.6 91zM560 560L514.4 560L514.4 549L547.3 549L547.3 91L514.4 91L514.4 80L560 80L560 560zM388.1 231.6C397.1 231.6 405.5 232.7 413.3 234.9C421.1 237.1 427.6 240.6 433.1 245.5C438.6 250.4 442.9 256.7 446 264.5C449 272.3 450.6 281.8 450.6 292.8L450.6 407.3L403.6 407.3L403.6 310.3C403.6 304.6 403.4 299.1 403 294C402.6 288.9 401.3 284.5 399.4 280.8C397.4 277 394.5 274 390.7 271.8C386.9 269.6 381.6 268.5 375 268.5C368.4 268.5 363 269.8 358.9 272.3C354.8 274.9 351.6 278.1 349.3 282.3C347 286.4 345.4 291 344.7 296.2C344 301.4 343.5 306.6 343.5 311.9L343.5 407.2L296.5 407.2L296.5 311.2C296.5 306.1 296.4 301.1 296.1 296.2C295.9 291.2 294.9 286.7 293.2 282.4C291.5 278.3 288.8 274.8 284.9 272.3C281 269.8 275.4 268.5 267.8 268.5C265.6 268.5 262.6 269 259 270C255.4 271 251.8 272.9 248.4 275.6C245 278.3 242 282.3 239.6 287.5C237.2 292.7 236 299.5 236 307.9L236 407.2L189 407.2L189 235.9L233.3 235.9L233.3 259.1L234 259.1C240.2 250.2 247.7 243.4 256.3 238.6C265 233.7 275 231.3 286.3 231.3C297.1 231.3 307 233.4 315.9 237.6C324.8 241.8 331.6 249.2 336.3 259.8C341.4 252.3 348.3 245.7 357 240C365.7 234.3 376 231.4 387.9 231.4z"/></svg>`,
   },
   {
     label: 'Reddit',
-    href: 'https://www.reddit.com/r/InledGroupCommunity/',
+    href: 'https://link.inled.es/reddit',
+    ev: 'reddit_open',
     icon: `<i class="fa-brands fa-reddit" style="font-size: 15px;"></i>`,
   },
   {
     label: 'YouTube',
-    href: 'https://www.youtube.com/@inledgroup',
+    href: 'https://link.inled.es/yt',
+    ev: 'youtube_open',
     icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001s-.2-1.429-.8-2.057c-.763-.8-1.617-.803-2.011-.849C16.2 5 12 5 12 5h-.01s-4.2 0-7 .095c-.394.046-1.248.049-2.011.849-.6.628-.8 2.057-.8 2.057S2 9.571 2 11.143v1.714c0 1.572.2 3.142.2 3.142s.2 1.429.8 2.057c.763.8 1.767.775 2.221.86C7.8 19 12 19 12 19s4.2 0 7-.095c.394-.046 1.248-.049 2.011-.849.6-.628.8-2.057.8-2.057s.2-1.57.2-3.142v-1.714c0-1.572-.2-3.142-.2-3.142zM10 15.5v-7l6 3.5-6 3.5z"/></svg>`,
   },
 ];
@@ -65,13 +71,15 @@ const socials = [
           class="header-link"
           target={link.href.startsWith('http') ? '_blank' : undefined}
           rel={link.href.startsWith('http') ? 'noopener' : undefined}
+          data-ev={link.ev}
+          data-ev-m={link.label}
         >
           {link.label}
         </a>
       ))}
       <span class="header-divider"></span>
       {sectionLinks.map((link) => (
-        <a href={localize(link.href)} class="header-link">{link.label}</a>
+        <a href={localize(link.href)} class="header-link" data-ev={link.ev} data-ev-m={link.label}>{link.label}</a>
       ))}
     </nav>
 
@@ -82,6 +90,8 @@ const socials = [
             href={social.href}
             target="_blank"
             rel="noopener"
+            data-ev={social.ev}
+            data-ev-m={social.label}
             class="header-icon"
             aria-label={social.label}
             title={social.label}
@@ -113,17 +123,17 @@ const socials = [
     <div class="mobile-menu-inner">
       <p class="mobile-menu-label">{lang === 'es' ? 'Productos' : 'Products'}</p>
       {productLinks.map((link) => (
-        <a href={localize(link.href)} class="mobile-link" target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener' : undefined}>
+        <a href={localize(link.href)} class="mobile-link" target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener' : undefined} data-ev={link.ev} data-ev-m={link.label}>
           {link.label}
         </a>
       ))}
       <p class="mobile-menu-label">{lang === 'es' ? 'Inled' : 'Inled'}</p>
       {sectionLinks.map((link) => (
-        <a href={localize(link.href)} class="mobile-link">{link.label}</a>
+        <a href={localize(link.href)} class="mobile-link" data-ev={link.ev} data-ev-m={link.label}>{link.label}</a>
       ))}
       <div class="mobile-socials">
         {socials.map((social) => (
-          <a href={social.href} target="_blank" rel="noopener" class="header-icon" aria-label={social.label} set:html={social.icon} />
+          <a href={social.href} target="_blank" rel="noopener" data-ev={social.ev} data-ev-m={social.label} class="header-icon" aria-label={social.label} set:html={social.icon} />
         ))}
       </div>
     </div>
