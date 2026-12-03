@@ -11,7 +11,9 @@ export const prerender = true;
  */
 export async function GET() {
   const projectsMap = new Map();
-  const archivedIds = new Set(apps.filter((item) => item.archive).map((item) => item.id));
+  const archivedIds = new Set(
+    [...apps, ...saas].filter((item) => item.archive).map((item) => item.id)
+  );
 
   // Helper to get priority for sorting, same as in projects.json.ts
   // Ayudante para obtener la prioridad de ordenación, igual que en projects.json.ts
@@ -23,6 +25,7 @@ export async function GET() {
   // 1. Process SaaS products
   // 1. Procesar productos SaaS
   saas.forEach(item => {
+    if (item.archive) return;
     projectsMap.set(item.id, {
       name: item.name,
       description: item.description.es,
@@ -91,14 +94,8 @@ export async function GET() {
     const href = item.link.startsWith('http') ? item.link : `https://inled.es${item.link}`;
     markdown += `- **${item.name}:** ${item.description.es} — ${href}\n`;
   }
-  markdown += `\n## Projects & Applications\n\n`;
-
-  sortedProjects.forEach(project => {
-    markdown += `### ${project.name}\n`;
-    markdown += `- **Type:** ${project.type}\n`;
-    markdown += `- **Description:** ${project.description}\n`;
-    markdown += `- **Link:** ${project.link}\n\n`;
-  });
+  // Solo se listan los proyectos destacados de la landing. Nunca archivados.
+  void sortedProjects;
 
   // Add organization metadata at the end
   // Añadir metadatos de la organización al final
