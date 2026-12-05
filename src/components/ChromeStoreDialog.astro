@@ -1,0 +1,241 @@
+---
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  es: {
+    title: 'Muy pronto en la Chrome Web Store',
+    text: 'A partir de febrero de 2027, estas extensiones estarán en la Chrome Web Store. Hasta entonces hay que descargarlas manualmente, como ahora.',
+    confirm: 'Descargar ahora',
+    cancel: 'Cancelar',
+    countdown: 'Descarga automática en {s} s…',
+    opening: 'Abriendo…',
+  },
+  en: {
+    title: 'Coming soon to the Chrome Web Store',
+    text: 'From February 2027, these extensions will be on the Chrome Web Store. Until then they have to be downloaded manually, just like now.',
+    confirm: 'Download now',
+    cancel: 'Cancel',
+    countdown: 'Automatic download in {s} s…',
+    opening: 'Opening…',
+  },
+}[lang] ?? {
+  title: 'Coming soon to the Chrome Web Store',
+  text: '',
+  confirm: 'Download now',
+  cancel: 'Cancel',
+  countdown: 'Automatic download in {s} s…',
+  opening: 'Opening…',
+};
+---
+
+<dialog id="chrome-store-dialog" class="notice" aria-labelledby="chrome-store-title">
+  <button type="button" class="notice-close" data-notice-close aria-label={copy.cancel}>
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+  <h2 id="chrome-store-title">{copy.title}</h2>
+  <p>{copy.text}</p>
+  <p class="notice-countdown" id="chrome-store-countdown" data-template={copy.countdown} aria-live="polite"></p>
+  <div class="notice-actions">
+    <button type="button" class="notice-btn notice-btn--primary" id="chrome-store-continue">
+      {copy.confirm}
+    </button>
+    <button type="button" class="notice-btn" data-notice-close>{copy.cancel}</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('chrome-store-dialog') as HTMLDialogElement | null;
+  const countdownEl = document.getElementById('chrome-store-countdown');
+  const continueBtn = document.getElementById('chrome-store-continue');
+  const SECONDS = 5;
+
+  let target = '';
+  let remaining = SECONDS;
+  let timer: number | undefined;
+
+  const template = countdownEl?.dataset.template ?? '';
+  const paint = () => {
+    if (countdownEl) countdownEl.textContent = template.replace('{s}', String(remaining));
+  };
+
+  const stopTimer = () => {
+    if (timer !== undefined) window.clearInterval(timer);
+    timer = undefined;
+  };
+
+  const proceed = () => {
+    stopTimer();
+    const href = target;
+    dialog?.close();
+    if (href) window.location.assign(href);
+  };
+
+  const startCountdown = () => {
+    stopTimer();
+    remaining = SECONDS;
+    paint();
+    timer = window.setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        proceed();
+        return;
+      }
+      paint();
+    }, 1000);
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-store-notice]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (!dialog) return;
+      event.preventDefault();
+      target = link.href;
+      if (!dialog.open) dialog.showModal();
+      startCountdown();
+    });
+  });
+
+  continueBtn?.addEventListener('click', proceed);
+
+  document.querySelectorAll<HTMLElement>('[data-notice-close]').forEach((button) => {
+    button.addEventListener('click', () => button.closest('dialog')?.close());
+  });
+
+  document.querySelectorAll<HTMLDialogElement>('dialog.notice').forEach((popup) => {
+    popup.addEventListener('click', (event) => {
+      if (event.target === popup) popup.close();
+    });
+  });
+
+  dialog?.addEventListener('close', stopTimer);
+
+  window.addEventListener('pageshow', stopTimer);
+
+</script>
+
+<style is:global>
+  .notice {
+    position: relative;
+    width: min(440px, calc(100vw - 2rem));
+    margin: auto;
+    padding: 2rem 1.75rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+  }
+
+  .notice[open] {
+    animation: notice-in 0.18s ease;
+  }
+
+  .notice::backdrop {
+    background: rgba(18, 18, 22, 0.35);
+    backdrop-filter: blur(3px);
+  }
+
+  @keyframes notice-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .notice h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin: 0 2rem 0.6rem 0;
+    color: var(--text);
+  }
+
+  .notice p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .notice .notice-countdown {
+    margin-top: 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .notice-close {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .notice-close:hover {
+    background: var(--surface-grouped);
+    color: var(--text);
+  }
+
+  .notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .notice-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .notice-btn:hover {
+    border-color: var(--border-hover);
+  }
+
+  .notice-btn--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .notice-btn--primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+</style>

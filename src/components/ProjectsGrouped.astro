@@ -51,17 +51,66 @@ const inSuiteSlides: Slide[] = [
 ];
 
 const seafariSlides: Slide[] = [
-  {
+    {
     type: 'video' as const,
-    src: 'https://hosted.inled.es/cdn/seafari-user-agent-demo.mp4',
-    title: t('User agent personalizado', 'Custom user agent'),
+    src: 'https://hosted.inled.es/cdn/seafari-identity.mp4',
+    poster: '/images/seafari/identity.jpg',
+    title: t('Identidad Safari o Firefox', 'Safari or Firefox identity'),
     desc: t(
-      'Elige cómo se presenta Seafari en cada web y accede a las versiones que necesites.',
-      'Choose how Seafari identifies itself on every site and access the versions you need.'
+      'Las webs te ven como Safari en macOS o como Firefox en tu propio sistema. Se cambia con un clic y la elección se recuerda.',
+      'Websites see Safari on macOS, or Firefox on your own system. One click switches, and the choice is remembered.'
     ),
   },
-    { type: 'image' as const, src: 'https://hosted.inled.es/cdn/seafari-v3-demo.png', title: 'New V3 with lots of improvements!', desc: 'Download it!' },
-
+  {
+    type: 'video' as const,
+    src: 'https://hosted.inled.es/cdn/seafari-tor.mp4',
+    poster: '/images/seafari/tor.jpg',
+    title: t('Tor, integrado', 'Tor, built in'),
+    desc: t(
+      'Abre sitios .onion y esquiva la censura sin una app aparte: Tor está integrado en el navegador.',
+      'Open .onion sites and get past censorship without a separate app: Tor is wired into the browser.'
+    ),
+  },
+  {
+    type: 'video' as const,
+    src: 'https://hosted.inled.es/cdn/seafari-adblock.mp4',
+    poster: '/images/seafari/adblock.jpg',
+    title: t('uBlock Origin, integrado', 'uBlock Origin, built in'),
+    desc: t(
+      'El bloqueador de anuncios y rastreadores de siempre viene instalado y activado por defecto, sin los límites de Manifest V3 que impone Chrome.',
+      'The classic ad and tracker blocker comes installed and enabled by default, with none of the Manifest V3 limits Chrome imposes.'
+    ),
+  },
+  {
+    type: 'video' as const,
+    src: 'https://hosted.inled.es/cdn/seafari-adaptive-colours.mp4',
+    poster: '/images/seafari/adaptive-colours.jpg',
+    title: t('Colores adaptativos', 'Adaptive colours'),
+    desc: t(
+      'La interfaz se tiñe con los colores de la página que visitas, igual que hace Safari.',
+      'The interface tints itself with the colours of the page you are visiting, like Safari does.'
+    ),
+  },
+  {
+    type: 'video' as const,
+    src: 'https://hosted.inled.es/cdn/seafari-wallpapers.mp4',
+    poster: '/images/seafari/wallpapers.jpg',
+    title: t('Fondos de vídeo', 'Video wallpapers'),
+    desc: t(
+      'Selecciona un vídeo en la página de pestaña nueva y se reproduce detrás de tus favoritos, como un fondo animado.',
+      'Select a video on the new-tab page and it plays behind your favourites, like a live wallpaper.'
+    ),
+  },
+  {
+    type: 'video' as const,
+    src: 'https://hosted.inled.es/cdn/seafari-window-buttons.mp4',
+    poster: '/images/seafari/window-buttons.jpg',
+    title: t('Oculta los botones de la ventana', 'Hide the window buttons'),
+    desc: t(
+      'Para gestores de ventanas en mosaico y shells personalizados: esconde los semáforos cuando no los necesites.',
+      'For tiling window managers and custom shells: hide the traffic lights when you do not need them.'
+    ),
+  },
 ];
 
 const features = [

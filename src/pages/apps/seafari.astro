@@ -1,6 +1,6 @@
 ---
-// Seafari product page — v4, simplified: hero + version banner + feature list + downloads.
-// Página de producto de Seafari — v4, simplificada: hero + banner de versión + lista de features + descargas.
+// Seafari product page — v4: hero with video, feature demos and downloads.
+// Página de producto de Seafari — v4: hero con vídeo, demos por feature y descargas.
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import { getLangFromLocals } from '../../i18n/utils';
@@ -18,37 +18,60 @@ const LINUX = 'https://apt.inled.es';
 // Todo el texto vive aquí, en ambos idiomas.
 const copy = {
   en: {
-    title: 'Seafari - Safari on your desktop, with Firefox inside',
+    title: 'Seafari - Safari on Linux and Windows, with Firefox inside',
     description:
-      'Seafari is a Safari-style browser built on Firefox. uBlock Origin included, adaptive colours, Safari or Firefox identity, daily updates and every Firefox extension. Windows support arrives in beta; Linux is still fully supported.',
+      'Seafari is a Safari-style browser built on Firefox. uBlock Origin and Tor included, adaptive colours, video wallpapers, Safari or Firefox identity, daily updates and every Firefox extension. Windows support arrives in beta; Linux is still fully supported.',
     h1: 'Seafari',
-    tagline: 'The Safari experience, with Firefox underneath. Now on Windows and Linux.',
-    bannerKicker: 'v4 · Windows beta',
-    bannerTitle: 'Seafari 4 is out',
-    bannerText:
-      'Seafari 4 introduces Windows support, in beta. Linux keeps full support and is still shipped exactly as before — same browser, packaged for each platform.',
-    bannerPrimary: 'Download for Windows',
-    bannerPrimaryLinux: 'Download from apt.inled.es',
-    bannerSecondary: 'All releases',
-    bannerNote: 'Updates are automatic on Windows, and through the Inled repository on Linux.',
-    demoAlt:
-      'Seafari window showing its Safari-style toolbar, favourites, frequently visited sites and a privacy report with 20,043 trackers prevented.',
-    featuresKicker: 'What you get',
-    featuresTitle: 'Everything, already set up',
-    featuresText: 'No configuration, no add-on hunting, no accounts.',
-    features: [
+    tagline: 'The Safari experience. On Linux and Windows, with ublock Origin, Tor, daily updates, live wallpapers...',
+    demoTitle: 'Seafari demo video',
+    featuresKicker: 'Different from other browsers!',
+    featuresTitle: 'Features to make your life easier',
+    featuresText: 'Seafari is a place to enjoy the internet',
+    demos: [
       {
         title: 'uBlock Origin, built in',
         text: 'The classic ad and tracker blocker comes installed and enabled by default, with none of the Manifest V3 limits Chrome imposes.',
+        video: 'https://hosted.inled.es/cdn/seafari-adblock.mp4',
+        poster: '/images/seafari/adblock.jpg',
+        alt: 'Seafari blocking ads and trackers on Google with uBlock Origin.',
       },
       {
         title: 'Adaptive colours',
         text: 'The interface tints itself with the colours of the page you are visiting, like Safari does.',
+        video: 'https://hosted.inled.es/cdn/seafari-adaptive-colours.mp4',
+        poster: '/images/seafari/adaptive-colours.jpg',
+        alt: 'The Seafari toolbar tinting itself with the colours of the page.',
       },
       {
         title: 'Safari or Firefox identity',
         text: 'Websites see Safari on macOS, or Firefox on your own system. One click switches, and the choice is remembered.',
+        video: 'https://hosted.inled.es/cdn/seafari-identity.mp4',
+        poster: '/images/seafari/identity.jpg',
+        alt: 'Seafari reporting itself as Safari 18 on a browser-detection page.',
       },
+      {
+        title: 'Tor, built in',
+        text: 'Avoid censorship and access .onion websites. No more browsers needed.',
+        video: 'https://hosted.inled.es/cdn/seafari-tor.mp4',
+        poster: '/images/seafari/tor.jpg',
+        alt: 'A blocked page loading through the Tor network in Seafari.',
+      },
+      {
+        title: 'Video wallpapers',
+        text: 'Use your favourite videos as live wallpapers on the new tab',
+        video: 'https://hosted.inled.es/cdn/seafari-wallpapers.mp4',
+        poster: '/images/seafari/wallpapers.jpg',
+        alt: 'A video playing as the new-tab background in Seafari.',
+      },
+      {
+        title: 'Hide the window buttons',
+        text: 'Perfect for the new trendind custom mswindows shells like WacOS',
+        video: 'https://hosted.inled.es/cdn/seafari-window-buttons.mp4',
+        poster: '/images/seafari/window-buttons.jpg',
+        alt: 'Seafari hiding its window controls for a custom shell.',
+      },
+    ],
+    extras: [
       {
         title: 'Daily Firefox updates',
         text: 'Security patches come straight from Mozilla, every day, so you are never waiting on a big release.',
@@ -64,46 +87,69 @@ const copy = {
     ],
     dlKicker: 'Downloads',
     dlTitle: 'Get Seafari',
-    dlText: 'Pick your platform — every release is on GitHub, free and open source.',
+    dlText: 'Choose your OS. Everything is built on Github Actions, auditable e2e.',
     dlWindows: 'Windows installer (.exe)',
-    dlWindowsNote: 'Installs or updates in place. Updates itself automatically.',
-    dlLinux: 'Linux packages (deb, rpm, pkg, AppImage)',
-    dlLinuxNote: 'Automatic upgrades available through the Inled repository.',
+    dlWindowsNote: 'Once you install it the first time, you dont need to download manually every update, comes with its own updater',
+    dlLinux: 'Linux packages (deb, rpm, pkg, appimage)',
+    dlLinuxNote: 'Set up the Inled repo on your distro or use the distros that ship Seafari as default',
     dlGithub: 'View the code',
-    footer: 'Free and open source. Built by Inled Group.',
+    footer: 'Not associated with Apple inc, Tor Project or whatever. Seafari has no relation to Apple inc and the name has no relation to macOS Safari. The name Safari is used for illustrative purposes of functionality, comparing Seafari with Safari as an interface clone, it is not intended to supplant software designed by Apple inc. Seafari does not contain any proprietary code from Apple, it is based on Mozilla Firefox. The name Seafari has its origins in the English term "sea" as opposed to the term "fire" from the name of the browser it comes from (firefox). Inled Group does not intend to claim authorship of third-party software or confuse the user, it only presents Seafari as a browser with an interface designed to be like the browser of the macOS unix operating system.',
   },
   es: {
-    title: 'Seafari - Safari en tu escritorio, con Firefox por dentro',
+    title: 'Seafari - el clon de Safari para Windows y Linux',
     description:
-      'Seafari es un navegador con la interfaz de Safari construido sobre Firefox. uBlock Origin incluido, colores adaptativos, identidad Safari o Firefox, actualizaciones diarias y todas las extensiones de Firefox. El soporte para Windows llega en beta; Linux sigue con soporte completo.',
+      'Seafari es un navegador con la interfaz de Safari construido sobre Firefox. uBlock Origin y Tor incluidos, colores adaptativos, fondos de vídeo, identidad Safari o Firefox, actualizaciones diarias y todas las extensiones de Firefox. El soporte para Windows llega en beta; Linux sigue con soporte completo.',
     h1: 'Seafari',
-    tagline: 'La experiencia de Safari, con Firefox por dentro. Ya en Windows y Linux.',
-    bannerKicker: 'v4 · Windows en beta',
-    bannerTitle: 'Seafari 4 ya está aquí',
-    bannerText:
-      'Seafari 4 introduce soporte para Windows, en fase beta. Linux conserva el soporte completo y se sigue distribuyendo igual que siempre: el mismo navegador, empaquetado para cada plataforma.',
-    bannerPrimary: 'Descargar para Windows',
-    bannerPrimaryLinux: 'Descargar desde apt.inled.es',
-    bannerSecondary: 'Todas las versiones',
-    bannerNote: 'Las actualizaciones son automáticas en Windows y mediante el repositorio de Inled en Linux.',
-    demoAlt:
-      'Ventana de Seafari con la barra de herramientas estilo Safari, favoritos, sitios frecuentes y un informe de privacidad con 20.043 rastreadores bloqueados.',
-    featuresKicker: 'Lo que incluye',
+    tagline: 'La experiencia de Safari para Linux y Windows con ublockOrigin, Tor, live wallpaper y actualizaciones diarias y mucho mas!',
+    demoTitle: 'Vídeo de demostración de Seafari',
+    featuresKicker: 'Diferente al resto!',
     featuresTitle: 'Todo, ya configurado',
-    featuresText: 'Sin configuración, sin buscar complementos, sin cuentas.',
-    features: [
+    featuresText: 'Seafari es la comodidad en estado puro. Disfruta de internet.',
+    demos: [
       {
         title: 'uBlock Origin, integrado',
         text: 'El bloqueador de anuncios y rastreadores de siempre viene instalado y activado por defecto, sin los límites de Manifest V3 que impone Chrome.',
+        video: 'https://hosted.inled.es/cdn/seafari-adblock.mp4',
+        poster: '/images/seafari/adblock.jpg',
+        alt: 'Seafari bloqueando anuncios y rastreadores en Google con uBlock Origin.',
       },
       {
         title: 'Colores adaptativos',
         text: 'La interfaz se tiñe con los colores de la página que visitas, igual que hace Safari.',
+        video: 'https://hosted.inled.es/cdn/seafari-adaptive-colours.mp4',
+        poster: '/images/seafari/adaptive-colours.jpg',
+        alt: 'La barra de Seafari tiñéndose con los colores de la página.',
       },
       {
         title: 'Identidad Safari o Firefox',
         text: 'Las webs te ven como Safari en macOS o como Firefox en tu propio sistema. Se cambia con un clic y la elección se recuerda.',
+        video: 'https://hosted.inled.es/cdn/seafari-identity.mp4',
+        poster: '/images/seafari/identity.jpg',
+        alt: 'Seafari presentándose como Safari 18 ante una página de detección.',
       },
+      {
+        title: 'Tor, integrado',
+        text: 'Evita la censura y accede sitios .onion sin necesidad de un navegador adicional',
+        video: 'https://hosted.inled.es/cdn/seafari-tor.mp4',
+        poster: '/images/seafari/tor.jpg',
+        alt: 'Una página bloqueada cargándose por la red Tor en Seafari.',
+      },
+      {
+        title: 'Fondos de vídeo',
+        text: 'Tus vídeos favoritos como fondo de la nueva pestaña',
+        video: 'https://hosted.inled.es/cdn/seafari-wallpapers.mp4',
+        poster: '/images/seafari/wallpapers.jpg',
+        alt: 'Un vídeo de fondo en la pestaña nueva de Seafari.',
+      },
+      {
+        title: 'Oculta los botones de la ventana',
+        text: 'Perfecto para las shells que están ahora de moda en Windows (mejor usa PulsarOS, jeje)',
+        video: 'https://hosted.inled.es/cdn/seafari-window-buttons.mp4',
+        poster: '/images/seafari/window-buttons.jpg',
+        alt: 'Seafari ocultando los controles de la ventana para un shell personalizado.',
+      },
+    ],
+    extras: [
       {
         title: 'Actualizaciones diarias de Firefox',
         text: 'Los parches de seguridad llegan directamente de Mozilla, cada día, sin esperar a una gran versión.',
@@ -119,13 +165,13 @@ const copy = {
     ],
     dlKicker: 'Descargas',
     dlTitle: 'Consigue Seafari',
-    dlText: 'Elige tu plataforma: todas las versiones están en GitHub, gratis y con código abierto.',
+    dlText: 'Seafari se construye diariamente en Github Actions, no en un PC nuestro, por lo que estás seguro que puedes auditar e2e.',
     dlWindows: 'Instalador para Windows (.exe)',
-    dlWindowsNote: 'Instala o actualiza en el sitio. Se actualiza solo a partir de ahí.',
+    dlWindowsNote: 'Una vez lo instalas ya no tienes que instalarlo por cada update, ya que trae su actualizador integrado',
     dlLinux: 'Paquetes para Linux (deb, rpm, pkg, AppImage)',
-    dlLinuxNote: 'Actualizaciones automáticas disponibles con el repositorio de Inled.',
+    dlLinuxNote: 'Configura el repositorio de Inled o escoje una de las distros que ya lo traen preinstalado',
     dlGithub: 'Ver el código',
-    footer: 'Gratis y de código abierto. Hecho por Inled Group.',
+    footer: 'No asociado con Apple inc, Tor Project o lo que sea. Seafari no tiene relación con Apple inc y el nombre no tiene relación con macOS Safari. El nombre Safari se usa con fines ilustrativos de funcionalidad, comparando Seafari con Safari como un clon de interfaz, no se pretende suplantar el software diseñado por Apple inc. Seafari no contiene código propiedad de Apple, está basado en Mozilla Firefox. El nombre Seafari tiene su origen en el termino inglés "sea" en contraposición al término "fire" del nombre del navegador del que parte (firefox). Inled Group no pretende atribuirse la autoría de software ajeno ni confundir al usuario, unicamente presenta Seafari como un navegador con una interfaz diseñada para ser como el navegador del sistema operativo unix macOS.',
   },
 };
 
@@ -165,72 +211,19 @@ const jsonLd = {
           <h1 class="hero-title">{t.h1}</h1>
           <p class="hero-tagline">{t.tagline}</p>
 
-          <!-- v4 banner: Windows download + self-updating -->
-          <!-- Banner de v4: descarga para Windows + autoactualización -->
-          <div class="version-banner">
-            <div class="version-banner-copy">
-              <span class="version-kicker">{t.bannerKicker}</span>
-              <h2 class="version-title">{t.bannerTitle}</h2>
-              <p class="version-text">{t.bannerText}</p>
-              <p class="version-note">{t.bannerNote}</p>
-            </div>
-            <div class="version-banner-actions">
-              <a
-                href={LATEST}
-                class="btn btn-primary"
-                data-cta="windows"
-                target="_blank"
-                rel="noopener noreferrer">
-                {t.bannerPrimary}
-              </a>
-              <a
-                href={LINUX}
-                class="btn btn-primary"
-                data-cta="linux"
-                target="_blank"
-                rel="noopener noreferrer"
-                hidden>
-                {t.bannerPrimaryLinux}
-              </a>
-              <a href="#downloads" class="btn btn-secondary">
-                {t.bannerSecondary}
-              </a>
-            </div>
-          </div>
-
-          <!-- Product screenshot, same framed treatment as the old video. -->
-          <!-- Captura del producto, con el mismo marco que tenía el vídeo. -->
+          <!-- YouTube player, with YouTube's own cover. -->
+          <!-- Reproductor de YouTube, con la portada del propio YouTube. -->
           <figure class="hero-demo">
-            <img
-              src="https://hosted.inled.es/cdn/seafari-v3-demo.png"
-              alt={t.demoAlt}
-              width="1920"
-              height="1080"
-              loading="eager"
-            />
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/wYg029Vi8NI?rel=0&modestbranding=1"
+                title={t.demoTitle}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
           </figure>
-
-          <script is:inline>
-            // English: Linux visitors get the APT repo button instead of the Windows .exe.
-            // Español: a quien visita desde Linux se le muestra el botón del repo APT en vez del .exe de Windows.
-            (function () {
-              try {
-                var ua = navigator.userAgent || '';
-                var platform =
-                  (navigator.userAgentData && navigator.userAgentData.platform) ||
-                  navigator.platform ||
-                  '';
-                var isAndroid = /android/i.test(ua);
-                var isLinux =
-                  (!isAndroid && /linux/i.test(ua)) || /linux/i.test(platform);
-                if (!isLinux) return;
-                var win = document.querySelector('[data-cta="windows"]');
-                var linux = document.querySelector('[data-cta="linux"]');
-                if (win) win.hidden = true;
-                if (linux) linux.hidden = false;
-              } catch (e) {}
-            })();
-          </script>
 
         </div>
       </section>
@@ -244,9 +237,35 @@ const jsonLd = {
             <p class="tile-text-narrow">{t.featuresText}</p>
           </div>
 
-          <ul class="feature-list">
-            {t.features.map((f) => (
-              <li class="feature-row">
+          <!-- Features with a recorded demo. -->
+          <!-- Features con demo grabada. -->
+          <div class="feature-grid">
+            {t.demos.map((f) => (
+              <article class="feature-card">
+                <video
+                  class="feature-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster={f.poster}
+                  aria-label={f.alt}>
+                  <source src={f.video} type="video/mp4" />
+                </video>
+                <div class="feature-copy">
+                  <h3 class="feature-title">{f.title}</h3>
+                  <p class="feature-text">{f.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <!-- The rest, text only. -->
+          <!-- El resto, solo texto. -->
+          <ul class="feature-extra">
+            {t.extras.map((f) => (
+              <li class="feature-extra-item">
                 <h3 class="feature-title">{f.title}</h3>
                 <p class="feature-text">{f.text}</p>
               </li>
@@ -255,8 +274,8 @@ const jsonLd = {
         </div>
       </section>
 
-      <!-- Downloads (also the target of the banner's "all releases" button) -->
-      <!-- Descargas (también destino del botón "todas las versiones" del banner) -->
+      <!-- Downloads -->
+      <!-- Descargas -->
       <section class="tile tile-parchment" id="downloads">
         <div class="section-container">
           <div class="section-header">
@@ -427,65 +446,10 @@ const jsonLd = {
     max-width: 620px;
   }
 
-  /* ---- v4 banner ---- */
-
-  .version-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    text-align: left;
-    background-color: var(--color-canvas);
-    border: 1px solid var(--color-hairline);
-    border-radius: 22px;
-    padding: 28px 32px;
-    margin: 0 auto;
-    max-width: 860px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 30px rgba(0, 0, 0, 0.05);
-  }
-
-  .version-kicker {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-primary);
-    margin-bottom: 8px;
-  }
-
-  .version-title {
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    margin: 0 0 8px;
-  }
-
-  .version-text {
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--color-ink-muted);
-    margin: 0;
-    max-width: 520px;
-  }
-
-  .version-note {
-    font-size: 13px;
-    color: var(--color-ink-faint);
-    margin: 10px 0 0;
-  }
-
-  .version-banner-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  /* Smooth scroll when the banner jumps to the downloads section, and enough
-     offset that the floating header does not cover the heading. */
-  /* Desplazamiento suave al saltar del banner a las descargas, con margen
-     suficiente para que la cabecera flotante no tape el título. */
+  /* Smooth scroll to the downloads section, with enough offset that the
+     floating header does not cover the heading. */
+  /* Desplazamiento suave a las descargas, con margen suficiente para que la
+     cabecera flotante no tape el título. */
   html { scroll-behavior: smooth; }
 
   #downloads { scroll-margin-top: 100px; }
@@ -528,21 +492,30 @@ const jsonLd = {
 
   .btn-secondary:hover { background-color: rgba(0, 102, 204, 0.06); }
 
-  /* ---- hero demo screenshot ---- */
-  /* ---- captura de demostración del hero ---- */
+  /* ---- hero demo video ---- */
+  /* ---- vídeo de demostración del hero ---- */
 
   .hero-demo {
     max-width: 860px;
     margin: 40px auto 0;
   }
 
-  .hero-demo img {
-    display: block;
-    width: 100%;
-    height: auto;
+  .video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
     border-radius: 18px;
+    overflow: hidden;
+    background: #000;
     border: 1px solid var(--color-hairline);
     box-shadow: rgba(0, 0, 0, 0.18) 3px 5px 30px 0px;
+  }
+
+  .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 
   /* ---- section headers ---- */
@@ -578,20 +551,49 @@ const jsonLd = {
     margin: 0;
   }
 
-  /* ---- feature list ---- */
+  /* ---- feature demos ---- */
 
-  .feature-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .feature-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 56px;
+    gap: 28px;
   }
 
-  .feature-row { padding: 0; }
+  .feature-card {
+    background-color: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: 18px;
+    overflow: hidden;
+  }
 
-  .feature-row::before {
+  .feature-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #000;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .feature-copy { padding: 22px 24px 24px; }
+
+  /* ---- the rest, text only ---- */
+
+  .feature-extra {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .feature-extra-item {
+    padding-top: 18px;
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .feature-extra-item::before {
     /* Small check mark, in Apple green. */
     /* Pequeña marca de verificación, en verde Apple. */
     content: '✓';
@@ -685,22 +687,19 @@ const jsonLd = {
   /* ---- responsive ---- */
 
   @media (max-width: 860px) {
-    .version-banner {
-      flex-direction: column;
-      align-items: stretch;
-      text-align: center;
-      padding: 26px;
+    .feature-extra {
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
-
-    .version-text { max-width: none; }
-    .version-banner-actions { align-items: stretch; }
   }
 
   @media (max-width: 760px) {
-    .feature-list {
+    .feature-grid {
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 20px;
     }
+
+    .feature-copy { padding: 18px 20px 20px; }
   }
 
   @media (max-width: 640px) {

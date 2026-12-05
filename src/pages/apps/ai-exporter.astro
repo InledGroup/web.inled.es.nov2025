@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
-import FeatureSection from '../../components/FeatureSection.astro';
+import ChromeStoreDialog from '../../components/ChromeStoreDialog.astro';
 import { getLangFromLocals } from '../../i18n/utils';
 
 const lang = getLangFromLocals(Astro.locals);
@@ -10,75 +10,136 @@ const app = {
   id: "ai-exporter",
   title: "AI Exporter",
   logo: "https://hosted.inled.es/aiexporter.png",
-  gifUrl: "https://hosted.inled.es/aiexporter-converter.gif",
-  videoUrl: "https://hosted.inled.es/aiexporterdemopdf.mp4",
   downloadUrl: "https://github.com/InledGroup/open-ai-exporter/releases/latest",
   githubUrl: "https://github.com/InledGroup/open-ai-exporter",
-  firefoxUrl: "https://addons.mozilla.org/es-ES/firefox/addon/open-ai-exporter/"
+  firefoxUrl: "https://addons.mozilla.org/es-ES/firefox/addon/open-ai-exporter/",
+  actionsUrl: "https://github.com/InledGroup/open-ai-exporter/actions",
+  seafariLogo: "https://hosted.inled.es/seafari.png"
 };
+
+const providers = [
+  {
+    name: "ChatGPT",
+    logo: "https://hosted.inled.es/cdn/aiexporter-openai.svg"
+  },
+  {
+    name: "Claude",
+    logo: "https://hosted.inled.es/cdn/aiexporter-claude.svg"
+  },
+  {
+    name: "Gemini",
+    logo: "https://hosted.inled.es/cdn/aiexporter-gemini.svg"
+  },
+  {
+    name: lang === 'es' ? "Google Modo IA" : "Google AI Mode",
+    logo: "https://hosted.inled.es/cdn/aiexporter-google-ai.svg"
+  },
+  {
+    name: "NotebookLM",
+    logo: "https://hosted.inled.es/cdn/aiexporter-notebooklm.svg"
+  },
+  {
+    name: "Perplexity",
+    logo: "https://hosted.inled.es/cdn/aiexporter-perplexity.svg"
+  },
+  {
+    name: "Kimi",
+    logo: "https://hosted.inled.es/cdn/aiexporter-kimi.svg"
+  },
+  {
+    name: "DeepSeek",
+    logo: "https://hosted.inled.es/cdn/aiexporter-deepseek.svg"
+  }
+];
 
 const translations = {
   es: {
     meta: {
-      title: "AI Exporter | Export your AI chats for free to PDF, Word and more",
-      description: "La mejor extensión de Chrome para exportar conversaciones de Gemini, ChatGPT, Claude y más. Totalmente gratis, con soporte para fórmulas y personalización PDF."
+      title: "AI Exporter | Exporta tus chats de IA gratis a PDF, Word, JSON, TXT y Markdown",
+      description: "La extensión para exportar conversaciones de ChatGPT, Claude, Gemini, Google Modo IA, NotebookLM, Perplexity, Kimi y DeepSeek. Gratis, open source y 100% local: nada se sube a ningún servidor."
     },
     hero: {
       title: "AI Exporter",
-      subtitle: "Exporta tus conversaciones con IA de forma 100% gratuita y privada. WORD, PDF, MD, TXT y JSON.",
-      badge: "100% Local & Privado"
+      subtitle: "Exporta tus conversaciones con IA a PDF, Word, JSON, TXT y Markdown. Gratis, open source y 100% local."
     },
-    features: {
-      formats: {
-        title: "Todos los formatos, todas las IAs",
-        description: "Compatible con Gemini, Perplexity, NotebookLM, Claude, ChatGPT y DeepSeek. Exporta a Word, PDF, Markdown, Texto plano y JSON con un solo clic.",
-      },
-      privacy: {
-        title: "Privacidad sin compromisos",
-        description: "A diferencia de otras soluciones, AI Exporter procesa todo en tu dispositivo. Tus conversaciones nunca se suben a la nube ni se comparten con terceros. Seguridad absoluta para tus datos.",
-      },
-      customization: {
-        title: "Personalización Total para PDF",
-        description: "Ajusta el tamaño de la fuente y de los mensajes antes de exportar. Ideal para crear documentos limpios y profesionales. Soporta renderizado de fórmulas complejas y formateo avanzado.",
-      }
-    },
-    cta: {
-      title: "Empieza a exportar hoy mismo",
-      button: "Instalar en Chrome",
+    actions: {
       firefox: "Instalar en Firefox",
-      github: "Ver en GitHub"
-    }
+      chrome: "Descargar desde GitHub",
+      seafari: "Funciona perfecto en Seafari",
+      e2e: "E2E auditable · probado en GitHub Actions"
+    },
+    providers: {
+      kicker: "Compatible con",
+      title: "Las IAs que ya usas",
+      description: "Exporta tus chats desde ChatGPT, Claude, Gemini, Google Modo IA, NotebookLM, Perplexity, Kimi y DeepSeek."
+    },
+    formats: {
+      kicker: "Formatos",
+      title: "Exporta a lo que necesites",
+      description: "Un solo clic y el documento queda listo para compartir, imprimir o procesar.",
+      items: [
+        { name: "PDF", ext: "PDF", icon: "/images/formats/pdf.svg", description: "Listo para imprimir o archivar." },
+        { name: "Word", ext: "DOCX", icon: "/images/formats/word.svg", description: "Editable, con el formato intacto." },
+        { name: "JSON", ext: "JSON", icon: "/images/formats/json.svg", description: "Datos estructurados para tus scripts." },
+        { name: "Texto", ext: "TXT", icon: "/images/formats/txt.svg", description: "Plano y sin distracciones." },
+        { name: "Markdown", ext: "MD", icon: "/images/formats/md.svg", description: "Limpio y portable, listo para pegar." }
+      ]
+    },
+    privacy: {
+      title: "Privado de verdad: nada sale de tu equipo",
+      description: "AI Exporter procesa todo en local. Tus conversaciones no se suben a ningún servidor, no piden cuenta y no se comparten con terceros.",
+      points: [
+        "Procesamiento 100% local",
+        "Sin cuentas ni telemetría",
+        "Sin subidas a la nube"
+      ],
+      badge: "Tus datos se quedan contigo"
+    },
+    footer: "Gratis y open source. Hecho por Inled Group."
   },
   en: {
     meta: {
-      title: "AI Exporter | Export your AI chats for free to PDF, Word and more",
-      description: "The best Chrome extension to export conversations from Gemini, ChatGPT, Claude and more. Totally free, with formula support and PDF customization."
+      title: "AI Exporter | Export your AI chats for free to PDF, Word, JSON, TXT and Markdown",
+      description: "The extension that exports conversations from ChatGPT, Claude, Gemini, Google AI Mode, NotebookLM, Perplexity, Kimi and DeepSeek. Free, open source and 100% local: nothing is uploaded to any server."
     },
     hero: {
       title: "AI Exporter",
-      subtitle: "Export your AI conversations 100% for free and privately. WORD, PDF, MD, TXT, and JSON.",
-      badge: "100% Local & Private"
+      subtitle: "Export your AI conversations to PDF, Word, JSON, TXT and Markdown. Free, open source and 100% local."
     },
-    features: {
-      formats: {
-        title: "All formats, all AIs",
-        description: "Compatible with Gemini, Perplexity, NotebookLM, Claude, ChatGPT, and DeepSeek. Export to Word, PDF, Markdown, Plain Text, and JSON with a single click.",
-      },
-      privacy: {
-        title: "Compromise-free Privacy",
-        description: "Unlike other solutions, AI Exporter processes everything on your device. Your conversations are never uploaded to the cloud or shared with third parties. Absolute security for your data.",
-      },
-      customization: {
-        title: "Total PDF Customization",
-        description: "Adjust font and message size before exporting. Ideal for creating clean and professional documents. Supports complex formula rendering and advanced formatting.",
-      }
-    },
-    cta: {
-      title: "Start exporting today",
-      button: "Install on Chrome",
+    actions: {
       firefox: "Install on Firefox",
-      github: "View on GitHub"
-    }
+      chrome: "Download from GitHub",
+      seafari: "Works perfectly on Seafari",
+      e2e: "Auditable E2E · tested in GitHub Actions"
+    },
+    providers: {
+      kicker: "Works with",
+      title: "The AIs you already use",
+      description: "Export your chats from ChatGPT, Claude, Gemini, Google AI Mode, NotebookLM, Perplexity, Kimi and DeepSeek."
+    },
+    formats: {
+      kicker: "Formats",
+      title: "Export to what you need",
+      description: "One click and the document is ready to share, print or process.",
+      items: [
+        { name: "PDF", ext: "PDF", icon: "/images/formats/pdf.svg", description: "Ready to print or archive." },
+        { name: "Word", ext: "DOCX", icon: "/images/formats/word.svg", description: "Editable, with formatting intact." },
+        { name: "JSON", ext: "JSON", icon: "/images/formats/json.svg", description: "Structured data for your scripts." },
+        { name: "Text", ext: "TXT", icon: "/images/formats/txt.svg", description: "Plain and distraction-free." },
+        { name: "Markdown", ext: "MD", icon: "/images/formats/md.svg", description: "Clean and portable, ready to paste." }
+      ]
+    },
+    privacy: {
+      title: "Truly private: nothing leaves your device",
+      description: "AI Exporter processes everything locally. Your conversations are never uploaded to a server, no account is required and nothing is shared with third parties.",
+      points: [
+        "100% local processing",
+        "No accounts or telemetry",
+        "No cloud uploads"
+      ],
+      badge: "Your data stays with you"
+    },
+    footer: "Free and open source. Built by Inled Group."
   }
 };
 
@@ -106,333 +167,637 @@ const jsonLd = {
   <Header />
 
   <main>
-    <!-- Hero Section -->
     <section class="app-hero">
       <div class="hero-container">
-        <div class="badge">{t.hero.badge}</div>
-        <div class="logo-wrapper">
-          <img src={app.logo} alt="AI Exporter Logo" class="app-logo" />
-        </div>
+        <img src={app.logo} alt="AI Exporter" class="app-logo" width="120" height="120" loading="eager" />
         <h1 class="title">{t.hero.title}</h1>
         <p class="subtitle">{t.hero.subtitle}</p>
+
         <div class="hero-actions">
-          <a href={app.downloadUrl} class="btn-primary">
-            <i class="fa-brands fa-chrome"></i> {t.cta.button}
-          </a>
-          <a href={app.firefoxUrl} class="btn-primary firefox">
-            <i class="fa-brands fa-firefox-browser"></i> {t.cta.firefox}
-          </a>
-          <a href={app.githubUrl} class="btn-secondary">
-            <i class="fa-brands fa-github"></i> {t.cta.github}
-          </a>
+          <div class="action">
+            <a href={app.firefoxUrl} class="btn3d btn3d--firefox" data-ev="app_install" data-ev-m="AI Exporter Firefox">
+              <i class="fa-brands fa-firefox-browser" aria-hidden="true"></i>
+              {t.actions.firefox}
+            </a>
+            <span class="seafari-badge">
+              <img src={app.seafariLogo} alt="" width="18" height="18" loading="lazy" />
+              {t.actions.seafari}
+            </span>
+          </div>
+
+          <div class="action">
+            <a href={app.downloadUrl} class="btn3d btn3d--chrome" data-store-notice data-ev="app_download" data-ev-m="AI Exporter GitHub">
+              <i class="fa-brands fa-chrome" aria-hidden="true"></i>
+              {t.actions.chrome}
+            </a>
+          </div>
         </div>
+
+        <a href={app.actionsUrl} class="e2e" target="_blank" rel="noopener noreferrer">
+          <span class="e2e-dot" aria-hidden="true"></span>
+          {t.actions.e2e}
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
       </div>
     </section>
 
-    <!-- Formats Feature -->
-    <FeatureSection
-      title={t.features.formats.title}
-      description={t.features.formats.description}
-      imageSrc={app.gifUrl}
-      imageAlt="Supported Formats and AIs"
-    />
-
-    <!-- Privacy Section -->
-    <section class="privacy-highlight">
+    <section class="providers">
       <div class="container">
-        <div class="privacy-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            <path d="m9 12 2 2 4-4"></path>
-          </svg>
-        </div>
-        <h2 class="title">{t.features.privacy.title}</h2>
-        <p class="description">{t.features.privacy.description}</p>
-        <div class="privacy-badge">{lang === 'es' ? 'Procesamiento 100% Local' : '100% Local Processing'}</div>
+        <header class="section-head">
+          <p class="kicker">{t.providers.kicker}</p>
+          <h2 class="section-title">{t.providers.title}</h2>
+          <p class="section-description">{t.providers.description}</p>
+        </header>
+
+        <ul class="provider-grid">
+          {providers.map((provider) => (
+            <li class="provider">
+              <img src={provider.logo} alt="" width="32" height="32" loading="lazy" />
+              <span>{provider.name}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
-    <!-- Customization / Video Section -->
-    <section class="video-section">
+    <section class="formats">
       <div class="container">
-        <div class="video-content">
-          <h2 class="section-title">{t.features.customization.title}</h2>
-          <p class="section-description">{t.features.customization.description}</p>
-          <ul class="feature-list">
-            <li>{lang === 'es' ? 'Renderizado de fórmulas matemáticas complejas' : 'Complex mathematical formula rendering'}</li>
-            <li>{lang === 'es' ? 'Preserva el formateo original de la IA' : 'Preserves original AI formatting'}</li>
-            <li>{lang === 'es' ? 'Ajuste dinámico de márgenes y tamaños' : 'Dynamic margin and size adjustment'}</li>
+        <header class="section-head">
+          <p class="kicker">{t.formats.kicker}</p>
+          <h2 class="section-title">{t.formats.title}</h2>
+          <p class="section-description">{t.formats.description}</p>
+        </header>
+
+        <ul class="format-grid">
+          {t.formats.items.map((format) => (
+            <li class="format-card">
+              <img src={format.icon} alt="" class="format-icon" width="48" height="48" loading="lazy" />
+              <div class="format-copy">
+                <h3>{format.name}</h3>
+                <p>{format.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <div class="container">
+        <div class="privacy-card">
+          <div class="privacy-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+
+          <h2>{t.privacy.title}</h2>
+          <p>{t.privacy.description}</p>
+
+          <ul class="privacy-points">
+            {t.privacy.points.map((point) => (
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4 10-10"></path>
+                </svg>
+                {point}
+              </li>
+            ))}
           </ul>
-        </div>
-        <div class="video-wrapper">
-          <video autoplay muted loop playsinline class="demo-video">
-            <source src={app.videoUrl} type="video/mp4" />
-          </video>
-        </div>
-      </div>
-    </section>
 
-    <!-- Final CTA -->
-    <section class="final-cta">
-      <div class="container">
-        <h2>{t.cta.title}</h2>
-        <div class="cta-buttons">
-          <a href={app.downloadUrl} class="btn-primary">
-            <i class="fa-brands fa-chrome"></i> {t.cta.button}
-          </a>
-          <a href={app.firefoxUrl} class="btn-primary firefox">
-            <i class="fa-brands fa-firefox-browser"></i> {t.cta.firefox}
-          </a>
+          <span class="privacy-badge">{t.privacy.badge}</span>
         </div>
       </div>
     </section>
   </main>
+
+  <ChromeStoreDialog lang={lang} />
 </Layout>
 
 <style>
   main {
-    background: #000;
-    color: white;
-  }
-
-  .btn-primary.firefox {
-    background: #ff7139; /* Firefox orange */
-    color: #fff;
-  }
-
-  .btn-primary.firefox:hover {
-    background: #e6602a;
-    box-shadow: 0 10px 20px rgba(255, 113, 57, 0.3);
+    background: var(--bg);
+    color: var(--text);
   }
 
   .app-hero {
-    padding: 120px 20px 60px;
+    padding: 132px 1.5rem 4.5rem;
     text-align: center;
-    background: radial-gradient(circle at top, rgba(50, 50, 50, 0.3) 0%, transparent 70%);
+    background:
+      radial-gradient(circle at 50% -10%, rgba(0, 113, 227, 0.1) 0%, transparent 55%),
+      radial-gradient(circle at 85% 20%, rgba(74, 222, 128, 0.09) 0%, transparent 40%);
   }
 
   .hero-container {
-    max-width: 800px;
+    max-width: 820px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .badge {
-    display: inline-block;
-    padding: 6px 16px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 100px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    margin-bottom: 2rem;
-    color: #fff;
-  }
-
-  .logo-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 2rem;
-  }
-
   .app-logo {
-    width: 120px;
-    height: 120px;
-    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
+    width: 112px;
+    height: 112px;
     display: block;
+    margin-bottom: 1.6rem;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.12));
   }
 
   .title {
-    font-size: clamp(3rem, 8vw, 5rem);
+    font-size: clamp(3rem, 7vw, 4.8rem);
     font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.5rem;
-    line-height: 1.1;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    margin: 0 0 1.1rem;
+    color: var(--text);
   }
 
   .subtitle {
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 3rem;
+    font-size: clamp(1.08rem, 1.8vw, 1.32rem);
     line-height: 1.5;
-    max-width: 600px;
+    color: var(--text-dim);
+    max-width: 640px;
+    margin: 0 0 2.4rem;
+    text-wrap: pretty;
   }
 
   .hero-actions {
     display: flex;
-    gap: 1.5rem;
+    align-items: flex-start;
     justify-content: center;
     flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    display: inline-block;
-    padding: 1rem 2.5rem;
-    background: #fff;
-    color: #000;
-    text-decoration: none;
-    font-weight: 600;
-    border-radius: 100px;
-    transition: all 0.3s ease;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
-  }
-
-  .btn-primary i, .btn-secondary i {
-    margin-right: 8px;
-  }
-
-  .btn-secondary {
-    display: inline-block;
-    padding: 1rem 2.5rem;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    border-radius: 100px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    transition: all 0.3s ease;
-  }
-
-  .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
-  }
-
-  /* Privacy Highlight */
-  .privacy-highlight {
-    padding: 100px 20px;
-    text-align: center;
-    background: linear-gradient(to bottom, #000, #050505);
-  }
-
-  .privacy-highlight .container {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .privacy-icon {
-    color: #4ade80;
-    margin-bottom: 2rem;
-    display: flex;
-    justify-content: center;
-  }
-
-  .privacy-highlight .title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    gap: 1.25rem 2.5rem;
     margin-bottom: 1.5rem;
   }
 
-  .privacy-highlight .description {
-    font-size: 1.25rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 2.5rem;
-  }
-
-  .privacy-badge {
-    display: inline-block;
-    padding: 8px 24px;
-    background: rgba(74, 222, 128, 0.1);
-    border: 1px solid rgba(74, 222, 128, 0.3);
-    color: #4ade80;
-    border-radius: 100px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  /* Video Section */
-  .video-section {
-    padding: 100px 20px;
-    background: #050505;
-  }
-
-  .video-section .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+  .action {
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    gap: 0.6rem;
+  }
+
+  /* Semi-3D buttons */
+  .btn3d {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 650;
+    text-decoration: none;
+    border: 1px solid rgba(60, 60, 67, 0.16);
+    background: linear-gradient(180deg, #ffffff 0%, #f0f0f4 52%, #e6e6eb 100%);
+    color: var(--text);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.07),
+      0 8px 18px rgba(0, 0, 0, 0.1),
+      0 2px 0 rgba(0, 0, 0, 0.04);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+  }
+
+  .btn3d::before {
+    content: "";
+    position: absolute;
+    inset: 1px 1px auto;
+    height: 46%;
+    border-radius: 12px 12px 4px 4px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), transparent);
+    pointer-events: none;
+  }
+
+  .btn3d i {
+    position: relative;
+    font-size: 1.15rem;
+  }
+
+  .btn3d:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.04);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.07),
+      0 12px 24px rgba(0, 0, 0, 0.13),
+      0 3px 0 rgba(0, 0, 0, 0.04);
+  }
+
+  .btn3d:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.12),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+      0 3px 7px rgba(0, 0, 0, 0.08);
+  }
+
+  .btn3d--firefox {
+    background: linear-gradient(180deg, #ffb27a 0%, #ff7a33 46%, #f05a1a 100%);
+    border-color: #cf4a12;
+    color: #fff;
+    text-shadow: 0 1px 0 rgba(120, 35, 0, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -3px 0 rgba(120, 35, 0, 0.24),
+      0 10px 22px rgba(240, 90, 26, 0.3),
+      0 3px 0 rgba(160, 50, 5, 0.4);
+  }
+
+  .btn3d--firefox::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent);
+  }
+
+  .btn3d--firefox:active {
+    box-shadow:
+      inset 0 2px 5px rgba(110, 30, 0, 0.3),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+      0 3px 8px rgba(160, 50, 5, 0.2);
+  }
+
+  .seafari-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 4px 10px 4px 6px;
+    border-radius: 100px;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .seafari-badge img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  .e2e {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .e2e:hover {
+    color: var(--accent);
+  }
+
+  .e2e-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34c759;
+    box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.14);
+  }
+
+  .e2e i {
+    font-size: 0.62rem;
+    opacity: 0.7;
+  }
+
+  .providers,
+  .formats {
+    padding: 4.5rem 1.5rem;
+  }
+
+  .providers {
+    border-top: 1px solid var(--border);
+  }
+
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 2.6rem;
+  }
+
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.75rem;
   }
 
   .section-title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    margin-bottom: 1.5rem;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    margin: 0 0 0.9rem;
+    color: var(--text);
   }
 
   .section-description {
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 2rem;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin: 0;
+    text-wrap: pretty;
   }
 
-  .feature-list {
+  .provider-grid {
     list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
     padding: 0;
     margin: 0;
   }
 
-  .feature-list li {
-    position: relative;
-    padding-left: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1rem;
+  .provider {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
-  .feature-list li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: #fff;
-    font-weight: bold;
+  .provider:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
   }
 
-  .video-wrapper {
-    position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  .provider img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex: 0 0 auto;
   }
 
-  .demo-video {
-    width: 100%;
+  .provider span {
+    font-size: 0.9rem;
+    font-weight: 550;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .formats {
+    background: var(--surface-grouped);
+  }
+
+  .format-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.85rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .format-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+    padding: 1.15rem;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .format-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.07);
+  }
+
+  .format-icon {
     display: block;
+    width: 48px;
+    height: 48px;
+    transition: transform 0.2s ease;
   }
 
-  /* Final CTA */
-  .final-cta {
-    padding: 100px 20px;
+  .format-card:hover .format-icon {
+    transform: translateY(-2px) scale(1.03);
+  }
+
+  .format-copy h3 {
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.3rem;
+    color: var(--text);
+  }
+
+  .format-copy p {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .privacy {
+    padding: 4.5rem 1.5rem 6rem;
+  }
+
+  .privacy-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
     text-align: center;
-    background: linear-gradient(to bottom, #050505, #000);
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(52, 199, 89, 0.08), transparent 60%),
+      var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.05);
   }
 
-  .final-cta h2 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin-bottom: 3rem;
+  .privacy-icon {
+    display: flex;
+    justify-content: center;
+    color: #248a3d;
+    margin-bottom: 1.4rem;
   }
 
-  @media (max-width: 968px) {
-    .video-section .container {
-      grid-template-columns: 1fr;
-      text-align: center;
+  .privacy-icon svg {
+    width: 52px;
+    height: 52px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .privacy-card h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    color: var(--text);
+  }
+
+  .privacy-card > p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text-dim);
+    max-width: 580px;
+    margin: 0 auto 1.8rem;
+    text-wrap: pretty;
+  }
+
+  .privacy-points {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 1.6rem;
+    padding: 0;
+    margin: 0 0 1.8rem;
+  }
+
+  .privacy-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  .privacy-points svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: #248a3d;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .privacy-badge {
+    display: inline-block;
+    color: #248a3d;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  @media (max-width: 900px) {
+    .provider-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .video-wrapper {
-      order: 1;
+    .format-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .app-hero {
+      padding: 118px 1rem 3.5rem;
+    }
+
+    .app-logo {
+      width: 94px;
+      height: 94px;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 340px;
+      gap: 1.4rem;
+    }
+
+    .action,
+    .btn3d {
+      width: 100%;
+    }
+
+    .providers,
+    .formats {
+      padding: 3.5rem 1rem;
+    }
+
+    .provider-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .provider {
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 100px;
+    }
+
+    .provider img {
+      width: 22px;
+      height: 22px;
+    }
+
+    .provider span {
+      font-size: 0.82rem;
+    }
+
+    .format-grid {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .format-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.8rem 1rem;
+    }
+
+    .format-card:hover {
+      transform: none;
+    }
+
+    .format-icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+    }
+
+    .format-copy h3 {
+      font-size: 0.95rem;
+    }
+
+    .format-copy p {
+      font-size: 0.8rem;
+    }
+
+    .privacy {
+      padding: 3.5rem 1rem 4.5rem;
+    }
+
+    .privacy-card {
+      padding: 2.2rem 1.25rem;
+      border-radius: 20px;
     }
   }
 </style>
