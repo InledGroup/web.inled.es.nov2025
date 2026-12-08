@@ -6,12 +6,29 @@ import { landingUpdates } from '../config/updates';
 const lang = getLangFromLocals(Astro.locals);
 const localize = useTranslatedPath(lang);
 
-const posts = await getPosts();
-const latestPosts = posts.slice(0, 4);
+const oneMonthAgo = new Date();
+oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
 
-const updates = landingUpdates.slice(0, 3);
+const isWithinLastMonth = (dateString: string): boolean => {
+  const timestamp = new Date(dateString).getTime();
+  return !Number.isNaN(timestamp) && timestamp >= oneMonthAgo.getTime();
+};
+
+const posts = await getPosts();
+const latestPosts = [...posts]
+  .sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime())
+  .filter((post) => isWithinLastMonth(post.published))
+  .slice(0, 1);
+
+const updates = [...landingUpdates]
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  .filter((update) => isWithinLastMonth(update.date))
+  .slice(0, 1);
+
+const hasRecentNews = updates.length > 0 || latestPosts.length > 0;
 ---
 
+{hasRecentNews && (
 <section class="news-section" id="blog">
   <div class="news-container">
     <div class="section-head">
@@ -53,34 +70,34 @@ const updates = landingUpdates.slice(0, 3);
       </div>
     )}
 
-    <div class="news-group">
-      <p class="news-group-label">{lang === 'es' ? 'Del blog' : 'From the blog'}</p>
+    {latestPosts.length > 0 && (
+      <div class="news-group">
+        <p class="news-group-label">{lang === 'es' ? 'Del blog' : 'From the blog'}</p>
 
-      {latestPosts.length > 0 ? latestPosts.map((post) => (
-        <a href={localize(`/blog/${post.slug}`)} class="story" data-ev="blog_open" data-ev-m={post.title}>
-          <span class="story-main">
-            <span class="story-kicker">
-              {post.tags.length > 0 ? post.tags[0] : 'Blog'}
+        {latestPosts.map((post) => (
+          <a href={localize(`/blog/${post.slug}`)} class="story" data-ev="blog_open" data-ev-m={post.title}>
+            <span class="story-main">
+              <span class="story-kicker">
+                {post.tags.length > 0 ? post.tags[0] : 'Blog'}
+              </span>
+              <span class="story-title">{post.title}</span>
+              <span class="story-link">
+                {lang === 'es' ? 'Leer artículo' : 'Read article'}
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
             </span>
-            <span class="story-title">{post.title}</span>
-            <span class="story-link">
-              {lang === 'es' ? 'Leer artículo' : 'Read article'}
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <span class="story-side">
+              <span class="story-thumb">
+                {post.thumbnail
+                  ? <img src={post.thumbnail} alt="" loading="lazy" />
+                  : <span class="story-thumb-fallback" aria-hidden="true"></span>}
+              </span>
+              <span class="story-date">{formatDate(post.published)}</span>
             </span>
-          </span>
-          <span class="story-side">
-            <span class="story-thumb">
-              {post.thumbnail
-                ? <img src={post.thumbnail} alt="" loading="lazy" />
-                : <span class="story-thumb-fallback" aria-hidden="true"></span>}
-            </span>
-            <span class="story-date">{formatDate(post.published)}</span>
-          </span>
-        </a>
-      )) : (
-        <p class="news-empty">{lang === 'es' ? 'Pronto habrá nuevas entradas en el blog.' : 'New blog posts coming soon.'}</p>
-      )}
-    </div>
+          </a>
+        ))}
+      </div>
+    )}
 
     <a href={localize('/blog')} class="blog-view-all" data-ev="blog_open" data-ev-m="all">
       {lang === 'es' ? 'Ver todo el blog' : 'View all posts'}
@@ -88,6 +105,7 @@ const updates = landingUpdates.slice(0, 3);
     </a>
   </div>
 </section>
+)}
 
 <style>
   .news-section {
