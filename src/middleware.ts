@@ -2,6 +2,8 @@ import { defineMiddleware } from 'astro:middleware';
 
 const ES_PREFIX = '/es';
 const LANG_COOKIE = 'preferred-lang';
+const LEGACY_UA =
+  /Nokia|Symbian|Series60|S60|MIDP|J2ME|CLDC|Opera Mini|Opera Mobi|SonyEricsson|BlackBerry|NetFront|Obigo|UP\.Browser/i;
 
 const normalizePath = (path: string) =>
   path.length > 1 ? path.replace(/\/+$/, '') : path;
@@ -16,6 +18,15 @@ export const onRequest = defineMiddleware((context, next) => {
   const originalPathname = context.originPathname;
   const current = normalizePath(pathname);
   const original = normalizePath(originalPathname);
+
+  const ua = context.request.headers.get('user-agent') ?? '';
+  if (
+    LEGACY_UA.test(ua) &&
+    current !== '/nokia' &&
+    (original === '/' || original === '/es' || original === '/en')
+  ) {
+    return context.rewrite(new URL('/nokia', origin));
+  }
   const cookie = context.cookies.get(LANG_COOKIE)?.value;
   const isSpanishPath =
     original === ES_PREFIX || original.startsWith(`${ES_PREFIX}/`);

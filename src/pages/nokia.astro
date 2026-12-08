@@ -1,0 +1,104 @@
+---
+import { apps } from '../config/apps';
+import { saas } from '../config/saas';
+
+export const prerender = false;
+
+const activeApps = apps.filter((a) => !a.archive);
+const activeSaas = saas.filter((s) => !s.archive);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inled Group - Software gratuito, privado y open source</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 4px;
+        background: #e8e8e8;
+        color: #111111;
+        font-family: Verdana, Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        line-height: 1.4;
+        word-wrap: break-word;
+      }
+      a { color: #003399; }
+      a:visited { color: #551a8b; }
+      .page {
+        max-width: 780px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #888888;
+        padding: 8px 10px;
+      }
+      .hdr {
+        border-bottom: 2px solid #003399;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .title { font-size: 16px; font-weight: bold; color: #003399; text-decoration: none; }
+      .sub { font-size: 11px; color: #444444; }
+      h2 { font-size: 14px; border-bottom: 1px solid #cccccc; padding-bottom: 2px; margin: 12px 0 6px 0; }
+      fieldset { border: 1px solid #999999; background: #f9f9f9; padding: 6px 8px; margin: 0 0 10px 0; }
+      legend { font-weight: bold; color: #003399; padding: 0 4px; }
+      .card { border: 1px solid #cccccc; background: #fafafa; padding: 6px 8px; margin-bottom: 6px; }
+      .muted { color: #555555; font-size: 11px; }
+      ul { margin: 0 0 8px 0; padding-left: 18px; }
+      li { margin: 3px 0; }
+      .ftr { border-top: 1px solid #cccccc; margin-top: 12px; padding-top: 6px; font-size: 11px; color: #555555; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="hdr">
+        <a class="title" href="/nokia">Inled Group</a>
+        <div class="sub">Software gratuito, privado y open source</div>
+        <div class="muted" style="margin-top:4px;">
+          <a href="#apps">Apps</a> |
+          <a href="#saas">Servicios web</a> |
+          <a href="#comunidad">Comunidad</a>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Sobre Inled Group</legend>
+        <p style="margin:0;">
+          Desarrollamos software libre, privado y sin telemetria para Linux, web y dispositivos clasicos.
+          Desde sistemas operativos como Pulsar OS hasta aplicaciones para Symbian en
+          <a href="https://resymbian.github.io">Resymbian</a>.
+        </p>
+      </fieldset>
+
+      <h2 id="apps">Aplicaciones y sistemas</h2>
+      {activeApps.map((app) => (
+        <div class="card">
+          <strong><a href={app.link}>{app.name}</a></strong><br />
+          {app.description.es}
+        </div>
+      ))}
+
+      <h2 id="saas">Servicios web y herramientas</h2>
+      {activeSaas.map((item) => (
+        <div class="card">
+          <strong><a href={item.link}>{item.name}</a></strong><br />
+          {item.description.es}
+        </div>
+      ))}
+
+      <h2 id="comunidad">Comunidad y enlaces</h2>
+      <ul>
+        <li><a href="https://github.com/InledGroup">GitHub (InledGroup)</a></li>
+        <li><a href="https://link.inled.es/discord">Discord</a> | <a href="https://link.inled.es/telegram">Telegram</a></li>
+        <li><a href="https://resymbian.github.io">Resymbian (Symbian &amp; J2ME)</a></li>
+        <li><a href="https://jaimegh.com">JaimeGH</a></li>
+      </ul>
+
+      <div class="ftr">
+        Inled Group · Edicion ligera para Nokia / Symbian (sin JavaScript).
+      </div>
+    </div>
+  </body>
+</html>
