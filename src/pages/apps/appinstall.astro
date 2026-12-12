@@ -1,511 +1,1209 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
+import CopyCodeScript from '../../components/CopyCodeScript.astro';
 import { getLangFromLocals } from '../../i18n/utils';
 
 const lang = getLangFromLocals(Astro.locals);
 
+const app = {
+  name: 'AppInstall',
+  logo: 'https://hosted.inled.es/swiftinstall-logo.png',
+  installUrl: 'https://apt.inled.es',
+  githubUrl: 'https://github.com/InledGroup/appinstall',
+  repoDocsUrl: 'https://github.com/InledGroup/appinstall/blob/main/docs/PULSAR_REPO_SPEC.md',
+  storeUrl: 'https://3pp.inled.es',
+};
+
+const stores = [
+  { name: 'Flatpak', note: 'flathub' },
+  { name: 'Snap', note: 'snapcraft' },
+  { name: 'APT', note: 'debian · ubuntu' },
+  { name: 'DNF', note: 'fedora' },
+  { name: 'Pacman', note: 'arch' },
+  { name: 'AUR', note: 'arch' },
+  { name: 'Homebrew', note: 'linuxbrew' },
+  { name: '3pp / Pulsar', note: 'repos propios' },
+];
+
 const translations = {
   es: {
     meta: {
-      title: "AppInstall - Your All-in-One Package Manager for Any Linux Distribution",
-      description: "Professionally install, uninstall, and manage packages. Full support for APT, Homebrew, DNF, PWAs, and more.."
+      title: 'AppInstall | La App Store definitiva de Linux',
+      description:
+        'Instala lo que descargas y lo que hay en Flatpak, Snap, APT, DNF, Pacman, AUR y Homebrew desde una sola app store. Desinstala cualquier paquete, libera espacio, busca virus y enlaza tus propios repos.',
     },
+    copy: 'Copiar comando',
     hero: {
-      title: "Tu gestor de paquetes, todo en uno",
-      desc: "AppInstall es la herramienta definitiva para gestionar tu software en Linux. Olvidate de la terminal para gestionar aplicaciones y paquetes. Hazlo todo con un clic.",
-      download: "Descargar AppInstall",
-      repo: "Ver en GitHub"
+      title: 'La App Store definitiva de Linux',
+      subtitle:
+        'AppInstall es la app store que faltaba en Linux: instala paquetes que ya tienes descargados, busca en todas las tiendas a la vez, desinstala cualquier cosa, libera espacio y pasa el antivirus. Todo con clics.',
+      install: 'Instalar desde el repo APT',
+      github: 'Código en GitHub',
+      meta: 'Ubuntu · Debian · Fedora · Arch · .deb · .rpm · .pkg.tar.zst · AppImage',
     },
-    grid: {
-      title: "Todo lo que hacias con comandos, ahora con clics",
+    features: {
+      kicker: 'Funciones',
+      title: 'Todo lo que hacías con comandos, ahora con clics',
+      subtitle:
+        'AppInstall no es un instalador más: es una capa completa sobre los gestores de paquetes de tu distro, con la comodidad de una tienda de apps.',
       items: [
-        { title: "Desinstalador", desc: "Elimina aplicaciones que las stores no te listan, como paquetes del sistema y apps no graficas." },
-        { title: "Busca apps", desc: "Encuentra cualquier aplicacion en los repositorios de APT, Homebrew, DNF, Flathub, Snap y AUR desde una sola interfaz." },
-        { title: "Creador de PWAs", desc: "Convierte cualquier sitio web en una aplicacion de escritorio nativa con un solo clic. No pesa mas, no te instala Electron." },
-        { title: "Soporta todas las distros", desc: "Disfruta de la comodidad de Appinstall en cualquier distro como Debian, Fedora o Arch." },
-        { title: "Instalador sencillo", desc: "Instala cualquier paquete facilmente." },
-        { title: "Limpia basura y soluciona errores", desc: "Corrige instalaciones fallidas con un clic. Borra basura de tu sistema con otro clic." }
-      ]
+        {
+          title: 'Instala lo que descargas',
+          desc: 'Doble clic y listo: .deb, .rpm, .pkg.tar.zst y AppImage. AppInstall también se registra como aplicación predeterminada para esos archivos.',
+        },
+        {
+          title: 'Todas las tiendas, una interfaz',
+          desc: 'Busca e instala desde Flatpak/Flathub, Snap, APT, DNF, Pacman, AUR y Homebrew sin cambiar de herramienta ni recordar sintaxis.',
+        },
+        {
+          title: 'Desinstala cualquier app',
+          desc: 'También las que las tiendas no te listan: paquetes del sistema, dependencias sueltas y aplicaciones sin interfaz gráfica.',
+        },
+        {
+          title: 'Busca en todas a la vez',
+          desc: 'Un solo buscador que consulta cada fuente disponible en tu equipo y te dice de dónde viene cada resultado.',
+        },
+        {
+          title: 'Libera espacio',
+          desc: 'Cachés, paquetes huérfanos y restos de instalaciones: detecta la basura y bórrala sin tocar la terminal.',
+        },
+        {
+          title: 'Busca virus',
+          desc: 'Analiza tu sistema en busca de software malicioso desde la propia app, con el motor de antivirus integrado.',
+        },
+        {
+          title: 'Corrige instalaciones rotas',
+          desc: 'Dependencias sin resolver, paquetes a medias y errores de dpkg o pacman: un botón para dejar el sistema en orden.',
+        },
+        {
+          title: 'Crea PWAs',
+          desc: 'Convierte cualquier web en una app de escritorio real, con su icono y su acceso. Sin instalar Electron ni cargar el equipo.',
+        },
+        {
+          title: 'Abre desde el navegador',
+          desc: 'Los enlaces appinstall://install abren la ficha del paquete en la app, añaden el repo si hace falta y esperan tu confirmación.',
+        },
+        {
+          title: 'Instalación verificada',
+          desc: 'Cada paquete de un repo se descarga a un archivo temporal, se comprueba su SHA-256 y solo entonces se instala.',
+        },
+        {
+          title: 'Busca apps con IA',
+          desc: 'No sabes cómo se llama lo que buscas: describe lo que necesitas («un editor de vídeo ligero») y AppInstall lanza la pregunta a Google AI Mode, que te recomienda qué app lo hace. Opcional, solo cuando tú lo pides.',
+        },
+        {
+          title: 'Audita un PKGBUILD con IA',
+          desc: 'Antes de compilar desde AUR, envía el PKGBUILD a Google AI Mode para que explique qué hace, qué comandos ejecuta, qué descarga y si hay algo sospechoso. Opcional.',
+        },
+        {
+          title: 'App store, no lista',
+          desc: 'Portada con secciones curadas, búsqueda con iconos y fichas con descripción, capturas y origen del paquete.',
+        },
+        {
+          title: 'Traducida al español',
+          desc: 'Interfaz actualizada y traducida, pensada para que instalar software no requiera saber inglés ni man pages.',
+        },
+      ],
     },
-    appstore: {
-      title: "Descubre la nueva App Store",
-      desc: "Appinstall estrena nuevo look y funcionalidades!"
+    channels: {
+      kicker: 'Fuentes',
+      title: 'Cuantas más tiendas, mejor',
+      subtitle:
+        'AppInstall habla el idioma de tu distro. Estas son las fuentes que puede consultar e instalar, y siempre puedes añadir más.',
+      note: '¿Tu distro usa otro gestor? La arquitectura de AppInstall está pensada para añadir nuevas fuentes sin reescribir la app.',
+    },
+    repos: {
+      kicker: 'Repos propios',
+      title: 'Enlaza tus repos, como 3pp',
+      subtitle:
+        'AppInstall lee repos estáticos que cumplen el Pulsar Repo Format v1: un index.json y los archivos a los que apunta. Sin servidor, sin base de datos y gratis en GitHub Pages, Cloudflare Pages o cualquier CDN.',
+      points: [
+        'Añade, desactiva y elimina fuentes desde la pestaña Fuentes de la sección Pulsar Store, o con pkm repo.',
+        'Cada repo firma sus paquetes con SHA-256 y AppInstall no ejecuta nunca comandos que vengan del repo.',
+        'El store oficial de 3pp ya viene incluido como una fuente más y no se puede eliminar, solo desactivar.',
+      ],
+      commandTitle: 'Añadir un repo sin tocar archivos',
+      commands: [
+        'pkm repo add https://usuario.github.io/repo/index.json "Mi repo"',
+        'pkm repo list',
+        'pkm repo refresh',
+      ],
+      docs: 'Leer la especificación de repos',
+      store: 'Ver el store 3pp',
     },
     pkm: {
-      pre: "Descubre",
-      title: "PKM",
-      desc: "El gestor de paquetes por terminal que es agnostico al sistema operativo y no tiene sintaxis. Viene integrado con AppInstall, solo ve a la CLI y escribe pkm help. Sin guiones, sin complicaciones. Es como si hablaras."
+      pre: 'También en tu terminal',
+      title: 'PKM',
+      desc: 'PKM es el gestor de paquetes que viene dentro de AppInstall: la misma capa de abstracción, sin sintaxis rara y agnóstica a la distro. Los mismos verbos para APT, DNF, Pacman, AUR, Flathub, Snap y Homebrew. Escribe pkm help y lo entiendes en diez segundos; si te equivocas de palabra, acepta sinónimos.',
+      commandTitle: 'Habla, no memorices flags',
+      commands: ['pkm install firefox', 'pkm remove vlc', 'pkm store', 'pkm help'],
+      note: 'AppInstall es la interfaz. PKM es el motor. Los dos usan las mismas fuentes y el mismo estado del sistema.',
     },
-    demo: {
-      title: "En accion",
-      desc: "Mira como funciona AppInstall."
+    install: {
+      kicker: 'Instalación',
+      title: 'Se instala desde el repo',
+      subtitle:
+        'AppInstall se distribuye a través del repo APT de Inled: se actualiza solo y siempre tienes la última versión. No hay que descargar paquetes sueltos ni buscar la release correcta.',
+      steps: [
+        {
+          title: 'Configura el repo',
+          desc: 'Añade apt.inled.es a tu sistema. La página del repo trae el comando exacto para Debian y Ubuntu, copiar y pegar.',
+        },
+        {
+          title: 'Instálalo',
+          desc: 'Con el repo configurado, AppInstall se instala y se actualiza como cualquier otro paquete del sistema.',
+        },
+        {
+          title: 'Abre y a instalar',
+          desc: 'La app detecta tus tiendas y ya puedes instalar, desinstalar, limpiar y analizar tu equipo.',
+        },
+      ],
+      repoButton: 'Configurar el repo APT',
+      repoNote: 'La guía de instalación, los paquetes y las versiones están en apt.inled.es.',
     },
-    final: {
-      title: "Empieza a usar AppInstall hoy",
-      desc: "Compatible con Ubuntu, Debian, Fedora y Arch Linux.",
-      download: "Descargar",
-      oss: "Gratuito y de Codigo Abierto"
-    }
+    cta: {
+      title: 'Instala, desinstala y limpia. Sin terminal.',
+      install: 'Instalar desde el repo APT',
+      github: 'Ver en GitHub',
+      points: ['Gratis y open source', 'Todas las tiendas en una', 'Compatible con tu distro'],
+      oss: 'Hecho por Inled Group',
+    },
   },
   en: {
     meta: {
-      title: "AppInstall - Your All-in-One Package Manager for Any Linux Distribution",
-      description: "Professionally install, uninstall, and manage packages. Full support for APT, Homebrew, DNF, PWAs, and more."
+      title: 'AppInstall | The definitive Linux app store',
+      description:
+        'Install what you download and what lives in Flatpak, Snap, APT, DNF, Pacman, AUR and Homebrew from a single app store. Uninstall any package, free up space, scan for viruses and link your own repos.',
     },
+    copy: 'Copy command',
     hero: {
-      title: "Your all-in-one package manager",
-      desc: "AppInstall is the ultimate tool for managing your software on Linux. Forget the terminal for managing applications and packages. Do it all with a single click.",
-      download: "Download AppInstall",
-      repo: "View on GitHub"
+      title: 'The definitive Linux app store',
+      subtitle:
+        'AppInstall is the app store Linux was missing: install packages you already downloaded, search every store at once, uninstall anything, free up space and run a virus scan. All with clicks.',
+      install: 'Install from the APT repo',
+      github: 'Code on GitHub',
+      meta: 'Ubuntu · Debian · Fedora · Arch · .deb · .rpm · .pkg.tar.zst · AppImage',
     },
-    grid: {
-      title: "Everything you did with commands, now with clicks",
+    features: {
+      kicker: 'Features',
+      title: 'Everything you did with commands, now with clicks',
+      subtitle:
+        'AppInstall is more than an installer: it is a complete layer over your distro package managers, with the comfort of an app store.',
       items: [
-        { title: "Uninstaller", desc: "Remove applications that app stores don't list, such as system packages and non-graphical apps." },
-        { title: "Search Apps", desc: "Find any application in APT, Homebrew, DNF, Flathub, Snap, and AUR repositories from a single interface." },
-        { title: "PWA Creator", desc: "Convert any website into a native desktop application with a single click. No extra weight, no Electron installation." },
-        { title: "Multi-Distro Support", desc: "Enjoy AppInstall on any distribution like Debian, Fedora, or Arch Linux." },
-        { title: "Simple Installer", desc: "Easily install any package with a single click." },
-        { title: "Clean Junk & Fix Errors", desc: "Fix failed installations with one click. Clear junk from your system with another." }
-      ]
+        {
+          title: 'Install what you download',
+          desc: 'Double click and done: .deb, .rpm, .pkg.tar.zst and AppImage. AppInstall also registers itself as the default app for those files.',
+        },
+        {
+          title: 'Every store, one interface',
+          desc: 'Search and install from Flatpak/Flathub, Snap, APT, DNF, Pacman, AUR and Homebrew without switching tools or remembering syntax.',
+        },
+        {
+          title: 'Uninstall anything',
+          desc: 'Including what stores never list: system packages, stray dependencies and apps without a graphical interface.',
+        },
+        {
+          title: 'Search them all at once',
+          desc: 'One search box that queries every source available on your machine and tells you where each result comes from.',
+        },
+        {
+          title: 'Free up space',
+          desc: 'Caches, orphan packages and install leftovers: find the junk and remove it without touching a terminal.',
+        },
+        {
+          title: 'Scan for viruses',
+          desc: 'Check your system for malicious software from the app itself, with the built-in antivirus engine.',
+        },
+        {
+          title: 'Fix broken installs',
+          desc: 'Unresolved dependencies, half-finished packages and dpkg or pacman errors: one button to put the system back in order.',
+        },
+        {
+          title: 'Create PWAs',
+          desc: 'Turn any website into a real desktop app, with its own icon and launcher. No Electron and no extra weight.',
+        },
+        {
+          title: 'Open from the browser',
+          desc: 'appinstall://install links open the package page in the app, add the repo if needed and wait for your confirmation.',
+        },
+        {
+          title: 'Verified installs',
+          desc: 'Every repo package is downloaded to a temp file, checked against its SHA-256 and only then installed.',
+        },
+        {
+          title: 'Search for apps with AI',
+          desc: 'Not sure what the app you need is called? Describe what you want (“a lightweight video editor”) and AppInstall asks Google AI Mode which app does it. Optional, only when you ask.',
+        },
+        {
+          title: 'Audit an AUR PKGBUILD with AI',
+          desc: 'Before building from the AUR, send the PKGBUILD to Google AI Mode to explain what it does, which commands it runs, what it downloads and whether anything looks suspicious. Optional.',
+        },
+        {
+          title: 'An app store, not a list',
+          desc: 'A curated home screen, search with icons and package pages with description, screenshots and where it comes from.',
+        },
+        {
+          title: 'Translated and up to date',
+          desc: 'A maintained interface in Spanish and English, so installing software never requires man pages.',
+        },
+      ],
     },
-    appstore: {
-      title: "Discover the new App Store",
-      desc: "Appinstall releases new look and features!"
+    channels: {
+      kicker: 'Sources',
+      title: 'The more stores, the better',
+      subtitle:
+        'AppInstall speaks your distro language. These are the sources it can read and install from, and you can always add more.',
+      note: 'On a different package manager? AppInstall is built so new sources can be added without rewriting the app.',
+    },
+    repos: {
+      kicker: 'Your own repos',
+      title: 'Link repos, just like 3pp',
+      subtitle:
+        'AppInstall reads static repos that follow Pulsar Repo Format v1: one index.json and the files it points to. No server, no database, free on GitHub Pages, Cloudflare Pages or any CDN.',
+      points: [
+        'Add, disable and remove sources from the Sources tab in Pulsar Store, or with pkm repo.',
+        'Every repo signs its packages with SHA-256 and AppInstall never runs commands supplied by a repo.',
+        'The official 3pp store ships as one more source and cannot be removed, only disabled.',
+      ],
+      commandTitle: 'Add a repo without editing files',
+      commands: [
+        'pkm repo add https://user.github.io/repo/index.json "My repo"',
+        'pkm repo list',
+        'pkm repo refresh',
+      ],
+      docs: 'Read the repo specification',
+      store: 'Visit the 3pp store',
     },
     pkm: {
-      pre: "Discover",
-      title: "PKM",
-      desc: "The terminal package manager that is OS-agnostic and has no syntax. It comes integrated with AppInstall, just go to the CLI and type pkm help. No flags, no complications. It's like you're talking."
+      pre: 'Also in your terminal',
+      title: 'PKM',
+      desc: 'PKM is the package manager that ships inside AppInstall: the same abstraction layer, with no odd syntax and no distro lock-in. The same verbs for APT, DNF, Pacman, AUR, Flathub, Snap and Homebrew. Type pkm help and you get it in ten seconds; get a word wrong and it understands synonyms.',
+      commandTitle: 'Speak, do not memorise flags',
+      commands: ['pkm install firefox', 'pkm remove vlc', 'pkm store', 'pkm help'],
+      note: 'AppInstall is the interface. PKM is the engine. Both use the same sources and the same system state.',
     },
-    demo: {
-      title: "See it in action",
-      desc: "Watch how AppInstall works."
+    install: {
+      kicker: 'Install',
+      title: 'It installs from the repo',
+      subtitle:
+        'AppInstall is distributed through the Inled APT repo: it updates itself and you always get the latest version. No loose packages to download and no release hunting.',
+      steps: [
+        {
+          title: 'Set up the repo',
+          desc: 'Add apt.inled.es to your system. The repo page has the exact command for Debian and Ubuntu, ready to copy and paste.',
+        },
+        {
+          title: 'Install it',
+          desc: 'With the repo configured, AppInstall installs and updates like any other system package.',
+        },
+        {
+          title: 'Open and install',
+          desc: 'The app detects your stores and you can install, uninstall, clean up and scan your machine.',
+        },
+      ],
+      repoButton: 'Set up the APT repo',
+      repoNote: 'The install guide, packages and versions live on apt.inled.es.',
     },
-    final: {
-      title: "Start using AppInstall today",
-      desc: "Compatible with Ubuntu, Debian, Fedora, and Arch Linux.",
-      download: "Download",
-      oss: "Free and Open Source"
-    }
-  }
+    cta: {
+      title: 'Install, uninstall and clean. No terminal.',
+      install: 'Install from the APT repo',
+      github: 'View on GitHub',
+      points: ['Free and open source', 'Every store in one', 'Works on your distro'],
+      oss: 'Built by Inled Group',
+    },
+  },
 };
 
 const t = translations[lang] || translations.es;
+
+const downloadIcon =
+  '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>';
+const checkIcon = '<path d="m5 12 4 4 10-10"/>';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'AppInstall',
+  operatingSystem: 'Linux',
+  applicationCategory: 'UtilitiesApplication',
+  downloadUrl: app.installUrl,
+  softwareVersion: 'latest',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  description: t.meta.description,
+  publisher: { '@type': 'Organization', name: 'Inled Group', url: 'https://inled.es' },
+};
 ---
 
 <Layout title={t.meta.title} description={t.meta.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Header />
 
-  <div class="page">
-    <main>
+  <main>
+    <section class="app-hero">
+      <div class="hero-container">
+        <img src={app.logo} alt="AppInstall" class="app-logo" width="120" height="120" loading="eager" />
+        <h1 class="title">{t.hero.title}</h1>
+        <p class="subtitle">{t.hero.subtitle}</p>
 
-      <!-- Hero -->
-      <section class="hero">
-        <img src="https://hosted.inled.es/swiftinstall-logo.png" alt="AppInstall" class="hero-logo" />
-        <h1 class="hero-title">{t.hero.title}</h1>
-        <p class="hero-desc">{t.hero.desc}</p>
-        <div class="hero-btns">
-          <a href="https://github.com/InledGroup/appinstall/releases/latest" class="pill pill-white">
-            <span class="pill-inner">
-              <i class="fa-solid fa-download"></i>
-              {t.hero.download}
-            </span>
+        <div class="hero-actions">
+          <a
+            href={app.installUrl}
+            class="btn3d btn3d--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ev="app_download"
+            data-ev-m="AppInstall APT repo"
+          >
+            <svg viewBox="0 0 24 24" set:html={downloadIcon} aria-hidden="true"></svg>
+            {t.hero.install}
           </a>
-          <a href="https://github.com/InledGroup/appinstall" class="pill pill-dark">
-            <span class="pill-inner">
-              <i class="fa-brands fa-github"></i>
-              {t.hero.repo}
-            </span>
+          <a
+            href={app.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn3d"
+            data-ev="app_github"
+            data-ev-m="AppInstall GitHub"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            {t.hero.github}
           </a>
         </div>
-      </section>
 
-      <!-- Demo Video 
-      <section class="demo">
-        <div class="demo-wrap">
-          <div class="demo-video">
-            <iframe
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              title="AppInstall Demo"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+        <p class="hero-meta">{t.hero.meta}</p>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">{t.features.kicker}</p>
+          <h2 class="section-title">{t.features.title}</h2>
+          <p class="section-description">{t.features.subtitle}</p>
+        </header>
+
+        <ul class="feature-grid">
+          {t.features.items.map((feature) => (
+            <li class="feature">
+              <h3>
+                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={checkIcon}></svg>
+                {feature.title}
+              </h3>
+              <p>{feature.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="channels">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">{t.channels.kicker}</p>
+          <h2 class="section-title">{t.channels.title}</h2>
+          <p class="section-description">{t.channels.subtitle}</p>
+        </header>
+
+        <ul class="channel-list">
+          {stores.map((store) => (
+            <li class="channel">
+              <strong>{store.name}</strong>
+              <span>{store.note}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p class="channels-note">{t.channels.note}</p>
+      </div>
+    </section>
+
+    <section class="repos">
+      <div class="container">
+        <div class="repos-layout">
+          <div class="repos-copy">
+            <p class="kicker">{t.repos.kicker}</p>
+            <h2 class="section-title">{t.repos.title}</h2>
+            <p class="section-description">{t.repos.subtitle}</p>
+
+            <ul class="repos-points">
+              {t.repos.points.map((point) => (
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={checkIcon}></svg>
+                  {point}
+                </li>
+              ))}
+            </ul>
+
+            <div class="repos-actions">
+              <a
+                href={app.repoDocsUrl}
+                class="btn3d"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ev="app_docs"
+                data-ev-m="AppInstall repo spec"
+              >
+                <i class="fa-solid fa-book" aria-hidden="true"></i>
+                {t.repos.docs}
+              </a>
+              <a
+                href={app.storeUrl}
+                class="btn3d"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ev="app_store"
+                data-ev-m="AppInstall 3pp store"
+              >
+                <i class="fa-solid fa-store" aria-hidden="true"></i>
+                {t.repos.store}
+              </a>
+            </div>
+          </div>
+
+          <div class="repos-code">
+            <p class="code-title">{t.repos.commandTitle}</p>
+            <div class="code-block">
+              <pre class="code"><code>{t.repos.commands.join('\n')}</code></pre>
+              <button type="button" class="copy-btn" aria-label={t.copy}>
+                <i class="fa-solid fa-copy" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
         </div>
-      </section> -->
+      </div>
+    </section>
 
-      <!-- Features Grid -->
-      <section class="features" id="features">
-        <h2 class="section-title">{t.grid.title}</h2>
-        <div class="features-grid">
-          {t.grid.items.map((f) => (
-            <div class="feature-card">
-              <h3>{f.title}</h3>
-              <p>{f.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- New App Store -->
-      <section class="appstore">
-        <h2 class="section-title">{t.appstore.title}</h2>
-        <p class="appstore-desc">{t.appstore.desc}</p>
-        <div class="appstore-video">
-          <iframe
-            width="560"
-            height="315"
-            src="https://www.youtube.com/embed/5121Vd27OQQ?si=mwqCIMVeevM1iZT6"
-            title="YouTube video player"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </section>
-
-      <!-- PKM -->
-      <section class="pkm">
-        <div class="pkm-text">
-          <span class="pkm-pre">{t.pkm.pre}</span>
-          <h2 class="pkm-title">{t.pkm.title}</h2>
-        </div>
+    <section class="pkm">
+      <div class="container">
+        <span class="pkm-pre">{t.pkm.pre}</span>
+        <h2 class="pkm-title">{t.pkm.title}</h2>
         <p class="pkm-desc">{t.pkm.desc}</p>
-      </section>
 
-      <!-- Final CTA -->
-      <section class="final">
-        <h2 class="final-title">{t.final.title}</h2>
-        <p class="final-desc">{t.final.desc}</p>
-        <a href="https://github.com/InledGroup/appinstall/releases/latest" class="pill pill-white">
-          <span class="pill-inner">
-            <i class="fa-solid fa-download"></i>
-            {t.final.download}
-          </span>
-        </a>
-        <p class="final-oss">{t.final.oss}</p>
-      </section>
+        <p class="code-title">{t.pkm.commandTitle}</p>
+        <div class="code-block code-block--wide">
+          <pre class="code"><code>{t.pkm.commands.join('\n')}</code></pre>
+          <button type="button" class="copy-btn" aria-label={t.copy}>
+            <i class="fa-solid fa-copy" aria-hidden="true"></i>
+          </button>
+        </div>
 
-    </main>
-  </div>
+        <p class="pkm-note">{t.pkm.note}</p>
+      </div>
+    </section>
+
+    <section class="install" id="instalacion">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">{t.install.kicker}</p>
+          <h2 class="section-title">{t.install.title}</h2>
+          <p class="section-description">{t.install.subtitle}</p>
+        </header>
+
+        <ol class="steps">
+          {t.install.steps.map((step, index) => (
+            <li>
+              <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="install-actions">
+          <a
+            href={app.installUrl}
+            class="btn3d btn3d--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ev="app_download"
+            data-ev-m="AppInstall APT repo install"
+          >
+            <svg viewBox="0 0 24 24" set:html={downloadIcon} aria-hidden="true"></svg>
+            {t.install.repoButton}
+          </a>
+        </div>
+        <p class="install-note">{t.install.repoNote}</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>{t.cta.title}</h2>
+        <div class="cta-actions">
+          <a
+            href={app.installUrl}
+            class="btn3d btn3d--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ev="app_download"
+            data-ev-m="AppInstall APT repo CTA"
+          >
+            <svg viewBox="0 0 24 24" set:html={downloadIcon} aria-hidden="true"></svg>
+            {t.cta.install}
+          </a>
+          <a
+            href={app.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn3d"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            {t.cta.github}
+          </a>
+        </div>
+        <ul class="cta-points">
+          {t.cta.points.map((point) => (
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={checkIcon}></svg>
+              {point}
+            </li>
+          ))}
+        </ul>
+        <p class="cta-oss">{t.cta.oss}</p>
+      </div>
+    </section>
+  </main>
+
+  <CopyCodeScript />
 </Layout>
 
-<style is:global>
-  body { background: #0a0a0a !important; }
-</style>
-
 <style>
-  :root {
-    --fg: #ffffff;
-    --fg-dim: rgba(255, 255, 255, 0.45);
-    --fg-mid: rgba(255, 255, 255, 0.6);
-    --bg: #0a0a0a;
-    --surface: rgba(255, 255, 255, 0.04);
-    --border: rgba(255, 255, 255, 0.08);
-    --depth-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 4px 12px rgba(0, 0, 0, 0.3);
-    --depth-border: 1px solid rgba(255, 255, 255, 0.06);
-    --radius: 10px;
-    --radius-pill: 9999px;
-  }
-
-  .page {
-    min-height: 100vh;
+  main {
     background: var(--bg);
-    padding-top: 72px;
-    padding-bottom: 60px;
+    color: var(--text);
   }
 
-  /* ============================
-     PILLS
-     ============================ */
-  .pill {
-    display: inline-flex;
-    border-radius: var(--radius-pill);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.3s ease;
+  .app-hero {
+    padding: 132px 1.5rem 3.5rem;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(30, 4, 255, 0.1) 0%, transparent 55%),
+      radial-gradient(circle at 15% 20%, rgba(30, 4, 255, 0.05) 0%, transparent 42%);
   }
 
-  .pill:hover { transform: translateY(-2px); }
+  .hero-container {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
-  .pill-inner {
+  .app-logo {
+    width: 112px;
+    height: 112px;
+    display: block;
+    margin-bottom: 1.4rem;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.14));
+  }
+
+  .title {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.03;
+    margin: 0 0 1.1rem;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    font-size: clamp(1.08rem, 1.8vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--text-dim);
+    max-width: 660px;
+    margin: 0 0 2.4rem;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 14px 32px;
-    position: relative;
-    z-index: 2;
-    border-radius: var(--radius-pill);
-  }
-
-  .pill-white {
-    background: #fff;
-    color: #0a0a0a;
-    box-shadow: 0 2px 20px rgba(255, 255, 255, 0.1);
-  }
-
-  .pill-white:hover {
-    box-shadow: 0 4px 30px rgba(255, 255, 255, 0.18);
-  }
-
-  .pill-white .pill-inner { color: #0a0a0a; }
-
-  .pill-dark {
-    background: #111;
-    color: var(--fg);
-    box-shadow: var(--depth-shadow);
-    border: var(--depth-border);
-  }
-
-  .pill-dark:hover {
-    box-shadow: var(--depth-shadow), 0 0 20px rgba(255, 255, 255, 0.04);
-  }
-
-  .pill-dark .pill-inner { color: var(--fg); }
-
-  /* ============================
-     HERO
-     ============================ */
-  .hero {
-    padding: 48px 32px 40px;
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .hero-logo {
-    width: 72px;
-    height: 72px;
-    margin-bottom: 20px;
-    filter: drop-shadow(0 4px 20px rgba(255, 255, 255, 0.08));
-  }
-
-  .hero-title {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 700;
-    color: var(--fg);
-    line-height: 1.2;
-    margin-bottom: 14px;
-    letter-spacing: -0.02em;
-  }
-
-  .hero-desc {
-    font-size: 1rem;
-    color: var(--fg-mid);
-    line-height: 1.6;
-    max-width: 520px;
-    margin: 0 auto 28px;
-  }
-
-  .hero-btns {
-    display: flex;
-    gap: 12px;
     justify-content: center;
     flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    margin-bottom: 1.6rem;
   }
 
-  /* ============================
-     DEMO VIDEO
-     ============================ */
-  .demo {
-    padding: 16px 32px 48px;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .demo-wrap {
-    width: 100%;
-  }
-
-  .demo-video {
+  /* Semi-3D buttons (shared visual language with AI Exporter / Discord Translate) */
+  .btn3d {
     position: relative;
-    width: 100%;
-    padding-bottom: 56.25%;
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--depth-shadow);
-    border: var(--depth-border);
-    background: #000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 650;
+    text-decoration: none;
+    border: 1px solid rgba(60, 60, 67, 0.16);
+    background: linear-gradient(180deg, #ffffff 0%, #f0f0f4 52%, #e6e6eb 100%);
+    color: var(--text);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.07),
+      0 8px 18px rgba(0, 0, 0, 0.1),
+      0 2px 0 rgba(0, 0, 0, 0.04);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
   }
 
-  .demo-video iframe {
+  .btn3d::before {
+    content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 1px 1px auto;
+    height: 46%;
+    border-radius: 12px 12px 4px 4px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), transparent);
+    pointer-events: none;
   }
 
-  /* ============================
-     FEATURES
-     ============================ */
-  .features {
-    padding: 56px 32px;
-    max-width: 1000px;
+  .btn3d i,
+  .btn3d svg {
+    position: relative;
+  }
+
+  .btn3d i {
+    font-size: 1.1rem;
+  }
+
+  .btn3d svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .btn3d:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.04);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.07),
+      0 12px 24px rgba(0, 0, 0, 0.13),
+      0 3px 0 rgba(0, 0, 0, 0.04);
+  }
+
+  .btn3d:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.12),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+      0 3px 7px rgba(0, 0, 0, 0.08);
+  }
+
+  .btn3d--primary {
+    background: linear-gradient(180deg, #7f6bff 0%, #1e04ff 48%, #1900d6 100%);
+    border-color: #1900c4;
+    color: #fff;
+    text-shadow: 0 1px 0 rgba(12, 0, 90, 0.3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -3px 0 rgba(10, 0, 80, 0.28),
+      0 10px 22px rgba(30, 4, 255, 0.28),
+      0 3px 0 rgba(20, 2, 170, 0.4);
+  }
+
+  .btn3d--primary::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), transparent);
+  }
+
+  .btn3d--primary:active {
+    box-shadow:
+      inset 0 2px 5px rgba(8, 0, 70, 0.32),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+      0 3px 8px rgba(20, 2, 170, 0.2);
+  }
+
+  .hero-meta {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .container {
+    max-width: 1040px;
     margin: 0 auto;
+  }
+
+  .channels,
+  .features,
+  .repos,
+  .pkm,
+  .install,
+  .cta {
+    padding: 4.5rem 1.5rem;
+  }
+
+  .features {
+    background: var(--surface-grouped);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 2.6rem;
+  }
+
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.75rem;
   }
 
   .section-title {
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
-    font-weight: 700;
-    color: var(--fg);
-    text-align: center;
-    margin-bottom: 32px;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    margin: 0 0 0.9rem;
+    color: var(--text);
+    text-wrap: balance;
   }
 
-  .features-grid {
+  .section-description {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .feature-grid {
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem 2.2rem;
+    padding: 0;
+    margin: 0;
   }
 
-  .feature-card {
-    padding: 24px;
-    background: var(--surface);
-    border: var(--depth-border);
-    box-shadow: var(--depth-shadow);
-    border-radius: var(--radius);
-    transition: border-color 0.3s ease;
-  }
-
-  .feature-card:hover {
-    border-color: rgba(255, 255, 255, 0.14);
-  }
-
-  .feature-card h3 {
+  .feature h3 {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
     font-size: 1rem;
-    font-weight: 600;
-    color: var(--fg);
-    margin-bottom: 6px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.4rem;
+    color: var(--text);
   }
 
-  .feature-card p {
+  .feature h3 svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    margin-top: 0.2rem;
+    fill: none;
+    stroke: #1e04ff;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .feature p {
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .channel-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .channel {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    min-height: 36px;
+    padding: 0 0.95rem;
+    border-radius: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .channel strong {
+    font-size: 0.88rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .channel span {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .channels-note {
+    text-align: center;
     font-size: 0.85rem;
-    color: var(--fg-mid);
+    color: var(--text-muted);
+    margin: 1.6rem auto 0;
+    max-width: 560px;
     line-height: 1.5;
   }
 
-  /* ============================
-     APP STORE SECTION
-     ============================ */
-  .appstore {
-    padding: 56px 32px;
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
+  .repos {
+    background: var(--surface-grouped);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
   }
 
-  .appstore-desc {
-    font-size: 0.95rem;
-    color: var(--fg-mid);
-    margin-bottom: 32px;
-    line-height: 1.6;
+  .repos-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+    align-items: center;
   }
 
-  .appstore-video {
+  .repos-copy .section-title,
+  .repos-copy .section-description {
+    text-align: left;
+  }
+
+  .repos-copy .section-title {
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  }
+
+  .repos-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0;
+    margin: 1.6rem 0 1.8rem;
+  }
+
+  .repos-points li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+
+  .repos-points svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    margin-top: 0.18rem;
+    fill: none;
+    stroke: #1e04ff;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .repos-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .repos-actions .btn3d {
+    min-height: 46px;
+    font-size: 0.9rem;
+    padding: 0 1.3rem;
+  }
+
+  .code-title {
+    font-size: 0.76rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.7rem;
+  }
+
+  .code-block {
     position: relative;
-    width: 100%;
-    padding-bottom: 56.25%;
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--depth-shadow);
-    border: var(--depth-border);
-    background: #000;
   }
 
-  .appstore-video iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* ============================
-     PKM SECTION
-     ============================ */
-  .pkm {
-    padding: 56px 32px;
-    max-width: 700px;
+  .code-block--wide {
+    max-width: 420px;
     margin: 0 auto;
-    text-align: center;
   }
 
-  .pkm-text {
-    margin-bottom: 16px;
+  .copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #f5f5f7;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .copy-btn.is-copied {
+    border-color: rgba(126, 231, 135, 0.4);
+    background: rgba(126, 231, 135, 0.16);
+    color: #7ee787;
+  }
+
+  .code {
+    margin: 0;
+    padding: 0.95rem 2.8rem 0.95rem 1.1rem;
+    border-radius: 12px;
+    background: #1d1d1f;
+    color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .pkm {
+    text-align: center;
   }
 
   .pkm-pre {
     display: block;
-    font-size: clamp(0.9rem, 2vw, 1.1rem);
-    font-weight: 600;
-    color: var(--fg);
-    line-height: 1.1;
-    letter-spacing: 0.02em;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
   }
 
   .pkm-title {
-    font-size: clamp(4rem, 12vw, 8rem);
+    font-size: clamp(3.4rem, 10vw, 6rem);
     font-weight: 900;
-    background: linear-gradient(to bottom, #ffffff, #1a1a1a);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    background: linear-gradient(to bottom, #1d1d1f 10%, #1e04ff 135%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    line-height: 1;
-    letter-spacing: -0.04em;
+    margin: 0 0 1.2rem;
   }
 
   .pkm-desc {
-    font-size: 1.1rem;
-    color: var(--fg-mid);
-    line-height: 1.6;
-    max-width: 480px;
-    margin: 0 auto 28px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-dim);
+    max-width: 620px;
+    margin: 0 auto 2rem;
+    text-wrap: pretty;
   }
 
-  /* ============================
-     FINAL CTA
-     ============================ */
-  .final {
-    padding: 56px 32px 48px;
+  .pkm .code-title {
+    margin-top: 0;
+  }
+
+  .pkm-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 1.3rem auto 0;
+    max-width: 520px;
+    line-height: 1.5;
+  }
+
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2rem;
+    padding: 0;
+    margin: 0 0 2.6rem;
+  }
+
+  .step-number {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    color: #1e04ff;
+    margin-bottom: 0.55rem;
+  }
+
+  .steps h3 {
+    font-size: 1.02rem;
+    font-weight: 650;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+
+  .steps p {
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .install-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .install-note {
     text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin: 0 auto;
+    max-width: 560px;
+    line-height: 1.5;
   }
 
-  .final-title {
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
-    font-weight: 700;
-    color: var(--fg);
-    margin-bottom: 8px;
+  .cta {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding-bottom: 6rem;
   }
 
-  .final-desc {
-    font-size: 0.95rem;
-    color: var(--fg-dim);
-    margin-bottom: 28px;
+  .cta h2 {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    font-weight: 780;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 0 auto 1.8rem;
+    max-width: 620px;
+    color: var(--text);
+    text-wrap: balance;
   }
 
-  .final-oss {
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .cta-points {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 1.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cta-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .cta-points svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: #1e04ff;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cta-oss {
     font-size: 0.8rem;
-    color: var(--fg-dim);
-    margin-top: 16px;
+    color: var(--text-muted);
+    margin: 1.6rem 0 0;
   }
 
-  /* ============================
-     RESPONSIVE
-     ============================ */
-  @media (max-width: 768px) {
-    .hero { padding: 32px 20px 32px; }
-    .demo { padding-left: 16px; padding-right: 16px; }
-    .features { padding-left: 16px; padding-right: 16px; }
-    .features-grid { grid-template-columns: 1fr; }
+  @media (max-width: 900px) {
+    .feature-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.7rem;
+    }
+
+    .repos-layout {
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .app-hero {
+      padding: 118px 1rem 3rem;
+    }
+
+    .app-logo {
+      width: 94px;
+      height: 94px;
+    }
+
+    .hero-actions,
+    .cta-actions,
+    .install-actions {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions .btn3d,
+    .cta-actions .btn3d,
+    .install-actions .btn3d {
+      width: 100%;
+    }
+
+    .channels,
+    .features,
+    .repos,
+    .pkm,
+    .install,
+    .cta {
+      padding: 3.5rem 1rem;
+    }
+
+    .feature-grid {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+
+    .cta {
+      padding-bottom: 4rem;
+    }
   }
 </style>

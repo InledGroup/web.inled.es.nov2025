@@ -1,0 +1,35 @@
+---
+// Shared behaviour for copy buttons inside `.code-block` wrappers.
+// Include once per page that uses them.
+---
+
+<script is:inline>
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest('.copy-btn');
+    if (!btn) return;
+
+    const block = btn.closest('.code-block');
+    const code = block && block.querySelector('code');
+    if (!code) return;
+
+    const icon = btn.querySelector('i');
+
+    navigator.clipboard
+      .writeText(code.innerText)
+      .then(() => {
+        btn.classList.add('is-copied');
+        if (icon) {
+          icon.classList.remove('fa-copy');
+          icon.classList.add('fa-check');
+        }
+        setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (icon) {
+            icon.classList.remove('fa-check');
+            icon.classList.add('fa-copy');
+          }
+        }, 1600);
+      })
+      .catch(() => {});
+  });
+</script>

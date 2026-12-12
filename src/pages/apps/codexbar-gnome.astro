@@ -1,605 +1,1360 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
+import CopyCodeScript from '../../components/CopyCodeScript.astro';
 import { getLangFromLocals } from '../../i18n/utils';
 
 const lang = getLangFromLocals(Astro.locals);
 
+const app = {
+  name: 'CodexBar',
+  logo: 'https://hosted.inled.es/codexbar-logo.png',
+  downloadUrl: 'https://3pp.inled.es/package/codexbar%40inled.es/',
+  githubUrl: 'https://github.com/InledGroup/codexbar-gnome',
+};
+
+const testedProviders = [
+  'Codex',
+  'Claude',
+  'Gemini',
+  'Antigravity',
+  'OpenCode',
+  'OpenRouter',
+  'Copilot',
+  'Kiro',
+  'Kilo',
+  'Cline',
+  'Ollama',
+];
+
+const marqueeProviders = [
+  { name: 'Codex', logo: '/assets/providers/codex-symbolic.svg' },
+  { name: 'Claude', logo: '/assets/providers/claude-symbolic.svg' },
+  { name: 'Gemini', logo: '/assets/providers/gemini-symbolic.svg' },
+  { name: 'Antigravity', logo: '/assets/providers/antigravity-symbolic.svg' },
+  { name: 'OpenCode', logo: '/assets/providers/opencode-symbolic.svg' },
+  { name: 'OpenRouter', logo: '/assets/providers/openrouter-symbolic.svg' },
+  { name: 'Copilot', logo: '/assets/providers/copilot-symbolic.svg' },
+  { name: 'Ollama', logo: '/assets/providers/ollama-symbolic.svg' },
+  { name: 'DeepSeek', logo: '/assets/providers/deepseek-symbolic.svg' },
+  { name: 'Mistral', logo: '/assets/providers/mistral-symbolic.svg' },
+  { name: 'Perplexity', logo: '/assets/providers/perplexity-symbolic.svg' },
+  { name: 'OpenCode Go', logo: '/assets/providers/opencodego-symbolic.svg' },
+];
+
+const moreProviders = [
+  'OpenAI',
+  'Azure OpenAI',
+  'DeepSeek',
+  'AWS Bedrock',
+  'Vertex AI',
+  'OpenCode Go',
+  'Alibaba',
+  'Alibaba Token Plan',
+  'Droid',
+  'Fireworks',
+  'z.ai / GLM',
+  'MiniMax',
+  'Kimi',
+  'Moonshot',
+  'JetBrains AI',
+  'Augment',
+  'Amp',
+  'Windsurf',
+  'Warp',
+  'Synthetic',
+  'ElevenLabs',
+  'DeepInfra',
+  'Doubao',
+  'Venice',
+  'Command Code',
+  'Codebuff',
+];
+
 const translations = {
   es: {
     meta: {
-      title: "CodexBar for GNOME | AI Usage",
-      description: "GNOME Shell extension to monitor AI provider usage directly on your Gnome Shell."
+      title: 'CodexBar for GNOME | El panel visual de tu consumo de IA',
+      description:
+        'La extensión de GNOME Shell para CodexBar: todo lo que da el CLI oficial de Codexbar, en el panel de tu escritorio. Uso restante, gasto, reinicios, predicción y más de 35 proveedores de IA.',
     },
     hero: {
-      title: "CodexBar for GNOME",
-      description: "Visualiza el consumo de tokens, usage restante y gasto económico de tus proveedores de IA. Destacado en el repo oficial de Codexbar",
-      cta: "Instalar Extension",
-      secondaryCta: "Ver en GitHub"
+      kicker: 'Destacada en el repo oficial de Codexbar',
+      title: 'CodexBar para GNOME',
+      subtitle:
+        'Lo que tienen en macOS, lo tienes tú en GNOME a 3 clics. Cómodo, fácil y con muchas features',
+      download: 'Descargar desde 3pp',
+      github: 'Código en GitHub',
+      meta: 'GNOME Shell 48, 49, 50 y 51 - Versión en EGO obsoleta, se actualiza lentamente',
     },
+    copy: 'Copiar comando',
     features: {
-      title: "Funciones",
-      items: [
-        { title: "Multiples proveedores", desc: "Codexbar soporta casi todos los proveedores que soporta Codexbar CLI. Puedes tener multiples proveedores y cambiar entre ellos cómodamente" },
-        { title: "Todas las ventanas de uso", desc: "Cada proveedor de IA tiene su modelo de billing y Codexbar los soporta perfectamente" },
-        { title: "Cuando se reinicia", desc: "Puedes ver cuanto queda para que se te reinicie el contador de uso" },
-        { title: "Consumido / restante", desc: "Barra de progreso con lo que se ha gastado y lo que queda disponible." },
-        { title: "Prediccion de uso", desc: "Analiza tu patron de uso y predice si te van a ser suficientes tokens o se te van a acabar" },
-        { title: "Por tu bolsillo", desc: "Mira cuanta fortuna te estás dejando en tokens ;)" }
-      ]
-    },
-    providers: {
-      title: "Proveedores",
-      subtitle: "Soporta todos los que soporta codexbar-cli.",
-      featured: "Los siguientes proveedores han sido probados y su compatibilidad asegurada"
-    },
-    setup: {
-      title: "Herramientas recomendadas",
+      kicker: 'Funciones',
+      title: 'Todo el CLI, ahora en tu panel',
+      subtitle:
+        'Una interfaz para el codexbar-cli oficial, hecha con mucho trabajo y usada día a día por miles de usuarios',
       items: [
         {
-          name: "Importador de cookies de autenticación de Codex",
-          provider: "Codex",
-          cmd: "pip install codexbar-cookie-importer",
-          desc: "Para extraer la cookie de autenticacion de Codex facilmente."
+          title: 'Tus proveedores favoritos',
+          desc: 'Usa el catálogo de Codexbar y accede a los datos de tu proveedor ya sea mediante API, automatico, panel web, cli... Si algún proveedor falla nos escribes y lo implementamos',
         },
         {
-          name: "Herramienta para configurar el certificado autofirmado de AGY como confiable",
-          provider: "Antigravity",
-          cmd: "pip install codexbar-ssl-helper",
-          desc: "Para que codexbar cli confie en el certificado autofirmado del lenguage server."
-        }
-      ]
+          title: 'Detecta tus CLIs instalados',
+          desc: 'Pulsa «Detectar proveedores instalados» y la extensión encuentra tus CLIs (Codex, Claude, Gemini, OpenCode, Kiro, Kilo, Cline, Ollama, Antigravity…) y los deja listos.',
+        },
+        {
+          title: 'Añade proveedores personalizados',
+          desc: '¿Usas algo que no está en la lista? Añade tu propio proveedor con su comando y la extensión interpreta el JSON de CodexBar. Si usas este método, te recomendamos nos escribas y lo añadiremos',
+        },
+        {
+          title: 'Ventanas de 5 horas, semanales y mensuales',
+          desc: 'Cada proveedor factura a su manera: 5 horas, semanal, mensual. La extensión muestra cada ventana tal y como la reporta el CLI, sin inventarse porcentajes.',
+        },
+        {
+          title: 'Hora exacta del próximo reinicio',
+          desc: 'Sabes en todo momento a qué hora se reinicia el contador, para no quedarte a cero en mitad de la jornada.',
+        },
+        {
+          title: 'Porcentaje gastado o disponible',
+          desc: 'Elige el modo de visualización que prefieras: porcentaje gastado o porcentaje disponible. Se aplica a todo el panel.',
+        },
+        {
+          title: 'Avisa si te vas a quedar sin cuota',
+          desc: 'Analiza tu patrón y te dice si vas sobrado o si te vas a quedar corto antes del reinicio, con el ritmo semanal reservado o excedido.',
+        },
+        {
+          title: 'Elige el proveedor del panel',
+          desc: 'Muestra el resumen general o fija el proveedor que quieras en el icono del panel. Tú decides qué ves de un vistazo.',
+        },
+        {
+          title: 'Créditos, gasto y límites de tasa',
+          desc: 'Cuando el CLI los reporta, la extensión muestra créditos, historial de gasto y límites de tasa. Sin abrir el navegador.',
+        },
+        {
+          title: 'Coste real en euros o dólares',
+          desc: 'Cuánto te has dejado y cuánto te queda en euros o dólares, según lo que facture cada proveedor.',
+        },
+        {
+          title: 'Credenciales en el llavero del sistema',
+          desc: 'Las credenciales se guardan en el llavero del sistema, nunca en los ajustes de la extensión ni en un archivo de texto.',
+        },
+        {
+          title: 'Refresco de 1 minuto a 1 día, en 3 idiomas',
+          desc: 'Intervalo de refresco desde 1 minuto a 1 día, logos opcionales en las pestañas y traducciones a español, inglés y portugués de Brasil.',
+        },
+      ],
+    },
+    providers: {
+      kicker: 'Compatibilidad',
+      title: 'Los que ya usas, y los que vendrán',
+      subtitle:
+        'La extensión soporta todo lo que soporta el CLI oficial. Estos son los que ya hemos probado y asegurado:',
+      testedTitle: 'Probados y verificados',
+      moreTitle: 'Y todo el resto del catálogo',
+      moreNote:
+        'Cualquier proveedor nuevo del CLI aparece en «Más proveedores» y se puede añadir sin esperar a una actualización. Si falla algo, nos escribes y lo añadimos',
+    },
+    install: {
+      kicker: 'Instalación',
+      title: 'Descarga y a funcionar',
+      subtitle:
+        'La descarga recomendada está publicada en 3pp, el store de paquetes de Inled, y cada versión se compila y publica automáticamente desde GitHub Actions.',
+      steps: [
+        {
+          title: 'Descarga la extensión',
+          desc: 'Entra en la ficha de 3pp y descárgala. Cada paquete se verifica antes de publicarse y puedes ver su informe de seguridad en la propia página.',
+        },
+        {
+          title: 'Instala el CLI de CodexBar',
+          desc: 'La extensión es la interfaz; los datos los da el CLI oficial. Instálalo con Homebrew, que es la vía oficial:',
+        },
+        {
+          title: 'Activa tus proveedores',
+          desc: 'Abre los ajustes con el engranaje, pulsa «Detectar proveedores instalados» y elige cuáles quieres en el panel. Listo.',
+        },
+      ],
+      step2cmd: 'brew install steipete/tap/codexbar',
+      brewNote:
+        '¿No tienes Homebrew? También se instala en Linux con un solo comando desde brew.sh.',
+      downloadButton: 'Abrir la ficha en 3pp',
+    },
+    tools: {
+      kicker: 'Extras',
+      title: 'Dos helpers para dos proveedores concretos',
+      subtitle:
+        'Solo si usas Codex o Antigravity. Son scripts sin dependencias que la extensión llama cuando tú pulsas el botón.',
+      items: [
+        {
+          provider: 'Codex',
+          name: 'Importador de cookies de sesión',
+          cmd: 'mkdir -p ~/.local/bin && curl -fsSL https://raw.githubusercontent.com/InledGroup/codexbar-gnome/main/scripts/codexbar-cookie-importer -o ~/.local/bin/codexbar-cookie-importer && chmod +x ~/.local/bin/codexbar-cookie-importer',
+          desc: 'Extrae la cookie de autenticación y la guarda en el llavero. Luego basta con pulsar «Auto-Login desde el navegador».',
+        },
+        {
+          provider: 'Antigravity',
+          name: 'Certificado de confianza',
+          cmd: 'mkdir -p ~/.local/bin && curl -fsSL https://raw.githubusercontent.com/InledGroup/codexbar-gnome/main/scripts/codexbar-ssl-helper -o ~/.local/bin/codexbar-ssl-helper && chmod +x ~/.local/bin/codexbar-ssl-helper && codexbar-ssl-helper',
+          desc: 'Confía en el certificado autofirmado del language server de Antigravity. Pide permisos solo cuando tú lo ejecutas.',
+        },
+      ],
     },
     contribute: {
-      title: "Anímate a contribuir!",
-      desc: "Tenemos unos fantásticos contribuidores y las PR's e issues se revisan en menos de un día, ¡anímate! Da igual si usas IA o no, lee la guía de contribución y comienza!",
-      button: "Llévame al repo!"
+      kicker: 'Comunidad',
+      title: 'Hecha con la comunidad, para la comunidad',
+      subtitle:
+        'El proyecto tiene grandes contribuciones, aporta la tuya! Si tardo en revisarla, únete al Discord o Telegram y haz ping a @sudo ',
+      button: 'Ir al repositorio',
+      review:
+        'Revisada por JustPerfection en extensions.gnome.org, con el foco en calidad y compatibilidad con tu GNOME Shell.',
     },
-    reviewers: {
-      title: "Revisado por el fantástico JustPerfection en EGO, asegurando la máxima calidad y compatibilidad parta tu Gnome Shell."
-    }
+    cta: {
+      title: 'Tu consumo de IA, por fin a un clic',
+      download: 'Descargar CodexBar para GNOME',
+      github: 'Ver en GitHub',
+      points: ['Más de 35 proveedores', 'Todo en un panel', 'Abierto, reproducible e2e y gratis forever'],
+    },
   },
   en: {
     meta: {
-      title: "CodexBar for GNOME | AI Usage",
-      description: "GNOME Shell extension to monitor AI provider usage directly on your Gnome Shell."
+      title: 'CodexBar for GNOME | The visual panel for your AI usage',
+      description:
+        'The GNOME Shell extension for CodexBar: everything the official Codexbar CLI reports, on your desktop panel. Remaining usage, spend, resets, predictions and 35+ AI providers.',
     },
     hero: {
-      title: "CodexBar for GNOME",
-      description: "Visualize token consumption, remaining usage and economic cost of your AI providers. Featured in the official Codexbar repo.",
-      cta: "Install Extension",
-      secondaryCta: "View on GitHub"
+      kicker: 'Featured on Official Codexbar Repo',
+      title: 'CodexBar for GNOME',
+      subtitle:
+        'What they have on macOS, you have on GNOME in 3 clicks. Comfortable, easy and packed with features',
+      download: 'Download from 3pp',
+      github: 'Code on GitHub',
+      meta: 'GNOME Shell 48, 49, 50 and 51 - Obsolete EGO version, updates slowly',
     },
+    copy: 'Copy command',
     features: {
-      title: "Features",
-      items: [
-        { title: "Multiple providers", desc: "Codexbar supports almost every provider that Codexbar CLI supports. You can have multiple providers and switch between them comfortably." },
-        { title: "All usage windows", desc: "Each AI provider has its own billing model and Codexbar handles them perfectly." },
-        { title: "When it resets", desc: "See how long until your usage counter resets." },
-        { title: "Used / remaining", desc: "Progress bar showing what's been spent and what's left." },
-        { title: "Usage prediction", desc: "Analyzes your usage pattern and predicts whether your tokens will last or run out." },
-        { title: "For your wallet", desc: "See how much fortune you're leaving in tokens ;)" }
-      ]
-    },
-    providers: {
-      title: "Providers",
-      subtitle: "Supports all providers supported by codexbar-cli.",
-      featured: "The following providers have been tested and their compatibility guaranteed."
-    },
-    setup: {
-      title: "Recommended tools",
+      kicker: 'Features',
+      title: 'The whole CLI, now on your panel',
+      subtitle:
+        'An interface for the official codexbar-cli, made with a lot of work and used daily by thousands of users',
       items: [
         {
-          name: "Codex authentication cookie importer",
-          provider: "Codex",
-          cmd: "pip install codexbar-cookie-importer",
-          desc: "To easily extract the Codex authentication cookie."
+          title: 'Your favorite providers',
+          desc: 'Use the CodexBar catalog and access your provider data whether via API, automatic, web panel, cli... If a provider fails, write to us and we will implement it',
         },
         {
-          name: "Tool to set AGY's self-signed certificate as trusted",
-          provider: "Antigravity",
-          cmd: "pip install codexbar-ssl-helper",
-          desc: "So codexbar cli trusts the self-signed certificate of the language server."
-        }
-      ]
+          title: 'Detects your installed CLIs',
+          desc: 'Hit “Detect installed providers” and the extension finds your CLIs (Codex, Claude, Gemini, OpenCode, Kiro, Kilo, Cline, Ollama, Antigravity…) and sets them up.',
+        },
+        {
+          title: 'Add your own providers',
+          desc: 'Using something that is not on the list? Add your own provider with its command and the extension parses the CodexBar JSON. If you use this method, we recommend you write to us and we will add it',
+        },
+        {
+          title: '5-hour, weekly and monthly windows',
+          desc: 'Each provider bills its own way: 5-hour, weekly, monthly. The extension shows every window exactly as the CLI reports it, with no made-up percentages.',
+        },
+        {
+          title: 'Exact time of the next reset',
+          desc: 'Always know when the counter resets, so you do not run dry halfway through the day.',
+        },
+        {
+          title: 'Show used or remaining',
+          desc: 'Pick the display mode you prefer: percentage spent or percentage left. It applies to the whole panel.',
+        },
+        {
+          title: 'Warns if you will run out of quota',
+          desc: 'It reads your pattern and tells you whether you are ahead or will fall short before the reset, with weekly reserve or over-pace estimates.',
+        },
+        {
+          title: 'Pick the provider for the panel',
+          desc: 'Show the overall summary or pin the provider you care about on the panel icon. You decide what you see at a glance.',
+        },
+        {
+          title: 'Credits, spend and rate limits',
+          desc: 'When the CLI reports them, the extension shows credits, spend history and rate limits. No browser needed.',
+        },
+        {
+          title: 'Real cost in euros or dollars',
+          desc: 'How much you have spent and how much is left, in euros or dollars, based on what each provider bills.',
+        },
+        {
+          title: 'Credentials in the system keyring',
+          desc: 'Credentials live in the system keyring — never in the extension settings and never in a plain text file.',
+        },
+        {
+          title: 'Refresh from 1 minute to 1 day, in 3 languages',
+          desc: 'Refresh interval from 1 minute to 1 day, optional provider logos in the tabs and translations to Spanish, English and Brazilian Portuguese.',
+        },
+      ],
+    },
+    providers: {
+      kicker: 'Compatibility',
+      title: 'The ones you use, and the ones to come',
+      subtitle:
+        'The extension supports everything the official CLI supports. These are the ones we have tested and guaranteed:',
+      testedTitle: 'Tested and verified',
+      moreTitle: 'And the rest of the catalog',
+      moreNote:
+        'Any new provider in the CLI shows up under “More providers” and can be added without waiting for an update. If something fails, write to us and we will add it',
+    },
+    install: {
+      kicker: 'Install',
+      title: 'Download and up and running',
+      subtitle:
+        'The recommended download is published on 3pp, the Inled package store, and every version is built and published automatically from GitHub Actions.',
+      steps: [
+        {
+          title: 'Download the extension',
+          desc: 'Open the 3pp page and grab it. Every package is checked before publishing and you can read its security report right there.',
+        },
+        {
+          title: 'Install the CodexBar CLI',
+          desc: 'The extension is the interface; the official CLI provides the data. Install it with Homebrew, the official route:',
+        },
+        {
+          title: 'Enable your providers',
+          desc: 'Open the settings with the gear icon, hit “Detect installed providers” and choose what shows on the panel. Done.',
+        },
+      ],
+      step2cmd: 'brew install steipete/tap/codexbar',
+      brewNote: 'No Homebrew? It installs on Linux with a single command from brew.sh.',
+      downloadButton: 'Open the 3pp page',
+    },
+    tools: {
+      kicker: 'Extras',
+      title: 'Two helpers for two specific providers',
+      subtitle:
+        'Only if you use Codex or Antigravity. They are dependency-free scripts the extension runs when you press the button.',
+      items: [
+        {
+          provider: 'Codex',
+          name: 'Session cookie importer',
+          cmd: 'mkdir -p ~/.local/bin && curl -fsSL https://raw.githubusercontent.com/InledGroup/codexbar-gnome/main/scripts/codexbar-cookie-importer -o ~/.local/bin/codexbar-cookie-importer && chmod +x ~/.local/bin/codexbar-cookie-importer',
+          desc: 'Extracts the authentication cookie and stores it in the keyring. Then just press “Auto-Login from browser”.',
+        },
+        {
+          provider: 'Antigravity',
+          name: 'Trusted certificate helper',
+          cmd: 'mkdir -p ~/.local/bin && curl -fsSL https://raw.githubusercontent.com/InledGroup/codexbar-gnome/main/scripts/codexbar-ssl-helper -o ~/.local/bin/codexbar-ssl-helper && chmod +x ~/.local/bin/codexbar-ssl-helper && codexbar-ssl-helper',
+          desc: 'Trusts the self-signed certificate of the Antigravity language server. It only asks for privileges when you run it.',
+        },
+      ],
     },
     contribute: {
-      title: "Get involved!",
-      desc: "We have some fantastic contributors and PRs and issues are reviewed in less than a day, get involved! Whether you use AI or not, read the contribution guide and get started!",
-      button: "Take me to the repo!"
+      kicker: 'Community',
+      title: 'Built with the community, for the community',
+      subtitle:
+        'The project has great contributions, contribute yours! If I take long to review it, join Discord or Telegram and ping @sudo ',
+      button: 'Go to the repository',
+      review:
+        'Reviewed by JustPerfection on extensions.gnome.org, focused on quality and compatibility with your GNOME Shell.',
     },
-    reviewers: {
-      title: "Reviewed by the fantastic JustPerfection on EGO, ensuring maximum quality and compatibility for your Gnome Shell."
-    }
-  }
+    cta: {
+      title: 'Your AI usage, finally one click away',
+      download: 'Download CodexBar for GNOME',
+      github: 'View on GitHub',
+      points: ['More than 35 providers', 'Everything in one panel', 'Open, reproducible e2e and free forever'],
+    },
+  },
 };
 
 const t = translations[lang] || translations.es;
+
+const downloadIcon =
+  '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>';
+const checkIcon = '<path d="m5 12 4 4 10-10"/>';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'CodexBar for GNOME',
+  operatingSystem: 'Linux',
+  applicationCategory: 'DesktopEnhancement',
+  downloadUrl: app.downloadUrl,
+  softwareVersion: 'latest',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  description: t.meta.description,
+  publisher: { '@type': 'Organization', name: 'Inled Group', url: 'https://inled.es' },
+};
 ---
 
 <Layout title={t.meta.title} description={t.meta.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Header />
 
-  <div class="page">
-    <main>
+  <main>
+    <section class="app-hero">
+      <div class="hero-container">
+        <img src={app.logo} alt="CodexBar" class="app-logo" width="120" height="120" loading="eager" />
+        <p class="hero-kicker">{t.hero.kicker}</p>
+        <h1 class="title">{t.hero.title}</h1>
+        <p class="subtitle">{t.hero.subtitle}</p>
 
-      <!-- Hero -->
-      <section class="hero">
-        <div class="hero-content">
-          <img src="https://hosted.inled.es/codexbar-logo.png" alt="CodexBar" class="hero-logo" />
-          <h1 class="hero-title">{t.hero.title}</h1>
-          <p class="hero-desc">{t.hero.description}</p>
-          <div class="hero-btns">
-            <a href="https://extensions.gnome.org/extension/9841/codexbar/" class="pill pill-accent">
-              <span class="pill-inner">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18"><path d="M19.703 0c-4.99 0-5.927 7.111-3.12 7.111 2.81 0 8.113-7.111 3.12-7.111M11.99.872q-.119-.001-.25.016c-2.811.364-1.82 5.25-.324 5.34 1.449.09 3.032-5.347.574-5.356M7.123 2.803a1.4 1.4 0 0 0-.488.114c-2.259.933-.344 4.776.921 4.519 1.168-.24 1.319-4.671-.433-4.632Zm-3.6 3.016a1.05 1.05 0 0 0-.634.215c-1.807 1.248.607 4.269 1.671 3.799.93-.41.338-3.967-1.037-4.014m10.032 2.309c-3.835.033-8.716 1.978-9.567 5.784C3.044 18.14 7.875 24 12.915 24c2.48 0 5.34-2.24 5.875-5.077.409-2.163-4.81-1.295-4.623.137.225 1.715-1.258 2.561-2.711 1.454-4.623-3.52 7.658-5.276 6.847-10.086-.263-1.56-2.29-2.322-4.748-2.301Z"/></svg>
-                {t.hero.cta}
+        <div class="hero-actions">
+          <a
+            href={app.downloadUrl}
+            class="btn3d btn3d--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ev="app_download"
+            data-ev-m="CodexBar GNOME 3pp"
+          >
+            <svg viewBox="0 0 24 24" set:html={downloadIcon} aria-hidden="true"></svg>
+            {t.hero.download}
+          </a>
+          <a
+            href={app.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn3d"
+            data-ev="app_github"
+            data-ev-m="CodexBar GNOME GitHub"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            {t.hero.github}
+          </a>
+        </div>
+
+        <p class="hero-meta">{t.hero.meta}</p>
+      </div>
+
+      <div class="marquee" aria-label={lang === 'es' ? 'Proveedores compatibles' : 'Supported providers'}>
+        <div class="marquee-track">
+          <div class="marquee-group">
+            {marqueeProviders.map((provider) => (
+              <span class="marquee-chip">
+                <img src={provider.logo} alt="" width="18" height="18" loading="lazy" />
+                {provider.name}
               </span>
-            </a>
-            <a href="https://github.com/InledGroup/codexbar-gnome" class="pill pill-dark">
-              <span class="pill-inner">
-                <i class="fa-brands fa-github"></i>
-                {t.hero.secondaryCta}
+            ))}
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            {marqueeProviders.map((provider) => (
+              <span class="marquee-chip">
+                <img src={provider.logo} alt="" width="18" height="18" loading="lazy" />
+                {provider.name}
               </span>
-            </a>
+            ))}
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Features -->
-      <section class="features" id="features">
-        <h2 class="section-title">{t.features.title}</h2>
-        <div class="features-grid">
-          {t.features.items.map((f) => (
-            <div class="feature-card">
-              <h3>{f.title}</h3>
-              <p>{f.desc}</p>
-            </div>
+    <section class="features">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">{t.features.kicker}</p>
+          <h2 class="section-title">{t.features.title}</h2>
+          <p class="section-description">{t.features.subtitle}</p>
+        </header>
+
+        <ul class="feature-grid">
+          {t.features.items.map((feature) => (
+            <li class="feature-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={checkIcon}></svg>
+              <h3>{feature.title}</h3>
+              <p>{feature.desc}</p>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </div>
+    </section>
 
-      <!-- Providers -->
-      <section class="providers">
-        <h2 class="section-title">{t.providers.title}</h2>
-        <p class="section-subtitle">{t.providers.subtitle}</p>
-        <p class="providers-label">{t.providers.featured}</p>
-        <div class="provider-logos">
-          <div class="provider-slot" title="Antigravity">
-           <svg  viewBox="0 0 16 15" fill="none" {...Astro.props}><mask id="antigravity__mask0_111_52" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0"><path d="M14.0777 13.984C14.945 14.6345 16.2458 14.2008 15.0533 13.0084C11.476 9.53949 12.2349 0 7.79033 0C3.34579 0 4.10461 9.53949 0.527295 13.0084C-0.773543 14.3092 0.635692 14.6345 1.50293 13.984C4.86344 11.7076 4.64663 7.69664 7.79033 7.69664C10.934 7.69664 10.7172 11.7076 14.0777 13.984Z" fill="black"/></mask><g mask="url(#antigravity__mask0_111_52)"><g filter="url(#antigravity__filter0_f_111_52)"><path d="M-0.658907 -3.2306C-0.922679 -0.906781 1.07986 1.22861 3.81388 1.53894C6.54791 1.84927 8.97811 0.217009 9.24188 -2.10681C9.50565 -4.43063 7.50312 -6.56602 4.76909 -6.87635C2.03506 -7.18667 -0.395135 -5.55442 -0.658907 -3.2306Z" fill="#FFE432"/></g><g filter="url(#antigravity__filter1_f_111_52)"><path d="M9.88233 4.36642C10.5673 7.31568 13.566 9.13902 16.5801 8.43896C19.5942 7.73891 21.4823 4.78056 20.7973 1.83131C20.1123 -1.11795 17.1136 -2.94128 14.0995 -2.24123C11.0854 -1.54118 9.19733 1.41717 9.88233 4.36642Z" fill="#FC413D"/></g><g filter="url(#antigravity__filter2_f_111_52)"><path d="M-8.05291 6.34512C-7.18736 9.38883 -3.28925 10.9473 0.653774 9.82598C4.5968 8.7047 7.09158 5.32829 6.22603 2.28458C5.36048 -0.759142 1.46236 -2.31758 -2.48066 -1.19629C-6.42368 -0.0750048 -8.91846 3.3014 -8.05291 6.34512Z" fill="#00B95C"/></g><g filter="url(#antigravity__filter3_f_111_52)"><path d="M-8.05291 6.34512C-7.18736 9.38883 -3.28925 10.9473 0.653774 9.82598C4.5968 8.7047 7.09158 5.32829 6.22603 2.28458C5.36048 -0.759142 1.46236 -2.31758 -2.48066 -1.19629C-6.42368 -0.0750048 -8.91846 3.3014 -8.05291 6.34512Z" fill="#00B95C"/></g><g filter="url(#antigravity__filter4_f_111_52)"><path d="M-4.92402 8.86746C-2.75421 11.0837 0.982691 10.9438 3.42257 8.55507C5.86246 6.1663 6.08139 2.43321 3.91158 0.216963C1.74177 -1.99928 -1.99513 -1.85942 -4.43501 0.529349C-6.87489 2.91812 -7.09383 6.65122 -4.92402 8.86746Z" fill="#00B95C"/></g><g filter="url(#antigravity__filter5_f_111_52)"><path d="M6.42819 17.2263C7.10197 20.1273 9.91278 21.953 12.7063 21.3042C15.4998 20.6553 17.2182 17.7777 16.5444 14.8767C15.8707 11.9757 13.0599 10.15 10.2663 10.7988C7.47281 11.4477 5.75441 14.3253 6.42819 17.2263Z" fill="#3186FF"/></g><g filter="url(#antigravity__filter6_f_111_52)"><path d="M1.66508 -5.94539C0.254213 -2.80254 1.7978 0.951609 5.11277 2.43973C8.42774 3.92785 12.2588 2.58642 13.6696 -0.556431C15.0805 -3.69928 13.5369 -7.45343 10.222 -8.94155C6.90699 -10.4297 3.07594 -9.08824 1.66508 -5.94539Z" fill="#FBBC04"/></g><g filter="url(#antigravity__filter7_f_111_52)"><path d="M-2.11428 24.3903C-5.52984 23.0496 0.307266 12.0177 1.75874 8.32038C3.21024 4.62304 7.15576 2.71272 10.5713 4.05357C13.9869 5.39442 18.0354 12.7796 16.5838 16.477C15.1323 20.1743 1.30129 25.7311 -2.11428 24.3903Z" fill="#3186FF"/></g><g filter="url(#antigravity__filter8_f_111_52)"><path d="M18.5814 10.6598C17.6669 11.727 15.2806 11.1828 13.2514 9.44417C11.2222 7.70556 10.3185 5.43097 11.2329 4.3637C12.1473 3.29646 14.5336 3.84069 16.5628 5.57928C18.592 7.31789 19.4958 9.59249 18.5814 10.6598Z" fill="#749BFF"/></g><g filter="url(#antigravity__filter9_f_111_52)"><path d="M11.7552 5.22715C15.5162 7.77124 19.8471 7.93838 21.4286 5.60045C23.0101 3.26253 21.2433 -0.695128 17.4823 -3.23922C13.7213 -5.78331 9.39044 -5.95044 7.80896 -3.61252C6.22747 -1.27459 7.99428 2.68306 11.7552 5.22715Z" fill="#FC413D"/></g><g filter="url(#antigravity__filter10_f_111_52)"><path d="M-0.592149 1.08896C-1.5239 3.33663 -1.21959 5.59799 0.0875457 6.13985C1.39468 6.68171 3.20966 5.29888 4.14141 3.05121C5.07316 0.803541 4.76885 -1.45782 3.46171 -1.99968C2.15458 -2.54154 0.339602 -1.15871 -0.592149 1.08896Z" fill="#FFEE48"/></g></g><defs><filter id="antigravity__filter0_f_111_52" x="-2.12817" y="-8.35998" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="0.722959" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter1_f_111_52" x="2.75168" y="-9.38089" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="3.49513" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter2_f_111_52" x="-14.1669" y="-7.50196" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.97119" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter3_f_111_52" x="-14.1669" y="-7.50196" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.97119" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter4_f_111_52" x="-12.3607" y="-7.29981" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.97119" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter5_f_111_52" x="0.634962" y="5.02095" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.82351" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter6_f_111_52" x="-3.97547" y="-14.6666" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.5589" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter7_f_111_52" x="-7.7407" y="-0.945408" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.2852" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter8_f_111_52" x="6.78641" y="-0.27231" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.04485" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter9_f_111_52" x="3.77526" y="-8.71693" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="1.72712" result="effect1_foregroundBlur_111_52"/></filter><filter id="antigravity__filter10_f_111_52" x="-5.40727" y="-6.39238" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="2.1376" result="effect1_foregroundBlur_111_52"/></filter></defs></svg>
-          </div>
-          <div class="provider-slot" title="Gemini CLI">
-            <svg viewBox="0 0 296 298" fill="none"><mask id="g" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#3186FF" d="M141.201 4.886c2.282-6.17 11.042-6.071 13.184.148l5.985 17.37a184.004 184.004 0 0 0 111.257 113.049l19.304 6.997c6.143 2.227 6.156 10.91.02 13.155l-19.35 7.082a184.001 184.001 0 0 0-109.495 109.385l-7.573 20.629c-2.241 6.105-10.869 6.121-13.133.025l-7.908-21.296a184 184 0 0 0-109.02-108.658l-19.698-7.239c-6.102-2.243-6.118-10.867-.025-13.132l20.083-7.467A183.998 183.998 0 0 0 133.291 26.28l7.91-21.394Z"/></mask><g mask="url(#g)"><ellipse cx="163" cy="149" fill="#3689FF" rx="196" ry="159"/><ellipse cx="33.5" cy="142.5" fill="#F6C013" rx="68.5" ry="72.5"/><ellipse cx="19.5" cy="148.5" fill="#F6C013" rx="68.5" ry="72.5"/><path fill="#FA4340" d="M194 10.5C172 82.5 65.5 134.333 22.5 135L144-66l50 76.5Z"/><path fill="#FA4340" d="M190.5-12.5C168.5 59.5 62 111.333 19 112L140.5-89l50 76.5Z"/><path fill="#14BB69" d="M194.5 279.5C172.5 207.5 66 155.667 23 155l121.5 201 50-76.5Z"/><path fill="#14BB69" d="M196.5 320.5C174.5 248.5 68 196.667 25 196l121.5 201 50-76.5Z"/></g></svg>
-          </div>
-          <div class="provider-slot" title="Codex">
-            <svg fill="#fff" fill-rule="evenodd" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"/></svg>
-          </div>
-          <div class="provider-slot" title="Claude">
-            <svg viewBox="0 0 256 257"><path fill="#D97757" d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.297-6.092-1.296L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0 82.05 1.426l4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.992z"/></svg>
-          </div>
-          <div class="provider-slot" title="OpenRouter">
-            <svg viewBox="0 0 512 512" fill="#fff" stroke="#fff"><g clip-path="url(#or)"><path d="M3 248.945C18 248.945 76 236 106 219C136 202 136 202 198 158C276.497 102.293 332 120.945 423 120.945" stroke-width="20"/><path d="M511 121.5L357.25 210.268L357.25 32.7324L511 121.5Z"/><path d="M0 249C15 249 73 261.945 103 278.945C133 295.945 133 295.945 195 339.945C273.497 395.652 329 377 420 377" stroke-width="20"/><path d="M508 376.445L354.25 287.678L354.25 465.213L508 376.445Z"/></g></svg>
-          </div>
-          <div class="provider-slot" title="OpenCode">
-            <svg  xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" {...Astro.props}><svg viewBox="0 0 512 512" fill="none"><rect fill="#131010"/><path d="M320 224V352H192V224H320Z" fill="#5A5858"/><path fill-rule="evenodd" clip-rule="evenodd" d="M384 416H128V96H384V416ZM320 160H192V352H320V160Z" fill="white"/></svg></svg>
-          </div>
-        </div>
-      </section>
+    <section class="providers">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">{t.providers.kicker}</p>
+          <h2 class="section-title">{t.providers.title}</h2>
+          <p class="section-description">{t.providers.subtitle}</p>
+        </header>
 
-      <!-- Setup -->
-      <section class="setup">
-        <h2 class="section-title">{t.setup.title}</h2>
-        <div class="setup-grid">
-          {t.setup.items.map((s) => (
-            <div class="setup-card">
-              <div class="setup-head">
-                <span class="setup-provider">{s.provider}</span>
-                <span class="setup-name">{s.name}</span>
+        <ul class="provider-grid">
+          {testedProviders.map((name) => (
+            <li class="provider provider--tested">{name}</li>
+          ))}
+        </ul>
+
+        <h3 class="more-title">{t.providers.moreTitle}</h3>
+        <ul class="provider-grid provider-grid--soft">
+          {moreProviders.map((name) => (
+            <li class="provider">{name}</li>
+          ))}
+        </ul>
+
+        <p class="more-note">{t.providers.moreNote}</p>
+      </div>
+    </section>
+
+    <section class="install" id="instalacion">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">{t.install.kicker}</p>
+          <h2 class="section-title">{t.install.title}</h2>
+          <p class="section-description">{t.install.subtitle}</p>
+        </header>
+
+        <ol class="steps">
+          {t.install.steps.map((step, index) => (
+            <li>
+              <span class="step-number" aria-hidden="true">{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+              {index === 1 && (
+                <div class="code-block">
+                  <pre class="code"><code>{t.install.step2cmd}</code></pre>
+                  <button type="button" class="copy-btn" aria-label={t.copy}>
+                    <i class="fa-solid fa-copy" aria-hidden="true"></i>
+                  </button>
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+
+        <p class="install-note">{t.install.brewNote}</p>
+
+        <div class="install-actions">
+          <a
+            href={app.downloadUrl}
+            class="btn3d btn3d--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ev="app_download"
+            data-ev-m="CodexBar GNOME 3pp install"
+          >
+            <svg viewBox="0 0 24 24" set:html={downloadIcon} aria-hidden="true"></svg>
+            {t.install.downloadButton}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">{t.tools.kicker}</p>
+          <h2 class="section-title">{t.tools.title}</h2>
+          <p class="section-description">{t.tools.subtitle}</p>
+        </header>
+
+        <ul class="tools-grid">
+          {t.tools.items.map((tool) => (
+            <li class="tool-card">
+              <div class="tool-head">
+                <span class="tool-provider">{tool.provider}</span>
+                <h3>{tool.name}</h3>
               </div>
-              <code class="setup-cmd">{s.cmd}</code>
-              <p class="setup-desc">{s.desc}</p>
-            </div>
+              <div class="code-block">
+                <pre class="code"><code>{tool.cmd}</code></pre>
+                <button type="button" class="copy-btn" aria-label={t.copy}>
+                  <i class="fa-solid fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p>{tool.desc}</p>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </div>
+    </section>
 
-      <!-- Contribute -->
-      <section class="contribute">
-        <h2 class="section-title">{t.contribute.title}</h2>
-        <p class="contribute-desc">{t.contribute.desc}</p>
-        <div class="contributors">
-          <img src="https://avatars.githubusercontent.com/u/3518684?s=64&v=4" alt="Contributor" class="avatar" />
-          <img src="https://avatars.githubusercontent.com/u/802826?s=64&v=4" alt="Contributor" class="avatar" />
-          <img src="https://avatars.githubusercontent.com/u/4976355?s=64&v=4" alt="Contributor" class="avatar" />
-          <img src="https://avatars.githubusercontent.com/u/265568982?s=64&v=4" alt="Contributor" class="avatar" />
-        </div>
-        <a href="https://github.com/InledGroup/codexbar-gnome" class="pill pill-dark" style="margin-top: 24px;">
-          <span class="pill-inner">
-            <i class="fa-brands fa-github"></i>
+    <section class="contribute">
+      <div class="container">
+        <div class="contribute-card">
+          <p class="kicker">{t.contribute.kicker}</p>
+          <h2>{t.contribute.title}</h2>
+          <p class="contribute-desc">{t.contribute.subtitle}</p>
+
+          <div class="contributors">
+            <img src="https://avatars.githubusercontent.com/u/3518684?s=64&v=4" alt="Contributor" class="avatar" width="48" height="48" loading="lazy" />
+            <img src="https://avatars.githubusercontent.com/u/802826?s=64&v=4" alt="Contributor" class="avatar" width="48" height="48" loading="lazy" />
+            <img src="https://avatars.githubusercontent.com/u/4976355?s=64&v=4" alt="Contributor" class="avatar" width="48" height="48" loading="lazy" />
+            <img src="https://avatars.githubusercontent.com/u/265568982?s=64&v=4" alt="Contributor" class="avatar" width="48" height="48" loading="lazy" />
+          </div>
+
+          <a
+            href={app.githubUrl}
+            class="btn3d"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ev="app_github"
+            data-ev-m="CodexBar GNOME contribute"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
             {t.contribute.button}
-          </span>
-        </a>
-      </section>
+          </a>
+        </div>
+      </div>
+    </section>
 
-      <!-- Review -->
-      <section class="review">
-        <p>{t.reviewers.title}</p>
-      </section>
+    <section class="cta">
+      <div class="container">
+        <div class="cta-card">
+          <h2>{t.cta.title}</h2>
+          <div class="cta-actions">
+            <a
+              href={app.downloadUrl}
+              class="btn3d btn3d--primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ev="app_download"
+              data-ev-m="CodexBar GNOME 3pp CTA"
+            >
+              <svg viewBox="0 0 24 24" set:html={downloadIcon} aria-hidden="true"></svg>
+              {t.cta.download}
+            </a>
+            <a
+              href={app.githubUrl}
+              class="btn3d"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              {t.cta.github}
+            </a>
+          </div>
+          <ul class="cta-points">
+            {t.cta.points.map((point) => (
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={checkIcon}></svg>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    </main>
-  </div>
+  <CopyCodeScript />
 </Layout>
 
-<style is:global>
-  body { background: #0a0a0a !important; }
-</style>
-
 <style>
-  :root {
-    --fg: #ffffff;
-    --fg-dim: rgba(255, 255, 255, 0.45);
-    --fg-mid: rgba(255, 255, 255, 0.6);
-    --bg: #0a0a0a;
-    --surface: rgba(255, 255, 255, 0.04);
-    --border: rgba(255, 255, 255, 0.08);
-    --accent: #3584e4;
-    --depth-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 4px 12px rgba(0, 0, 0, 0.3);
-    --depth-border: 1px solid rgba(255, 255, 255, 0.06);
-    --radius: 10px;
-    --radius-pill: 9999px;
-  }
-
-  .page {
-    min-height: 100vh;
+  main {
     background: var(--bg);
-    padding-top: 72px;
-    padding-bottom: 60px;
+    color: var(--text);
   }
 
-  .section-title {
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
-    font-weight: 700;
-    color: var(--fg);
+  .app-hero {
+    padding: 132px 1.5rem 2.5rem;
     text-align: center;
-    margin-bottom: 8px;
-    letter-spacing: -0.01em;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(53, 132, 228, 0.12) 0%, transparent 55%),
+      radial-gradient(circle at 85% 20%, rgba(53, 132, 228, 0.07) 0%, transparent 40%);
   }
 
-  .section-subtitle {
-    text-align: center;
-    color: var(--fg-dim);
-    font-size: 0.9rem;
-    margin-bottom: 32px;
-  }
-
-  /* ============================
-     PILLS
-     ============================ */
-  .pill {
-    display: inline-flex;
-    border-radius: var(--radius-pill);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.3s ease;
-  }
-
-  .pill:hover { transform: translateY(-2px); }
-
-  .pill-inner {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 32px;
-    position: relative;
-    z-index: 2;
-    border-radius: var(--radius-pill);
-  }
-
-  .pill-accent {
-    background: var(--accent);
-    color: #fff;
-    box-shadow: 0 2px 20px rgba(53, 132, 228, 0.2);
-  }
-
-  .pill-accent:hover {
-    box-shadow: 0 4px 30px rgba(53, 132, 228, 0.3);
-  }
-
-  .pill-accent .pill-inner { color: #fff; }
-
-  .pill-dark {
-    background: #111;
-    color: var(--fg);
-    box-shadow: var(--depth-shadow);
-    border: var(--depth-border);
-  }
-
-  .pill-dark:hover {
-    box-shadow: var(--depth-shadow), 0 0 20px rgba(255, 255, 255, 0.04);
-  }
-
-  .pill-dark .pill-inner { color: var(--fg); }
-
-  /* ============================
-     HERO
-     ============================ */
-  .hero {
-    padding: 48px 32px 56px;
-    max-width: 700px;
+  .hero-container {
+    max-width: 820px;
     margin: 0 auto;
-    text-align: center;
-  }
-
-  .hero-content {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .hero-logo {
-    width: 72px;
-    height: 72px;
-    margin-bottom: 20px;
-    filter: drop-shadow(0 4px 20px rgba(53, 132, 228, 0.3));
+  .app-logo {
+    width: 112px;
+    height: 112px;
+    display: block;
+    margin-bottom: 1.4rem;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.12));
   }
 
-  .hero-title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    color: var(--fg);
-    margin-bottom: 12px;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+  .hero-kicker {
+    font-size: 0.76rem;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.9rem;
   }
 
-  .hero-desc {
-    font-size: 0.95rem;
-    color: var(--fg-mid);
-    line-height: 1.6;
-    max-width: 520px;
-    margin-bottom: 28px;
+  .title {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.03;
+    margin: 0 0 1.1rem;
+    color: var(--text);
+    text-wrap: balance;
   }
 
-  .hero-btns {
+  .subtitle {
+    font-size: clamp(1.08rem, 1.8vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--text-dim);
+    max-width: 650px;
+    margin: 0 0 2.4rem;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
     display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    margin-bottom: 1.6rem;
   }
 
-  /* ============================
-     FEATURES
-     ============================ */
-  .features {
-    padding: 64px 32px;
-    max-width: 1000px;
+  /* Semi-3D buttons (shared visual language with AI Exporter / Discord Translate) */
+  .btn3d {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 650;
+    text-decoration: none;
+    border: 1px solid rgba(60, 60, 67, 0.16);
+    background: linear-gradient(180deg, #ffffff 0%, #f0f0f4 52%, #e6e6eb 100%);
+    color: var(--text);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.07),
+      0 8px 18px rgba(0, 0, 0, 0.1),
+      0 2px 0 rgba(0, 0, 0, 0.04);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+  }
+
+  .btn3d::before {
+    content: "";
+    position: absolute;
+    inset: 1px 1px auto;
+    height: 46%;
+    border-radius: 12px 12px 4px 4px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), transparent);
+    pointer-events: none;
+  }
+
+  .btn3d i,
+  .btn3d svg {
+    position: relative;
+  }
+
+  .btn3d i {
+    font-size: 1.15rem;
+  }
+
+  .btn3d svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .btn3d:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.04);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.07),
+      0 12px 24px rgba(0, 0, 0, 0.13),
+      0 3px 0 rgba(0, 0, 0, 0.04);
+  }
+
+  .btn3d:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.12),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+      0 3px 7px rgba(0, 0, 0, 0.08);
+  }
+
+  .btn3d--primary {
+    background: linear-gradient(180deg, #7ab6ff 0%, #3584e4 48%, #1c71d8 100%);
+    border-color: #1a64c4;
+    color: #fff;
+    text-shadow: 0 1px 0 rgba(10, 50, 110, 0.3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -3px 0 rgba(10, 50, 110, 0.26),
+      0 10px 22px rgba(53, 132, 228, 0.3),
+      0 3px 0 rgba(20, 80, 170, 0.4);
+  }
+
+  .btn3d--primary::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), transparent);
+  }
+
+  .btn3d--primary:active {
+    box-shadow:
+      inset 0 2px 5px rgba(8, 40, 90, 0.3),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+      0 3px 8px rgba(20, 80, 170, 0.2);
+  }
+
+  .hero-meta {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .container {
+    max-width: 1040px;
     margin: 0 auto;
   }
 
-  .features .section-title { margin-bottom: 32px; }
+  .marquee {
+    margin-top: 2.2rem;
+    padding: 0 0 3.5rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
 
-  .features-grid {
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-slide 38s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-group {
+    display: flex;
+    flex: 0 0 auto;
+  }
+
+  .marquee-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 0.6rem;
+    min-height: 40px;
+    padding: 0 0.95rem;
+    border-radius: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .marquee-chip img {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  @keyframes marquee-slide {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+
+  .features,
+  .install,
+  .tools {
+    padding: 4.5rem 1.5rem;
+  }
+
+  .features,
+  .tools {
+    background: var(--surface-grouped);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .providers,
+  .contribute {
+    padding: 4.5rem 1.5rem;
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 2.6rem;
+  }
+
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    margin: 0 0 0.9rem;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  .section-description {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .feature-grid {
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    padding: 0;
+    margin: 0;
   }
 
   .feature-card {
-    padding: 24px;
+    padding: 1.35rem 1.3rem;
+    border-radius: 16px;
     background: var(--surface);
-    border: var(--depth-border);
-    box-shadow: var(--depth-shadow);
-    border-radius: var(--radius);
-    transition: border-color 0.3s ease;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .feature-card:hover {
-    border-color: rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+  }
+
+  .feature-card svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 0.7rem;
   }
 
   .feature-card h3 {
     font-size: 1rem;
-    font-weight: 600;
-    color: var(--fg);
-    margin-bottom: 6px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.35rem;
+    color: var(--text);
   }
 
   .feature-card p {
     font-size: 0.85rem;
-    color: var(--fg-mid);
+    line-height: 1.5;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .provider-grid {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .provider {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 0.95rem;
+    border-radius: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.86rem;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+  }
+
+  .provider--tested {
+    color: var(--text);
+    border-color: rgba(53, 132, 228, 0.28);
+    background: rgba(53, 132, 228, 0.06);
+  }
+
+  .more-title {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 2.4rem 0 1rem;
+  }
+
+  .provider-grid--soft .provider {
+    background: transparent;
+    font-size: 0.83rem;
+  }
+
+  .more-note {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 1.4rem auto 0;
+    max-width: 560px;
     line-height: 1.5;
   }
 
-  /* ============================
-     PROVIDERS
-     ============================ */
-  .providers {
-    padding: 56px 32px;
-    text-align: center;
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    padding: 0;
+    margin: 0 0 2rem;
   }
 
-  .providers-label {
-    font-size: 0.8rem;
-    color: var(--fg-dim);
-    margin-bottom: 16px;
-  }
-
-  .provider-logos {
-    display: flex;
-    gap: 24px;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .provider-slot {
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .steps li {
+    position: relative;
+    padding: 1.5rem 1.35rem;
+    border-radius: 18px;
     background: var(--surface);
-    border: var(--depth-border);
-    box-shadow: var(--depth-shadow);
-    border-radius: var(--radius);
-    transition: border-color 0.3s ease, transform 0.2s ease;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
   }
 
-  .provider-slot:hover {
-    border-color: rgba(255, 255, 255, 0.14);
-    transform: translateY(-2px);
-  }
-
-  .provider-slot svg {
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 28px;
     height: 28px;
-  }
-
-  .provider-initial {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--fg-dim);
-  }
-
-  /* ============================
-     SETUP
-     ============================ */
-  .setup {
-    padding: 56px 32px;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .setup .section-title { margin-bottom: 32px; }
-
-  .setup-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .setup-card {
-    background: var(--surface);
-    border: var(--depth-border);
-    box-shadow: var(--depth-shadow);
-    border-radius: var(--radius);
-    padding: 20px 24px;
-    transition: border-color 0.3s ease;
-  }
-
-  .setup-card:hover {
-    border-color: rgba(255, 255, 255, 0.14);
-  }
-
-  .setup-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-
-  .setup-provider {
-    font-size: 0.7rem;
-    font-weight: 600;
+    margin-bottom: 0.8rem;
+    border-radius: 50%;
+    background: rgba(53, 132, 228, 0.12);
     color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+    font-weight: 700;
   }
 
-  .setup-name {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--fg);
+  .steps h3 {
+    font-size: 1rem;
+    font-weight: 650;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
   }
 
-  .setup-cmd {
-    display: block;
-    font-family: 'Ubuntu Mono', 'Courier New', monospace;
-    font-size: 0.82rem;
-    color: var(--fg);
-    background: rgba(0, 0, 0, 0.3);
-    padding: 10px 14px;
-    border-radius: 6px;
-    margin-bottom: 10px;
+  .steps p {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .code-block {
+    position: relative;
+    margin: 0.85rem 0 0;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    color: #f5f5f7;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .copy-btn.is-copied {
+    border-color: rgba(126, 231, 135, 0.4);
+    background: rgba(126, 231, 135, 0.16);
+    color: #7ee787;
+  }
+
+  .code {
+    margin: 0;
+    padding: 0.75rem 2.6rem 0.75rem 0.9rem;
+    border-radius: 10px;
+    background: #1d1d1f;
+    color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    line-height: 1.45;
     overflow-x: auto;
-    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    white-space: pre-wrap;
+    word-break: break-all;
   }
 
-  .setup-desc {
-    font-size: 0.82rem;
-    color: var(--fg-mid);
+  .install-note {
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin: 0 auto;
+    max-width: 640px;
     line-height: 1.5;
   }
 
-  /* ============================
-     CONTRIBUTE
-     ============================ */
-  .contribute {
-    padding: 56px 32px;
+  .install-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    margin: 2rem 0 1.1rem;
+  }
+
+  .tools-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tool-card {
+    padding: 1.4rem;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+
+  .tool-head {
+    margin-bottom: 0.2rem;
+  }
+
+  .tool-provider {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .tool-head h3 {
+    font-size: 1rem;
+    font-weight: 650;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .tool-card p {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+    margin: 0.85rem 0 0;
+  }
+
+  .contribute-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
     text-align: center;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(53, 132, 228, 0.08), transparent 60%),
+      var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.05);
+  }
+
+  .contribute-card h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    color: var(--text);
   }
 
   .contribute-desc {
-    font-size: 0.95rem;
-    color: var(--fg-mid);
-    margin-bottom: 24px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-dim);
+    max-width: 560px;
+    margin: 0 auto 1.8rem;
+    text-wrap: pretty;
   }
 
   .contributors {
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 0.65rem;
+    margin-bottom: 1.8rem;
   }
 
   .avatar {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    transition: border-color 0.3s ease, transform 0.2s ease;
+    border: 2px solid var(--surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   }
 
-  .avatar:hover {
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: scale(1.1);
+  .review-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 1.8rem auto 0;
+    max-width: 520px;
+    line-height: 1.5;
   }
 
-  /* ============================
-     REVIEW
-     ============================ */
-  .review {
-    padding: 32px;
+  .cta {
+    padding: 0 1.5rem 6rem;
+    margin-top: 1rem;
+  }
+
+  .cta-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
     text-align: center;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(53, 132, 228, 0.12), transparent 62%),
+      var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
   }
 
-  .review p {
-    font-size: 0.82rem;
-    color: var(--fg-dim);
-    font-style: italic;
+  .cta-card h2 {
+    font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+    font-weight: 780;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 0 0 1.8rem;
+    color: var(--text);
+    text-wrap: balance;
   }
 
-  /* ============================
-     RESPONSIVE
-     ============================ */
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .cta-points {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 1.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cta-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .cta-points svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   @media (max-width: 900px) {
-    .hero {
-      padding: 32px 20px 40px;
+    .feature-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .features,
-    .setup {
-      padding-left: 20px;
-      padding-right: 20px;
+    .steps {
+      grid-template-columns: 1fr;
     }
 
-    .features-grid {
+    .tools-grid {
       grid-template-columns: 1fr;
     }
   }
+
+  @media (max-width: 640px) {
+    .app-hero {
+      padding: 118px 1rem 3rem;
+    }
+
+    .app-logo {
+      width: 94px;
+      height: 94px;
+    }
+
+    .hero-actions,
+    .install-actions,
+    .cta-actions {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .hero-actions .btn3d,
+    .install-actions .btn3d,
+    .cta-actions .btn3d {
+      width: 100%;
+    }
+
+    .features,
+    .providers,
+    .install,
+    .tools,
+    .contribute {
+      padding: 3.5rem 1rem;
+    }
+
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contribute-card,
+    .cta-card {
+      padding: 2.2rem 1.25rem;
+      border-radius: 20px;
+    }
+
+    .cta {
+      padding: 0 1rem 4rem;
+    }
+  }
 </style>
-
-
