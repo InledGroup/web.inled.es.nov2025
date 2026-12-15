@@ -1,7 +1,7 @@
 ---
 title: "Aviso legal y condiciones de uso"
 description: "Aviso legal."
-updatedAt: "21 de junio de 2025"
+updatedAt: "13 de junio de 2025"
 ---
 # AVISO LEGAL Y CONDICIONES GENERALES DE USO
 
@@ -10,8 +10,6 @@ updatedAt: "21 de junio de 2025"
 En cumplimiento del deber de información establecido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilitan a continuación los siguientes datos de información general de este sitio web:
 
 - **Titular / Responsable:** Jaime González Herráiz
-- **NIF / DNI:**
-- **Domicilio:**
 - **Email de contacto:** contacto@inled.es
 - **Sitio Web Principal:** [https://inled.es](https://inled.es/)
 
@@ -29,7 +27,7 @@ El Usuario se compromete a realizar un uso correcto, lícito, diligente y de con
 
 Queda expresamente prohibido:
 
-1. **Uso Ilícito:** Utilizar el Sitio Web o su software para la realización de actividades contrarias a las leyes, a la moral, a las buenas costumbres o al orden público.
+1. **Uso Ilícito:** Utilizar el Sitio Web o su software para la realización de actividades contrarias a las leyes nacionales de España, a la moral, a las buenas costumbres o al orden público.
 2. **Daños Tecnológicos:** Introducir, almacenar o difundir en el Sitio Web virus informáticos, troyanos, código malicioso o cualesquiera otros sistemas físicos o lógicos que sean susceptibles de provocar daños en los servidores, redes o infraestructuras de **inled.es** o de terceros.
 3. **Suplantación de Identidad:** Registrarse con datos falsos o suplantar la identidad de otras personas en el acceso a la plataforma o áreas restringidas (SaaS).
 
@@ -52,7 +50,12 @@ Queda estrictamente prohibido cualquier uso de estas marcas, logotipos o nombres
 - Pretenda reemplazar, suplantar o imitar la identidad visual, corporativa u organizativa de **Inled Group** o **TEA Friendly**.
 - Se realice con fines comerciales no autorizados, de representación oficial engañosa, o bajo cualquier dinámica que pueda inducir a error o confusión al público sobre la autoría, soporte o vinculación oficial de los productos o servicios ofrecidos.
 
-**Usos permitidos de la marca:** Se autoriza expresamente el uso nominativo e idóneo de los nombres "Inled Group" y "TEA Friendly" con fines estrictamente informativos, periodísticos, de redacción de noticias, reseñas técnicas, críticas, divulgación o para dar publicidad legítima al proyecto. Dichos usos permitidos deben realizarse siempre de buena fe, sin sugerir una asociación comercial inexistente, patrocinio o respaldo oficial por parte del titular, y sin menoscabar el valor y la reputación de las marcas.
+- Utilización paródica de la marca o de los proyectos de esta, así como la inclusión de contenido multimedia propiedad de Inled Group o sus contribuidores
+
+
+**Usos permitidos de la marca:** Se autoriza expresamente el uso nominativo e idóneo de los nombres "Inled Group" y "TEA Friendly" con fines estrictamente informativos, periodísticos, de redacción de noticias, reseñas técnicas, críticas, divulgación o para dar publicidad legítima al proyecto. Dichos usos permitidos deben realizarse siempre de buena fe, sin sugerir una asociación comercial inexistente, patrocinio o respaldo oficial por parte del titular, y sin menoscabar el valor y la reputación de las marcas.  
+
+Cualquier uso indebido de la marca y sus respectivos proyectos o la infracción de estas normas conllevará acciones legales y se someterán a los juzgados del Reino de España.
 
 ## 5. EXCLUSIÓN DE GARANTÍAS Y LIMITACIÓN DE RESPONSABILIDAD
 
